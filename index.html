@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f5f3ed">
+<meta name="theme-color" content="#f1f4f6">
 <meta name="description" content="Portfólio de Sérgio Izaque: desenvolvimento web e mobile, automação e pesquisa aplicada. Conheça projetos reais, estudos de caso e formas de contato.">
 <title>Sérgio Izaque — Desenvolvimento de Software | cerjo.dev</title>
 <link rel="canonical" href="https://cerjo.dev/">
@@ -23,187 +23,364 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('has-js')</script>
 <link rel="stylesheet" href="/portfolio.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Sérgio Izaque","url":"https://cerjo.dev/","jobTitle":"Desenvolvedor de software","sameAs":["https://github.com/krrozino","https://www.linkedin.com/in/sergioizaque/","https://www.instagram.com/cerjo.dev/"]}</script>
 </head>
 <body>
 <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
 <header class="site-header">
-  <div class="container header-row">
-    <a class="wordmark" href="#inicio" aria-label="cerjo.dev — início"><span class="wordmark-symbol" aria-hidden="true">cj</span><span class="wordmark-text">cerjo.dev</span></a>
-    <span class="header-meta">PORTFÓLIO INDEPENDENTE / 2026</span>
+  <div class="container header-inner">
+    <a class="brand" href="#inicio" aria-label="cerjo.dev — início">
+      <span class="brand-mark" aria-hidden="true">cj</span>
+      <span class="brand-name">cerjo.dev</span>
+    </a>
     <nav class="site-nav" aria-label="Navegação principal">
-      <a href="#projetos">Projetos</a><a href="#sobre">Sobre mim</a><a href="#servicos">O que faço</a>
-      <a class="nav-contact" href="#contato">Contato <span aria-hidden="true">↗</span></a>
+      <a href="#amostra">AcademiaApp</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#servicos">O que faço</a>
+      <a class="nav-cta" href="#contato">Contato</a>
     </nav>
   </div>
 </header>
+
 <main id="conteudo">
-  <section class="container hero" id="inicio" aria-labelledby="hero-title">
-    <div class="hero-main">
-      <p class="eyebrow rule-label">SÉRGIO IZAQUE / DESENVOLVEDOR DE SOFTWARE</p>
-      <h1 id="hero-title">Gosto de criar <em>software útil.</em></h1>
-      <p class="hero-summary">Desenvolvo sites, aplicativos e sistemas a partir de problemas que existem fora do código. De uma academia à pesquisa sobre o Rio Pomba, <strong>me interessa construir algo que as pessoas realmente possam usar.</strong></p>
-      <div class="hero-actions">
-        <a class="action action-primary" href="#projetos">Conheça meu trabalho <span aria-hidden="true">↘</span></a>
-        <a class="action action-secondary" href="#contato">Entre em contato <span aria-hidden="true">↗</span></a>
+  <section class="hero" id="inicio" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="hero-identity">Sérgio Izaque, desenvolvedor de software</p>
+        <h1 id="hero-title">Software construído para resolver rotinas reais.</h1>
+        <p class="hero-lead">Desenvolvo sistemas web, aplicativos e ferramentas de automação a partir de problemas concretos: da gestão diária de uma academia à pesquisa sobre inundações no Rio Pomba.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projetos">Explorar projetos</a>
+          <a class="btn btn-ghost" href="#contato">Conversar sobre um projeto</a>
+        </div>
+        <dl class="hero-scope" aria-label="Resumo de atuação">
+          <div>
+            <dt>Formação</dt>
+            <dd>Licenciatura em Computação, UFF</dd>
+          </div>
+          <div>
+            <dt>Frentes de trabalho</dt>
+            <dd>Web, mobile, automação e pesquisa aplicada</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="hero-evidence" aria-label="Capturas reais do AcademiaApp">
+        <div class="evidence-stage">
+          <figure class="device-web">
+            <div class="device-bar" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <span class="device-url">Painel web do treinador</span>
+            </div>
+            <img src="/assets/academiaapp/treinador-painel.webp" alt="Captura real do painel web do treinador no AcademiaApp, exibindo visão geral de alunos e alertas de ausência; dados pessoais anonimizados" width="1279" height="975" fetchpriority="high" decoding="async">
+          </figure>
+          <figure class="device-phone">
+            <img src="/assets/academiaapp/aluno-plano-de-treino.webp" alt="Captura real do aplicativo móvel do aluno no AcademiaApp, mostrando plano de treino ativo com três divisões" width="650" height="1204" decoding="async">
+          </figure>
+        </div>
+        <p class="evidence-caption"><strong>AcademiaApp em produção e evolução.</strong> Capturas reais anonimizadas: painel web em Next.js e aplicativo móvel em React Native / Expo.</p>
       </div>
     </div>
-    <aside class="hero-note" aria-label="Projetos em destaque">
-      <p class="eyebrow">CADERNO DE PROJETOS / 2026</p>
-      <h2>Entre a rotina, a universidade e o código.</h2>
-      <p>Sou estudante de Licenciatura em Computação na UFF e desenvolvo produtos web, mobile, ferramentas de automação e projetos experimentais.</p>
-      <div class="note-links">
-        <a href="/projetos/academia"><small>01</small> AcademiaApp <b aria-hidden="true">↗</b></a>
-        <a href="/projetos/maes-que-oram"><small>02</small> Mães que Oram <b aria-hidden="true">↗</b></a>
-        <a href="/projetos/padua-floodsim"><small>03</small> Pádua FloodSim <b aria-hidden="true">↗</b></a>
-      </div>
-    </aside>
   </section>
-  <div class="skills-line" aria-label="Áreas de atuação">
-    <div class="container"><span>Web e mobile</span><i aria-hidden="true"></i><span>Interfaces</span><i aria-hidden="true"></i><span>Dados e integração</span><i aria-hidden="true"></i><span>Automação</span><i aria-hidden="true"></i><span>Pesquisa aplicada</span></div>
-  </div>
 
-  <section class="section projects" id="projetos" aria-labelledby="projects-title">
+  <section class="workbench" id="amostra" aria-labelledby="workbench-title">
     <div class="container">
-      <div class="section-head">
-        <div><span class="eyebrow rule-label">TRABALHOS SELECIONADOS</span><h2 id="projects-title">Projetos com <em>contexto.</em></h2></div>
-        <p>Em vez de listar tudo o que já programei, escolhi trabalhos que mostram decisões, desafios e resultados concretos.</p>
-      </div>
-      <article class="featured-case" aria-labelledby="gym-title">
-        <div class="featured-visual featured-visual--real" aria-label="Capturas reais do AcademiaApp">
-          <span class="visual-top">01 / DESENVOLVIMENTO WEB + MOBILE</span>
-          <div class="real-shots" aria-label="Painel web e aplicativo para alunos">
-            <figure class="desktop-shot"><img src="/assets/academiaapp/treinador-painel.webp" loading="lazy" decoding="async" width="1279" height="975" alt="Captura do painel web do treinador com indicadores e ações; dados pessoais anonimizados"></figure>
-            <figure class="phone-shot"><img src="/assets/academiaapp/aluno-plano-de-treino.webp" loading="lazy" decoding="async" width="650" height="1204" alt="Tela do aplicativo do aluno com plano de treino ativo"></figure>
-          </div>
-          <span class="visual-bottom">ACADEMIAAPP — TREINADOR / ALUNO</span>
+      <div class="workbench-head">
+        <div>
+          <p class="kicker kicker-light">Destaque e amostra interativa</p>
+          <h2 id="workbench-title">AcademiaApp: dois fluxos ligados pelo mesmo produto</h2>
+          <p class="workbench-intro">O treinador prepara exercícios, organiza fichas e acompanha presenças na web. No celular, o aluno executa o treino, registra cargas e vê recordes. Alterne entre as visões abaixo para inspecionar telas reais, sem dados de terceiros nem conexão externa.</p>
         </div>
-        <div class="featured-detail">
-          <span class="eyebrow">PRODUTO REAL · EM EVOLUÇÃO</span>
-          <h3 id="gym-title">AcademiaApp</h3>
-          <p>O treinador monta fichas e acompanha alunos. No celular, o aluno consulta treinos, registra cargas e acompanha a própria evolução. Dois fluxos diferentes conectados pelo mesmo produto.</p>
-          <span class="inline-meta">Next.js · React Native / Expo · Firebase</span>
-          <a class="text-arrow" href="/projetos/academia">Ver o estudo de caso <span aria-hidden="true">↗</span></a>
+        <div class="workbench-meta">
+          <span class="status-note">Produto real em evolução</span>
+          <a class="btn btn-light" href="/projetos/academia">Abrir estudo de caso</a>
+        </div>
+      </div>
+
+      <div class="wb-app" id="wb-app">
+        <div class="wb-roles" role="tablist" aria-label="Escolher perspectiva do AcademiaApp">
+          <button type="button" class="wb-role" role="tab" id="tab-treinador" aria-selected="true" aria-controls="wb-stage" data-role="treinador">
+            <span class="wb-role-name">Visão do treinador</span>
+            <span class="wb-role-sub">Painel web em Next.js</span>
+          </button>
+          <button type="button" class="wb-role" role="tab" id="tab-aluno" aria-selected="false" aria-controls="wb-stage" tabindex="-1" data-role="aluno">
+            <span class="wb-role-name">Visão do aluno</span>
+            <span class="wb-role-sub">Aplicativo em React Native e Expo</span>
+          </button>
+        </div>
+
+        <div class="wb-layout">
+          <aside class="wb-sidebar" aria-label="Telas da visão selecionada">
+            <p class="wb-sidebar-label" id="wb-sidebar-label">Fluxo do treinador</p>
+            <div class="wb-screens" id="wb-screens" role="group" aria-labelledby="wb-sidebar-label"></div>
+
+            <div class="wb-bridge">
+              <p class="wb-bridge-label">Como os dois lados se conectam</p>
+              <p id="wb-bridge-text">O que o treinador monta na web fica disponível na ficha do aluno no aplicativo, respeitando regras de acesso no Firestore.</p>
+              <button type="button" class="wb-bridge-btn" id="wb-bridge-btn">Ver a visão do aluno</button>
+            </div>
+          </aside>
+
+          <div class="wb-stage" id="wb-stage" role="tabpanel" aria-labelledby="tab-treinador" tabindex="0">
+            <div class="wb-canvas wb-canvas--web" id="wb-canvas">
+              <img id="wb-image" src="/assets/academiaapp/treinador-fichas.webp" alt="Editor de templates de treino do AcademiaApp com banco de exercícios e área de montagem por divisão" width="844" height="883" loading="lazy" decoding="async">
+            </div>
+            <div class="wb-detail" aria-live="polite">
+              <div class="wb-detail-head">
+                <span class="wb-step" id="wb-step">Tela 1 de 5 no painel</span>
+                <h3 id="wb-caption-title">Fichas padrão por divisão</h3>
+              </div>
+              <p id="wb-caption-body">O treinador pesquisa movimentos no banco de exercícios e monta divisões (Treino A, B, C) por clique ou arraste, antes de vincular a ficha aos alunos.</p>
+              <p class="wb-tech" id="wb-caption-tech">Detalhe técnico: separação entre catálogo de exercícios, templates reutilizáveis e prescrição individual com testes de domínio em Vitest.</p>
+            </div>
+          </div>
+        </div>
+        <p class="wb-disclaimer">Capturas fornecidas pelo desenvolvedor a partir de ambiente real e conta própria. Nomes e e-mails visíveis foram ocultados; contagens apresentadas ilustram a interface, não indicadores públicos de uso.</p>
+      </div>
+
+      <noscript>
+        <div class="wb-static-grid" aria-label="Galeria estática do AcademiaApp">
+          <figure class="wb-static-item">
+            <div class="wb-static-media"><img src="/assets/academiaapp/treinador-fichas.webp" alt="Editor de templates de treino do AcademiaApp" width="844" height="883" loading="lazy" decoding="async"></div>
+            <figcaption><strong>Treinador: fichas padrão.</strong> Montagem de divisões por clique ou arraste a partir do banco de exercícios.</figcaption>
+          </figure>
+          <figure class="wb-static-item">
+            <div class="wb-static-media"><img src="/assets/academiaapp/treinador-exercicios.webp" alt="Banco de exercícios pesquisável do treinador" width="901" height="800" loading="lazy" decoding="async"></div>
+            <figcaption><strong>Treinador: banco de exercícios.</strong> Catálogo pesquisável por grupo muscular com cadastro personalizado.</figcaption>
+          </figure>
+          <figure class="wb-static-item">
+            <div class="wb-static-media wb-static-phone"><img src="/assets/academiaapp/aluno-recordes.webp" alt="Mural de recordes pessoais do aluno" width="650" height="1332" loading="lazy" decoding="async"></div>
+            <figcaption><strong>Aluno: recordes pessoais.</strong> Registro das maiores cargas, repetições e datas de cada exercício.</figcaption>
+          </figure>
+          <figure class="wb-static-item">
+            <div class="wb-static-media wb-static-phone"><img src="/assets/academiaapp/aluno-evolucao.webp" alt="Tela de evolução física do aluno" width="650" height="1332" loading="lazy" decoding="async"></div>
+            <figcaption><strong>Aluno: evolução física.</strong> Registro de peso e consulta do histórico de medições.</figcaption>
+          </figure>
+        </div>
+        <p class="wb-disclaimer">Ative o JavaScript para navegar entre todas as nove telas do treinador e do aluno no seletor interativo. As capturas exibem dados anonimizados.</p>
+      </noscript>
+    </div>
+  </section>
+
+  <section class="projects" id="projetos" aria-labelledby="projects-title">
+    <div class="container">
+      <div class="section-intro">
+        <div>
+          <p class="kicker">Estudos de caso</p>
+          <h2 id="projects-title">Outros projetos selecionados</h2>
+        </div>
+        <p class="section-desc">Trabalhos com contexto, decisões técnicas e estágio atual documentados com transparência, entre demandas reais de cliente, pesquisa acadêmica e ferramentas de automação.</p>
+      </div>
+
+      <article class="project-feature" aria-labelledby="maes-title">
+        <div class="project-feature-media">
+          <img src="https://raw.githubusercontent.com/krrozino/landing-page-rosangela/main/assets/hero.jpg" alt="Arte original da landing page Mães que Oram" width="840" height="1305" loading="eager" decoding="async">
+        </div>
+        <div class="project-feature-body">
+          <p class="project-kind">Projeto para cliente</p>
+          <h3 id="maes-title">Mães que Oram</h3>
+          <p>Landing page construída para apresentar a iniciativa de uma cliente e reunir materiais, produtos e redes sociais em um único endereço rápido e responsivo.</p>
+          <p class="project-stack">HTML, CSS e JavaScript</p>
+          <a class="text-link" href="/projetos/maes-que-oram">Abrir estudo de caso</a>
         </div>
       </article>
 
-      <div class="work-cards">
-        <article class="work-card" aria-labelledby="maes-title">
-          <div class="work-poster">
-            <span class="poster-label">02 / PROJETO PARA CLIENTE</span>
-            <img src="https://raw.githubusercontent.com/krrozino/landing-page-rosangela/main/assets/hero.jpg" alt="Arte original da landing page Mães que Oram" width="1200" height="680" loading="lazy" decoding="async">
-          </div>
-          <div class="work-content">
-            <span class="eyebrow">PRESENÇA DIGITAL</span>
-            <h3 id="maes-title">Mães que Oram</h3>
-            <p>Uma landing page para apresentar a iniciativa de uma cliente e reunir materiais, produtos e redes sociais em um só lugar.</p>
-            <span class="inline-meta">HTML · CSS · JavaScript</span>
-            <a class="text-arrow" href="/projetos/maes-que-oram">Conhecer o projeto <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-        <article class="work-card" aria-labelledby="flood-title">
-          <div class="work-poster poster-flood" aria-label="Ilustração abstrata de curvas de nível para o projeto FloodSim">
-            <span class="poster-label">03 / PESQUISA ACADÊMICA</span>
-            <svg viewBox="0 0 430 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-              <path d="M-50 20C60 -20 113 115 222 62S330 -10 472 70"/>
-              <path d="M-50 42C58 0 118 133 222 83S335 11 472 95"/>
-              <path d="M-50 64C56 22 121 151 222 105S340 35 472 120"/>
-              <path d="M-50 87C58 48 125 168 222 129S338 58 472 147"/>
-              <path d="M-50 110C61 73 129 189 224 151S337 82 472 172"/>
-              <path d="M-50 135C64 94 126 207 232 176S336 104 472 194"/>
-              <path d="M-50 159C62 118 129 226 237 201S341 131 472 214"/>
+      <div class="project-pair">
+        <article class="project-item" aria-labelledby="flood-title">
+          <div class="project-plate plate-flood" aria-label="Representação gráfica de curvas de nível do Rio Pomba">
+            <svg viewBox="0 0 560 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+              <path d="M-40 36C70 4 150 112 278 68S435 12 600 84"/>
+              <path d="M-40 68C68 38 156 144 278 102S440 44 600 118"/>
+              <path d="M-40 100C72 72 162 174 282 134S444 78 600 154"/>
+              <path d="M-40 134C78 108 168 208 290 168S448 112 600 190"/>
+              <path d="M-40 168C84 142 172 242 296 204S452 148 600 226"/>
+              <path d="M-40 202C92 176 178 274 304 238S458 184 600 260"/>
+              <circle cx="282" cy="134" r="5" class="flood-node"/>
+              <circle cx="424" cy="108" r="3.5" class="flood-node"/>
             </svg>
-            <span class="poster-title">rio pomba / dados</span>
+            <div class="plate-caption">
+              <span>Rio Pomba</span>
+              <span>Geoinformação experimental</span>
+            </div>
           </div>
-          <div class="work-content">
-            <span class="eyebrow">GEOINFORMAÇÃO</span>
+          <div class="project-body">
+            <p class="project-kind project-kind-river">Pesquisa acadêmica experimental</p>
             <h3 id="flood-title">Pádua FloodSim</h3>
-            <p>Plataforma acadêmica experimental para visualizar cenários oficiais de inundação do Rio Pomba e investigar formas de monitoramento e previsão.</p>
-            <span class="inline-meta">Next.js · MapLibre · GeoJSON</span>
-            <a class="text-arrow" href="/projetos/padua-floodsim">Conhecer a pesquisa <span aria-hidden="true">↗</span></a>
+            <p>Plataforma acadêmica experimental para visualizar cenários oficiais de inundação do Rio Pomba e investigar formas de monitoramento e previsão. Não é oferecida como serviço operacional.</p>
+            <p class="project-stack">Next.js, MapLibre e GeoJSON</p>
+            <a class="text-link" href="/projetos/padua-floodsim">Conhecer a pesquisa</a>
           </div>
         </article>
-        <article class="work-card" aria-labelledby="winlab-title">
-          <div class="work-poster poster-win" aria-label="Capa gráfica editorial do WinLab Configurator">
-            <span class="poster-label">04 / AUTOMAÇÃO</span>
-            <div class="poster-win-mark" aria-hidden="true">W/L</div>
-            <span class="poster-win-meta">CONFIGURAÇÃO / WINDOWS</span>
+
+        <article class="project-item" aria-labelledby="winlab-title">
+          <div class="project-plate plate-winlab" aria-label="Representação gráfica de verificação de políticas no Windows">
+            <div class="winlab-grid" aria-hidden="true">
+              <div class="wl-row wl-head"><span>Política</span><span>Estado</span></div>
+              <div class="wl-row"><span>Aplicativos permitidos</span><span class="wl-ok">verificado</span></div>
+              <div class="wl-row"><span>Restrição de sistema</span><span class="wl-ok">aplicado</span></div>
+              <div class="wl-row"><span>Ponto de reversão</span><span class="wl-ok">criado</span></div>
+              <div class="wl-row"><span>Log de auditoria</span><span class="wl-ok">gravado</span></div>
+            </div>
+            <div class="plate-caption plate-caption-dark">
+              <span>Windows</span>
+              <span>Automação e reversão</span>
+            </div>
           </div>
-          <div class="work-content">
-            <span class="eyebrow">FERRAMENTA DE ENGENHARIA</span>
+          <div class="project-body">
+            <p class="project-kind">Automação para Windows</p>
             <h3 id="winlab-title">WinLab Configurator</h3>
-            <p>Ferramenta para preparar computadores compartilhados com políticas de uso, verificações e mecanismos de reversão.</p>
-            <span class="inline-meta">PowerShell · Windows · Testes</span>
-            <a class="text-arrow" href="/projetos/winlab">Conhecer a ferramenta <span aria-hidden="true">↗</span></a>
+            <p>Ferramenta para preparar computadores compartilhados com políticas de uso, verificações automatizadas e mecanismos de reversão seguros.</p>
+            <p class="project-stack">PowerShell, Windows e testes automatizados</p>
+            <a class="text-link" href="/projetos/winlab">Conhecer a ferramenta</a>
           </div>
         </article>
       </div>
 
       <details class="archive" id="arquivo">
-        <summary><span><strong>Outros projetos que desenvolvo</strong><small>Produtos em construção, pesquisa, projetos acadêmicos e experiências criativas</small></span><span class="archive-sign" aria-hidden="true">+</span></summary>
-        <div class="archive-list">
-          <article class="archive-row"><h3>NutriApp</h3><p>Acompanhamento nutricional com check-ins, jornadas, prontuário e visão do profissional. Em validação; repositório privado.</p><span class="eyebrow">EM DESENVOLVIMENTO</span></article>
-          <article class="archive-row"><h3>StageTrack</h3><p>Sistema para organizar os registros e a supervisão de estágios acadêmicos.</p><a href="https://github.com/krrozino/stagetrack" target="_blank" rel="noopener noreferrer">Ver código ↗</a></article>
-          <article class="archive-row"><h3>DevBoard</h3><p>Indicadores explicáveis para acompanhar saúde e atividade de projetos de software. Pré-MVP.</p><a href="https://github.com/krrozino/devboard" target="_blank" rel="noopener noreferrer">Ver código ↗</a></article>
-          <article class="archive-row"><h3>Sports Motion Analyzer</h3><p>Pesquisa experimental sobre análise de movimentos esportivos com visão computacional. Repositório privado.</p><span class="eyebrow">PESQUISA</span></article>
-          <article class="archive-row"><h3>Injorn Web</h3><p>Experiência pública e interativa de um universo de fantasia desenvolvido para jogadores.</p><a href="https://github.com/krrozino/injorn-web" target="_blank" rel="noopener noreferrer">Ver código ↗</a></article>
-          <article class="archive-row"><h3>EduGrid</h3><p>Projeto acadêmico colaborativo de planejamento de horários escolares, em fase inicial.</p><a href="https://github.com/PaduaDevs/EduGrid" target="_blank" rel="noopener noreferrer">Ver projeto ↗</a></article>
-          <article class="archive-row"><h3>O Livro Vermelho</h3><p>Plataforma privada de RPG de mesa com fichas, campanhas, mapas e recursos colaborativos.</p><span class="eyebrow">PROJETO PESSOAL</span></article>
-          <article class="archive-row"><h3>Vértice Performance</h3><p>Estudo conceitual de interface e landing page para academia premium.</p><a href="https://vertice-performance-alpha.vercel.app/" target="_blank" rel="noopener noreferrer">Ver demo ↗</a></article>
+        <summary class="archive-summary">
+          <div class="archive-summary-text">
+            <strong>Outros projetos e experimentos</strong>
+            <span>Produtos em construção, pesquisas, iniciativas acadêmicas e projetos pessoais</span>
+          </div>
+          <span class="archive-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="archive-table">
+          <article class="archive-row">
+            <h3>NutriApp</h3>
+            <p>Acompanhamento nutricional com check-ins, jornadas, prontuário e visão do profissional. Em validação; repositório privado.</p>
+            <span class="archive-status">Em desenvolvimento</span>
+          </article>
+          <article class="archive-row">
+            <h3>StageTrack</h3>
+            <p>Sistema para organizar os registros e a supervisão de estágios acadêmicos.</p>
+            <a href="https://github.com/krrozino/stagetrack" target="_blank" rel="noopener noreferrer">Ver código no GitHub</a>
+          </article>
+          <article class="archive-row">
+            <h3>DevBoard</h3>
+            <p>Indicadores explicáveis para acompanhar saúde e atividade de projetos de software. Pré-MVP.</p>
+            <a href="https://github.com/krrozino/devboard" target="_blank" rel="noopener noreferrer">Ver código no GitHub</a>
+          </article>
+          <article class="archive-row">
+            <h3>Sports Motion Analyzer</h3>
+            <p>Pesquisa experimental sobre análise de movimentos esportivos com visão computacional. Repositório privado.</p>
+            <span class="archive-status">Pesquisa</span>
+          </article>
+          <article class="archive-row">
+            <h3>Injorn Web</h3>
+            <p>Experiência pública e interativa de um universo de fantasia desenvolvido para jogadores.</p>
+            <a href="https://github.com/krrozino/injorn-web" target="_blank" rel="noopener noreferrer">Ver código no GitHub</a>
+          </article>
+          <article class="archive-row">
+            <h3>EduGrid</h3>
+            <p>Projeto acadêmico colaborativo de planejamento de horários escolares, em fase inicial.</p>
+            <a href="https://github.com/PaduaDevs/EduGrid" target="_blank" rel="noopener noreferrer">Ver projeto no GitHub</a>
+          </article>
+          <article class="archive-row">
+            <h3>O Livro Vermelho</h3>
+            <p>Plataforma privada de RPG de mesa com fichas, campanhas, mapas e recursos colaborativos.</p>
+            <span class="archive-status">Projeto pessoal</span>
+          </article>
+          <article class="archive-row">
+            <h3>Vértice Performance</h3>
+            <p>Estudo conceitual de interface e landing page para academia premium.</p>
+            <a href="https://vertice-performance-alpha.vercel.app/" target="_blank" rel="noopener noreferrer">Ver demonstração</a>
+          </article>
         </div>
-        <p class="archive-foot">Projetos experimentais e privados são apresentados conforme a etapa real de desenvolvimento; não são anunciados como sistemas concluídos. Para outras contribuições, veja meu <a href="https://github.com/krrozino" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+        <p class="archive-note">Projetos privados e experimentais são descritos conforme o estágio real de desenvolvimento, sem anunciá-los como sistemas concluídos. Outras contribuições estão disponíveis no <a href="https://github.com/krrozino" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
       </details>
     </div>
   </section>
 
-  <section class="section about" id="sobre" aria-labelledby="about-title">
+  <section class="about" id="sobre" aria-labelledby="about-title">
     <div class="container about-grid">
-      <div class="about-heading"><span class="eyebrow rule-label">UM POUCO SOBRE MIM</span><h2 id="about-title">Além das <em>linhas de código.</em></h2></div>
-      <div class="about-body">
-        <p>Sou o Sérgio, desenvolvedor de software e estudante de <strong>Licenciatura em Computação na Universidade Federal Fluminense</strong>.</p>
-        <p>Meu interesse por programação sempre esteve ligado a alguma coisa concreta: um processo que dá trabalho demais, uma ideia que merece sair do papel ou uma pergunta que pode ser explorada com tecnologia.</p>
-        <p>Hoje transito entre desenvolvimento web e mobile, automação e pesquisa aplicada. Gosto tanto de construir interfaces claras quanto de cuidar do que acontece por trás delas: dados, regras, testes e manutenção.</p>
-        <div class="about-facts">
-          <div><span class="eyebrow">NO DIA A DIA</span><p>Projetos próprios, trabalhos para clientes e desenvolvimento contínuo.</p></div>
-          <div><span class="eyebrow">NA FORMAÇÃO</span><p>Computação, educação e pesquisa acadêmica na UFF.</p></div>
-        </div>
+      <div class="about-title-col">
+        <p class="kicker">Sobre mim</p>
+        <h2 id="about-title">Engenharia guiada pelo uso cotidiano</h2>
+      </div>
+      <div class="about-content">
+        <p>Sou Sérgio Izaque, desenvolvedor de software e estudante de <strong>Licenciatura em Computação na Universidade Federal Fluminense</strong>.</p>
+        <p>Meu interesse por programação nasceu de situações concretas: uma rotina que consome tempo demais, uma ideia que precisa sair do papel ou uma pergunta acadêmica que ganha clareza quando vira ferramenta.</p>
+        <p>Trabalho entre desenvolvimento web e mobile, automação e pesquisa aplicada. Dou o mesmo peso à interface que a pessoa vê e à estrutura por trás dela: modelagem de dados, regras de acesso, testes e facilidade de manutenção.</p>
+        <dl class="about-facts">
+          <div>
+            <dt>Atuação atual</dt>
+            <dd>Projetos próprios, entregas para clientes e evolução contínua de produtos existentes.</dd>
+          </div>
+          <div>
+            <dt>Base acadêmica</dt>
+            <dd>Computação, educação e pesquisa aplicada na UFF.</dd>
+          </div>
+        </dl>
       </div>
     </div>
   </section>
 
-  <section class="section services" id="servicos" aria-labelledby="services-title">
+  <section class="services" id="servicos" aria-labelledby="services-title">
     <div class="container">
-      <div class="section-head">
-        <div><span class="eyebrow rule-label">O QUE POSSO DESENVOLVER</span><h2 id="services-title">Projetos que precisam <em>funcionar bem.</em></h2></div>
-        <p>Do primeiro desenho à publicação, prefiro começar entendendo o problema antes de escolher a tecnologia.</p>
+      <div class="section-intro">
+        <div>
+          <p class="kicker">O que faço</p>
+          <h2 id="services-title">Entregas pensadas para continuar funcionando</h2>
+        </div>
+        <p class="section-desc">Antes de definir ferramentas ou arquitetura, prefiro entender quem vai usar o sistema, onde ele vai rodar e o que precisa dar certo no dia a dia.</p>
       </div>
-      <div class="service-grid">
-        <article class="service"><span class="eyebrow">01 / PRESENÇA DIGITAL</span><h3>Sites e landing pages</h3><p>Experiências responsivas para apresentar um negócio, produto ou iniciativa de forma clara.</p></article>
-        <article class="service"><span class="eyebrow">02 / PRODUTO DIGITAL</span><h3>Sistemas e aplicativos</h3><p>Interfaces e fluxos para organizar informações, pessoas, atividades e processos reais.</p></article>
-        <article class="service"><span class="eyebrow">03 / CONTINUIDADE</span><h3>Melhorias e automações</h3><p>Correções, integrações e ferramentas que ajudam um sistema a continuar útil.</p></article>
+
+      <div class="service-list">
+        <article class="service-item">
+          <h3>Sites e landing pages</h3>
+          <p>Páginas rápidas, responsivas e claras para apresentar um negócio, serviço ou iniciativa sem ruído visual nem excesso de manutenção.</p>
+        </article>
+        <article class="service-item">
+          <h3>Sistemas e aplicativos</h3>
+          <p>Aplicações web e mobile para organizar rotinas, pessoas, fichas e registros reais, com fluxos coerentes entre diferentes perfis de uso.</p>
+        </article>
+        <article class="service-item">
+          <h3>Melhorias e automações</h3>
+          <p>Correções, integrações, regras de validação e scripts de automação que tiram tarefas repetitivas da frente e sustentam sistemas existentes.</p>
+        </article>
       </div>
-      <div class="stack-block"><span class="eyebrow">FERRAMENTAS DE TRABALHO</span><p>React · Next.js · TypeScript · React Native · Expo · Firebase · Supabase · PostgreSQL · Python · PowerShell · Git · Testes automatizados. <strong>As escolhas variam conforme o contexto de cada projeto.</strong></p></div>
+
+      <div class="stack-row">
+        <p class="stack-label">Tecnologias habituais</p>
+        <p class="stack-items">React, Next.js, TypeScript, React Native, Expo, Firebase, Supabase, PostgreSQL, Python, PowerShell, Git e testes automatizados. A combinação muda conforme o problema de cada projeto.</p>
+      </div>
     </div>
   </section>
 
   <section class="contact" id="contato" aria-labelledby="contact-title">
-    <div class="container contact-inner">
-      <div><span class="eyebrow rule-label">CONTATO</span><h2 id="contact-title">Tem um projeto ou uma oportunidade? <em>Vamos conversar.</em></h2></div>
+    <div class="container contact-grid">
       <div>
-        <p>Se quiser saber mais sobre algum trabalho, conversar sobre desenvolvimento ou apresentar uma oportunidade, pode entrar em contato diretamente comigo.</p>
-        <a class="action action-primary" href="mailto:krrozino@gmail.com?subject=Contato%20pelo%20cerjo.dev">Enviar um e-mail <span aria-hidden="true">↗</span></a>
-        <nav class="contact-links" aria-label="Outros canais de contato">
-          <a href="https://github.com/krrozino" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          <a href="https://www.linkedin.com/in/sergioizaque/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-          <a href="https://www.instagram.com/cerjo.dev/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+        <p class="kicker kicker-light">Contato</p>
+        <h2 id="contact-title">Tem um projeto ou oportunidade? Fale comigo diretamente.</h2>
+      </div>
+      <div class="contact-side">
+        <p>Se quiser conversar sobre desenvolvimento, tirar dúvidas sobre algum estudo de caso ou apresentar uma oportunidade, respondo diretamente por e-mail.</p>
+        <a class="btn btn-light" href="mailto:krrozino@gmail.com?subject=Contato%20pelo%20cerjo.dev">Enviar um e-mail</a>
+        <nav class="contact-channels" aria-label="Outros canais de contato">
+          <a href="https://github.com/krrozino" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/sergioizaque/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://www.instagram.com/cerjo.dev/" target="_blank" rel="noopener noreferrer">Instagram</a>
         </nav>
       </div>
     </div>
   </section>
 </main>
-<footer class="site-footer"><div class="container footer-row"><a href="#inicio">cerjo.dev</a><span>PORTFÓLIO INDEPENDENTE / 2026</span><span>© 2026</span></div></footer>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <a class="footer-brand" href="#inicio">cerjo.dev</a>
+    <p>Portfólio independente de Sérgio Izaque</p>
+    <p>2026</p>
+  </div>
+</footer>
+
+<script src="/portfolio.js" defer></script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script>
 <script defer src="/_vercel/insights/script.js"></script>
-</body></html>
+</body>
+</html>
