@@ -62,14 +62,19 @@
 }
 
 .demo-tabs {
-  display: inline-flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
   padding: 6px;
   border-radius: var(--radius-md);
   background: var(--stage-panel);
   border: 1px solid var(--stage-border);
   margin-bottom: 20px;
+}
+
+.demo-tabs .wb-role {
+  min-width: 0;
+  width: 100%;
 }
 
 .demo-shell {
@@ -701,6 +706,252 @@
   border: 1px solid var(--stage-border);
 }
 
+/* Pilot 3: Livro Vermelho */
+.demo-rpg {
+  color: #f3ece1;
+  background: #141010;
+  padding: 20px;
+  min-height: 492px;
+}
+.rpg-sheet-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 20px;
+  margin-bottom: 16px;
+}
+.rpg-sheet-head h3 { margin: 0; font-family: var(--font-display); font-size: 22px; color: #f7d996; }
+.rpg-sheet-head p { margin: 2px 0 0; font-size: 14px; color: #c8bfb4; }
+.rpg-hp-box { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+.rpg-hp-box span { font-size: 14px; color: #f3ece1; }
+.rpg-hp-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.rpg-stats {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.rpg-stat {
+  padding: 12px 8px;
+  border-radius: 6px;
+  background: #1f1918;
+  border: 1px solid #3c2f29;
+  text-align: center;
+}
+.rpg-stat span { display: block; font-size: 12px; font-weight: 700; color: #d8c29d; }
+.rpg-stat strong { display: block; font-family: var(--font-display); font-size: 24px; color: #fff; }
+.rpg-stat small { color: #b5aba0; font-size: 12px; }
+.rpg-rolls-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.rpg-skill-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.rpg-map-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr); gap: 16px; align-items: start; }
+.rpg-map-hint { margin: 0 0 10px; font-size: 14px; color: #d3c9bd; }
+.rpg-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+  padding: 8px;
+  border-radius: 6px;
+  background: #1b1514;
+  border: 1px solid #3c2f29;
+}
+.rpg-cell {
+  aspect-ratio: 1;
+  min-height: 48px;
+  border: 1px solid #2e2420;
+  border-radius: 4px;
+  background: #241d1b;
+  color: #f3ece1;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 2px;
+}
+.rpg-cell:hover { border-color: #f7d996; }
+.rpg-cell.is-selected { border: 2px solid #f7d996; background: #3b2d22; }
+.rpg-token {
+  display: inline-grid;
+  place-items: center;
+  width: 82%;
+  height: 82%;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 800;
+}
+.rpg-token.is-ally { background: #1e4d6b; color: #eef7fc; border: 1px solid #6fc3f7; }
+.rpg-token.is-enemy { background: #6b2922; color: #fff2ef; border: 1px solid #ff9d8c; }
+.rpg-init-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+.rpg-init-list { margin: 0 0 12px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.rpg-init-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border-radius: 4px;
+  background: #1b1514;
+  border: 1px solid #342924;
+  font-size: 14px;
+}
+.rpg-init-list li.is-active { border-color: #f7d996; background: #33271e; font-weight: 700; }
+.rpg-next-turn { width: 100%; }
+
+/* Pilot 4: Pádua FloodSim */
+.demo-flood {
+  background: #eef4f2;
+  color: #10302b;
+  padding: 20px;
+  min-height: 492px;
+}
+.flood-demo-banner {
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  border-radius: 4px;
+  background: #d5e4e0;
+  border: 1px solid #79a79e;
+  border-left: 4px solid var(--river);
+  color: #0e322c;
+  font-size: 14px;
+}
+.flood-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.flood-controls label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700; }
+.flood-controls .acad-student-select { background: #ffffff; color: #10302b; border-color: #7ea199; }
+.flood-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 16px; align-items: start; }
+.flood-map-box, .flood-metrics-box {
+  background: #ffffff;
+  border: 1px solid #b9d1cb;
+  border-radius: 6px;
+  padding: 14px;
+}
+.flood-map-note { margin: 8px 0 0; font-size: 12px; color: #355851; }
+.flood-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.flood-table th, .flood-table td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #d5e4e0; }
+.flood-table th { font-size: 13px; color: #1c5b52; }
+.flood-delta { margin: 12px 0 10px; font-size: 15px; font-weight: 700; color: #133e38; }
+.flood-curve { background: #f3f8f6; border-radius: 4px; padding: 8px; border: 1px solid #cfe0dc; }
+
+/* Pilot 5: Taekwondo para Todos */
+.demo-tkd {
+  background: #f8f8f5;
+  color: #1c2421;
+  padding: 20px;
+  min-height: 492px;
+}
+.tkd-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #d6dcd8;
+}
+.tkd-topbar strong { display: block; font-family: var(--font-display); font-size: 18px; }
+.tkd-topbar span { font-size: 13px; color: #4b5954; }
+.demo-tkd .acad-chip { background: #ffffff; color: #1c2421; border-color: #bcc6c0; }
+.demo-tkd .acad-chip[aria-pressed="true"] { background: #194d3b; color: #ffffff; border-color: #194d3b; }
+.tkd-search-bar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-bottom: 16px; }
+.tkd-search-bar input {
+  flex: 1 1 240px;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 4px;
+  border: 1px solid #a8b5ae;
+  background: #ffffff;
+  color: #1c2421;
+  font-size: 14px;
+}
+.tkd-cats { display: flex; flex-wrap: wrap; gap: 6px; }
+.tkd-layout, .tkd-atlas-layout { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 16px; align-items: start; }
+.tkd-list, .tkd-hand-regions { display: flex; flex-direction: column; gap: 8px; }
+.tkd-item-btn, .tkd-region-btn {
+  width: 100%;
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 6px;
+  border: 1px solid #cfd7d2;
+  background: #ffffff;
+  color: #1c2421;
+  cursor: pointer;
+}
+.tkd-item-btn strong, .tkd-region-btn { font-size: 15px; font-weight: 700; display: block; }
+.tkd-item-btn span { display: block; font-size: 13px; color: #4f5e58; }
+.tkd-item-btn[aria-pressed="true"], .tkd-region-btn[aria-pressed="true"] {
+  border-color: #194d3b;
+  background: #e6f0ec;
+}
+.tkd-detail {
+  padding: 18px 20px;
+  border-radius: 6px;
+  background: #ffffff;
+  border: 1px solid #cfd7d2;
+}
+.tkd-detail h3 { margin: 0 0 4px; font-family: var(--font-display); font-size: 22px; color: #194d3b; }
+.tkd-detail .tkd-hangul { margin: 0 0 12px; font-size: 14px; font-weight: 600; color: #4f5e58; }
+.tkd-detail p { margin: 0 0 10px; font-size: 15px; line-height: 1.55; }
+.tkd-detail .tkd-ref { font-size: 13px; color: #4f5e58; border-top: 1px solid #e1e6e3; padding-top: 10px; margin-top: 12px; }
+
+/* Pilot 6: WinLab Configurator */
+.demo-winlab {
+  background: #0e1419;
+  color: #eef3f7;
+  padding: 20px;
+  min-height: 492px;
+}
+.wl-demo-presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.wl-demo-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+.wl-policy-list { display: flex; flex-direction: column; gap: 10px; margin: 12px 0; }
+.wl-policy-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 4px;
+  background: #0e1419;
+  border: 1px solid #26343f;
+  font-size: 14px;
+  cursor: pointer;
+}
+.wl-policy-item input { width: 16px; height: 16px; accent-color: #6fc3f7; }
+.wl-summary-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  padding-top: 10px;
+  border-top: 1px solid #26343f;
+  font-size: 13px;
+  color: #a5b7c4;
+}
+.wl-summary-row strong { color: #eef3f7; }
+.wl-json-preview {
+  margin: 10px 0 0;
+  padding: 14px;
+  border-radius: 6px;
+  background: #090e12;
+  border: 1px solid #24323d;
+  color: #9ad6fa;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow: auto;
+  max-height: 330px;
+}
+
+.demo-viewport-frame[data-viewport="mobile"] .rpg-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.demo-viewport-frame[data-viewport="mobile"] .rpg-rolls-grid,
+.demo-viewport-frame[data-viewport="mobile"] .rpg-map-layout,
+.demo-viewport-frame[data-viewport="mobile"] .flood-controls,
+.demo-viewport-frame[data-viewport="mobile"] .flood-grid,
+.demo-viewport-frame[data-viewport="mobile"] .tkd-layout,
+.demo-viewport-frame[data-viewport="mobile"] .tkd-atlas-layout,
+.demo-viewport-frame[data-viewport="mobile"] .wl-demo-grid { grid-template-columns: 1fr; }
+.demo-viewport-frame[data-viewport="mobile"] .rpg-hp-box { align-items: flex-start; }
+
 /* Upcoming Catalog */
 .upcoming-demos {
   margin-top: 48px;
@@ -1097,10 +1348,19 @@
     grid-template-columns: 1fr;
     gap: 28px;
   }
+  .demo-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .sc-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .acad-progress-grid {
+  .acad-progress-grid,
+  .rpg-rolls-grid,
+  .rpg-map-layout,
+  .flood-grid,
+  .tkd-layout,
+  .tkd-atlas-layout,
+  .wl-demo-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -1110,6 +1370,15 @@
   .sc-demos,
   .sc-gallery {
     padding: 56px 0;
+  }
+  .demo-tabs {
+    grid-template-columns: 1fr;
+  }
+  .rpg-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .flood-controls {
+    grid-template-columns: 1fr;
   }
   .demo-stage-bg {
     padding: 12px;

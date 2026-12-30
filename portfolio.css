@@ -1,4 +1,20 @@
-/* cerjo.dev — Experiment B.1 (Consolidated: Exp B visual identity + Exp A stability & pager) */
+/* cerjo.dev — Self-hosted OFL-1.1 variable fonts + metric-matched local fallbacks */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 700 800;
+  font-display: swap;
+  src: url("/assets/fonts/bricolage-grotesque-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/assets/fonts/source-sans-3-latin.woff2") format("woff2");
+}
+
 @font-face {
   font-family: "Bricolage Fallback";
   src: local("Segoe UI Bold"), local("Segoe UI"), local("Arial Bold"), local("Arial");

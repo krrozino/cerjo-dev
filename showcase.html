@@ -21,9 +21,8 @@
 <meta name="twitter:image" content="https://cerjo.dev/og-image.jpg">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add('has-js')</script>
 <link rel="stylesheet" href="/portfolio.css">
 <link rel="stylesheet" href="/showcase.css">
@@ -63,11 +62,11 @@
       <dl class="sc-facts" aria-label="Resumo da curadoria do Showcase">
         <div>
           <dt>Acervo verificado</dt>
-          <dd>35 capturas aprovadas · 15 retidas em revisão</dd>
+          <dd>43 capturas aprovadas · 7 retidas em revisão</dd>
         </div>
         <div>
-          <dt>Pilotos interativos</dt>
-          <dd>AcademiaApp e Make Me Angel</dd>
+          <dt>Demonstrações interativas</dt>
+          <dd>6 módulos isolados (AcademiaApp, Make Me Angel, Livro Vermelho, FloodSim, Taekwondo e WinLab)</dd>
         </div>
         <div>
           <dt>Isolamento</dt>
@@ -83,8 +82,8 @@
       <div class="workbench-head">
         <div>
           <p class="kicker kicker-light">Ambiente demonstrativo reutilizável</p>
-          <h2 id="sc-demos-title">Demonstrações piloto dentro do portfólio</h2>
-          <p class="workbench-intro">Alterne entre os dois pilotos abaixo, ajuste a visualização entre desktop, tablet e mobile, expanda a área de inspeção ou reinicie o estado demonstrativo a qualquer momento.</p>
+          <h2 id="sc-demos-title">Demonstrações interativas dentro do portfólio</h2>
+          <p class="workbench-intro">Alterne entre os seis módulos demonstrativos abaixo, ajuste a visualização entre desktop, tablet e mobile, expanda a área de inspeção ou reinicie o estado em memória a qualquer momento.</p>
         </div>
         <div class="workbench-meta">
           <span class="status-note">Sem contas reais nem produção</span>
@@ -101,6 +100,22 @@
           <button type="button" class="wb-role" role="tab" id="demo-tab-angel" aria-selected="false" aria-controls="demo-panel-angel" tabindex="-1" data-demo="angel">
             <span class="wb-role-name">Make Me Angel</span>
             <span class="wb-role-sub">Preview navegável da landing</span>
+          </button>
+          <button type="button" class="wb-role" role="tab" id="demo-tab-rpg" aria-selected="false" aria-controls="demo-panel-rpg" tabindex="-1" data-demo="rpg">
+            <span class="wb-role-name">Livro Vermelho</span>
+            <span class="wb-role-sub">Ficha e mapa tático · fictício</span>
+          </button>
+          <button type="button" class="wb-role" role="tab" id="demo-tab-floodsim" aria-selected="false" aria-controls="demo-panel-floodsim" tabindex="-1" data-demo="floodsim">
+            <span class="wb-role-name">Pádua FloodSim</span>
+            <span class="wb-role-sub">Cenários sintéticos · experimental</span>
+          </button>
+          <button type="button" class="wb-role" role="tab" id="demo-tab-tkd" aria-selected="false" aria-controls="demo-panel-tkd" tabindex="-1" data-demo="tkd">
+            <span class="wb-role-name">Taekwondo</span>
+            <span class="wb-role-sub">Biblioteca pública e atlas</span>
+          </button>
+          <button type="button" class="wb-role" role="tab" id="demo-tab-winlab" aria-selected="false" aria-controls="demo-panel-winlab" tabindex="-1" data-demo="winlab">
+            <span class="wb-role-name">WinLab</span>
+            <span class="wb-role-sub">Configurador web · fictício</span>
           </button>
         </div>
 
@@ -259,6 +274,197 @@
                 </div>
               </div>
 
+              <!-- PILOTO 3: Livro Vermelho (SiteRPG) -->
+              <div class="demo-panel demo-rpg" id="demo-panel-rpg" role="tabpanel" aria-labelledby="demo-tab-rpg" hidden>
+                <div class="acad-topbar">
+                  <div class="acad-brand">
+                    <strong>Livro Vermelho Demo</strong>
+                    <span>Campanha fictícia "As Brumas de Eldora" · em memória</span>
+                  </div>
+                  <nav class="acad-nav" aria-label="Navegação da demonstração Livro Vermelho">
+                    <button type="button" class="acad-nav-btn" data-rpg-view="sheet" aria-pressed="true">Ficha de personagem</button>
+                    <button type="button" class="acad-nav-btn" data-rpg-view="map" aria-pressed="false">Mapa tático</button>
+                  </nav>
+                </div>
+
+                <div class="rpg-view" id="rpg-view-sheet">
+                  <div class="rpg-sheet-head">
+                    <div>
+                      <h3>Lyra do Vale</h3>
+                      <p>Patrulheira · Nível 3 · Personagem fictício sem foto pessoal</p>
+                    </div>
+                    <div class="rpg-hp-box">
+                      <span>Vida (PV): <strong id="rpg-hp-value">37 / 44</strong></span>
+                      <div class="rpg-hp-actions">
+                        <button type="button" class="acad-chip" id="rpg-hp-dmg">-5 dano</button>
+                        <button type="button" class="acad-chip" id="rpg-hp-heal">+5 cura</button>
+                        <button type="button" class="acad-chip" id="rpg-hp-rest">Descanso curto</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="rpg-stats" id="rpg-stats">
+                    <div class="rpg-stat"><span>FOR</span><strong>+1</strong><small>12</small></div>
+                    <div class="rpg-stat"><span>DES</span><strong>+3</strong><small>16</small></div>
+                    <div class="rpg-stat"><span>CON</span><strong>+2</strong><small>14</small></div>
+                    <div class="rpg-stat"><span>INT</span><strong>+0</strong><small>10</small></div>
+                    <div class="rpg-stat"><span>SAB</span><strong>+2</strong><small>15</small></div>
+                    <div class="rpg-stat"><span>CAR</span><strong>+1</strong><small>13</small></div>
+                  </div>
+                  <div class="rpg-rolls-grid">
+                    <div class="acad-card">
+                      <h3>Testes de perícia simulados (1d20 + bônus)</h3>
+                      <div class="rpg-skill-btns">
+                        <button type="button" class="btn-acad-primary" data-rpg-roll="Furtividade" data-bonus="5">Furtividade (+5)</button>
+                        <button type="button" class="btn-acad-primary" data-rpg-roll="Percepção" data-bonus="4">Percepção (+4)</button>
+                        <button type="button" class="btn-acad-primary" data-rpg-roll="Atletismo" data-bonus="3">Atletismo (+3)</button>
+                        <button type="button" class="btn-acad-primary" data-rpg-roll="Sobrevivência" data-bonus="4">Sobrevivência (+4)</button>
+                      </div>
+                    </div>
+                    <div class="acad-card">
+                      <h3>Registro de rolagens desta visita</h3>
+                      <ul class="acad-history-list" id="rpg-roll-log"></ul>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="rpg-view" id="rpg-view-map" hidden>
+                  <div class="rpg-map-layout">
+                    <div>
+                      <p class="rpg-map-hint" id="rpg-map-hint">Clique em um token para selecionar e depois em uma célula livre para mover (1 célula = 1,5 m).</p>
+                      <div class="rpg-grid" id="rpg-grid" role="grid" aria-label="Grade tática 6 por 5 demonstrativa"></div>
+                    </div>
+                    <aside class="acad-card rpg-init-panel">
+                      <div class="rpg-init-head">
+                        <h3>Ordem de iniciativa</h3>
+                        <span class="acad-badge" id="rpg-round">Rodada 1</span>
+                      </div>
+                      <ul class="rpg-init-list" id="rpg-init-list"></ul>
+                      <button type="button" class="btn-acad-primary rpg-next-turn" id="rpg-next-turn">Próximo turno</button>
+                    </aside>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PILOTO 4: Pádua FloodSim -->
+              <div class="demo-panel demo-flood" id="demo-panel-floodsim" role="tabpanel" aria-labelledby="demo-tab-floodsim" hidden>
+                <div class="flood-demo-banner" role="alert">
+                  <strong>Aviso científico obrigatório:</strong> Projeto experimental em desenvolvimento. Simulação com dados fictícios, sem valor de previsão oficial.
+                </div>
+                <div class="flood-controls">
+                  <label>Cenário A (cota sintética)
+                    <select id="flood-scen-a" class="acad-student-select">
+                      <option value="2.80">2,80 m · Atenção</option>
+                      <option value="3.40" selected>3,40 m · Cheia moderada</option>
+                      <option value="4.25">4,25 m · Cheia severa</option>
+                      <option value="5.10">5,10 m · Extremo sintético</option>
+                    </select>
+                  </label>
+                  <label>Cenário B (cota sintética)
+                    <select id="flood-scen-b" class="acad-student-select">
+                      <option value="3.40">3,40 m · Cheia moderada</option>
+                      <option value="4.25" selected>4,25 m · Cheia severa</option>
+                      <option value="5.10">5,10 m · Extremo sintético</option>
+                      <option value="5.80">5,80 m · Teste de limite</option>
+                    </select>
+                  </label>
+                  <label class="flood-slider-label">Replay sintético: <strong id="flood-hour-label">12:00</strong>
+                    <input type="range" id="flood-replay" min="0" max="24" step="1" value="12">
+                  </label>
+                </div>
+                <div class="flood-grid">
+                  <div class="flood-map-box">
+                    <svg id="flood-svg" viewBox="0 0 480 240" width="100%" height="220" role="img" aria-label="Comparação esquemática de polígonos sintéticos offline"></svg>
+                    <p class="flood-map-note">Geometria sintética offline · não representa cartografia oficial nem risco real de imóveis.</p>
+                  </div>
+                  <div class="flood-metrics-box">
+                    <table class="flood-table">
+                      <thead><tr><th>Indicador sintético</th><th>Cenário A</th><th>Cenário B</th></tr></thead>
+                      <tbody>
+                        <tr><td>Cota selecionada</td><td id="flood-cota-a">3,40 m</td><td id="flood-cota-b">4,25 m</td></tr>
+                        <tr><td>Área fictícia (ha)</td><td id="flood-area-a">418 ha</td><td id="flood-area-b">717 ha</td></tr>
+                        <tr><td>Cota no replay (<span id="flood-replay-hr">12:00</span>)</td><td id="flood-rep-a">3,40 m</td><td id="flood-rep-b">4,25 m</td></tr>
+                      </tbody>
+                    </table>
+                    <p class="flood-delta" id="flood-delta">Diferença sintética (B − A): +299 ha (+71,5%)</p>
+                    <div id="flood-curve" class="flood-curve" aria-label="Curva sintética de 24 horas"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PILOTO 5: Taekwondo para Todos -->
+              <div class="demo-panel demo-tkd" id="demo-panel-tkd" role="tabpanel" aria-labelledby="demo-tab-tkd" hidden>
+                <div class="tkd-topbar">
+                  <div>
+                    <strong>Taekwondo para Todos Demo</strong>
+                    <span>Biblioteca pública estática · iniciativa independente</span>
+                  </div>
+                  <nav class="acad-nav" aria-label="Navegação da demonstração Taekwondo">
+                    <button type="button" class="acad-chip" data-tkd-view="library" aria-pressed="true">Biblioteca de técnicas</button>
+                    <button type="button" class="acad-chip" data-tkd-view="atlas" aria-pressed="false">Atlas da mão</button>
+                  </nav>
+                </div>
+
+                <div class="tkd-view" id="tkd-view-library">
+                  <div class="tkd-search-bar">
+                    <input type="search" id="tkd-search" placeholder="Buscar técnica ou termo (ex.: Sonnal, palma, chute)…" aria-label="Buscar técnica na biblioteca">
+                    <div class="tkd-cats" role="group" aria-label="Filtrar categoria">
+                      <button type="button" class="acad-chip" data-tkd-cat="all" aria-pressed="true">Todas</button>
+                      <button type="button" class="acad-chip" data-tkd-cat="maos" aria-pressed="false">Mãos e punhos</button>
+                      <button type="button" class="acad-chip" data-tkd-cat="chutes" aria-pressed="false">Chutes</button>
+                      <button type="button" class="acad-chip" data-tkd-cat="poomsae" aria-pressed="false">Poomsae</button>
+                    </div>
+                  </div>
+                  <div class="tkd-layout">
+                    <div class="tkd-list" id="tkd-list"></div>
+                    <article class="tkd-detail" id="tkd-detail"></article>
+                  </div>
+                </div>
+
+                <div class="tkd-view" id="tkd-view-atlas" hidden>
+                  <div class="tkd-atlas-layout">
+                    <div class="tkd-hand-regions" role="group" aria-label="Selecionar região da mão">
+                      <button type="button" class="tkd-region-btn" data-hand-region="faca" aria-pressed="true">Faca da mão (Sonnal)</button>
+                      <button type="button" class="tkd-region-btn" data-hand-region="palma" aria-pressed="false">Base da palma (Batangson)</button>
+                      <button type="button" class="tkd-region-btn" data-hand-region="dorso" aria-pressed="false">Borda interna (Sonnaldeung)</button>
+                      <button type="button" class="tkd-region-btn" data-hand-region="punho" aria-pressed="false">Punho fechado (Jumeok)</button>
+                    </div>
+                    <article class="tkd-detail" id="tkd-atlas-detail"></article>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PILOTO 6: WinLab Configurator -->
+              <div class="demo-panel demo-winlab" id="demo-panel-winlab" role="tabpanel" aria-labelledby="demo-tab-winlab" hidden>
+                <div class="acad-topbar">
+                  <div class="acad-brand">
+                    <strong>WinLab Configurator Demo</strong>
+                    <span>Estação fictícia LAB-HORIZONTE-01 · simulação web sem ponte Windows</span>
+                  </div>
+                  <span class="acad-badge">AuditOnly · sem escrita real</span>
+                </div>
+                <div class="wl-demo-presets" role="group" aria-label="Selecionar perfil fictício">
+                  <button type="button" class="acad-chip" data-wl-preset="iniciante" aria-pressed="true">Escola Horizonte — Iniciante</button>
+                  <button type="button" class="acad-chip" data-wl-preset="intermediario" aria-pressed="false">Escola Horizonte — Intermediário</button>
+                  <button type="button" class="acad-chip" data-wl-preset="base" aria-pressed="false">Laboratório Base</button>
+                  <button type="button" class="acad-chip" data-wl-preset="totem" aria-pressed="false">Totem Público</button>
+                </div>
+                <div class="wl-demo-grid">
+                  <div class="acad-card">
+                    <h3>Políticas simuladas</h3>
+                    <div class="wl-policy-list" id="wl-policy-list"></div>
+                    <div class="wl-summary-row">
+                      <span>Estação: <strong>LAB-HORIZONTE-01</strong></span>
+                      <span>Contas fictícias: <strong>LabAdmin / Aluno</strong></span>
+                      <span>Ativas: <strong id="wl-active-count">0</strong></span>
+                    </div>
+                  </div>
+                  <div class="acad-card">
+                    <h3>Prévia JSON em memória</h3>
+                    <pre class="wl-json-preview" id="wl-json-preview"></pre>
+                  </div>
+                </div>
+              </div>
+
             </div>
           </div>
         </div>
@@ -277,14 +483,10 @@
       <!-- Catálogo preparado para futuras demos -->
       <div class="upcoming-demos" id="proximas-demos" aria-labelledby="upcoming-title">
         <div class="upcoming-head">
-          <h3 id="upcoming-title">Catálogo preparado para próximas demonstrações</h3>
-          <p>A infraestrutura acima foi desenhada para receber novos módulos isolados sem alterar o host compartilhado.</p>
+          <h3 id="upcoming-title">Próximas demonstrações planejadas</h3>
+          <p>Os 6 produtos do acervo inicial já possuem módulos ativos acima; a mesma infraestrutura receberá os próximos projetos quando autorizados.</p>
         </div>
         <div class="upcoming-grid" id="upcoming-grid">
-          <article class="upcoming-card"><span>Planejada · RPG sintético</span><h4>Livro Vermelho</h4><p>Ficha interativa e ordem de iniciativa com campanha fictícia em memória.</p></article>
-          <article class="upcoming-card upcoming-card--river"><span>Experimental · offline</span><h4>Pádua FloodSim</h4><p>Visualização sintética de cenários. Projeto experimental em desenvolvimento, sem valor de previsão oficial.</p></article>
-          <article class="upcoming-card"><span>Aguardando revisão de marca</span><h4>WinLab Configurator</h4><p>Demo web estática sem ponte Windows; retida até sanitização de capturas.</p></article>
-          <article class="upcoming-card"><span>Planejada · estática</span><h4>Taekwondo para Todos</h4><p>Biblioteca navegável de mãos, punhos e atlas corporal.</p></article>
           <article class="upcoming-card"><span>Em preparação</span><h4>STEEL</h4><p>Demonstração conceitual futura em ambiente isolado.</p></article>
           <article class="upcoming-card"><span>Em preparação</span><h4>Alquimia Clube</h4><p>Catálogo demonstrativo fictício sem dados reais.</p></article>
           <article class="upcoming-card"><span>Em preparação · privado</span><h4>Control Center</h4><p>Painel operacional com telemetria exclusivamente sintética.</p></article>
@@ -301,17 +503,18 @@
           <p class="kicker">Galeria curada</p>
           <h2 id="sc-gallery-title">Capturas aprovadas por projeto e dispositivo</h2>
         </div>
-        <p class="section-desc">As 35 imagens públicas foram convertidas para WebP com carregamento sob demanda. Clique em qualquer captura para ampliar em resolução completa e ler o contexto.</p>
+        <p class="section-desc">As 43 imagens públicas aprovadas (incluindo 6 novas capturas sanitizadas do WinLab) foram convertidas para WebP com carregamento sob demanda. Clique em qualquer captura para ampliar.</p>
       </div>
 
       <div class="sc-filters">
         <div class="sc-filter-group" id="filter-projects" role="group" aria-label="Filtrar galeria por projeto">
-          <button type="button" class="sc-filter-btn" data-project="all" aria-pressed="true">Todos (35)</button>
+          <button type="button" class="sc-filter-btn" data-project="all" aria-pressed="true">Todos (43)</button>
           <button type="button" class="sc-filter-btn" data-project="academia-app" aria-pressed="false">AcademiaApp (10)</button>
           <button type="button" class="sc-filter-btn" data-project="make-me-angel" aria-pressed="false">Make Me Angel (5)</button>
           <button type="button" class="sc-filter-btn" data-project="padua-floodsim" aria-pressed="false">Pádua FloodSim (6)</button>
-          <button type="button" class="sc-filter-btn" data-project="livro-vermelho" aria-pressed="false">Livro Vermelho (7)</button>
+          <button type="button" class="sc-filter-btn" data-project="livro-vermelho" aria-pressed="false">Livro Vermelho (9)</button>
           <button type="button" class="sc-filter-btn" data-project="taekwondo-para-todos" aria-pressed="false">Taekwondo (7)</button>
+          <button type="button" class="sc-filter-btn" data-project="winlab" aria-pressed="false">WinLab (6)</button>
         </div>
 
         <div class="sc-filter-row-bottom">
@@ -321,7 +524,7 @@
             <button type="button" class="sc-filter-btn" data-device="tablet" aria-pressed="false">Tablet</button>
             <button type="button" class="sc-filter-btn" data-device="mobile" aria-pressed="false">Mobile</button>
           </div>
-          <p class="sc-count" id="sc-count" aria-live="polite">Exibindo 9 de 35 capturas aprovadas</p>
+          <p class="sc-count" id="sc-count" aria-live="polite">Exibindo 9 de 43 capturas aprovadas</p>
         </div>
       </div>
 
@@ -351,16 +554,15 @@
         <summary class="archive-summary">
           <div class="archive-summary-text">
             <strong>Transparência de curadoria e integridade do acervo</strong>
-            <span>50/50 hashes SHA-256 conferidos · 35 aprovadas · 15 retidas em revisão de privacidade ou edição</span>
+            <span>50/50 hashes SHA-256 conferidos · 43 aprovadas (6 WinLab recapturadas e sanitizadas) · 7 retidas</span>
           </div>
           <span class="archive-toggle" aria-hidden="true"></span>
         </summary>
         <div class="sc-governance-body">
-          <p class="sc-gov-lead">Manifesto de origem conferido contra o hash de referência (<code>fcf13c33…c92e2</code>) e pacote ZIP original (<code>e25896db…8103</code>), sem divergências em nenhuma das 50 capturas. Os 15 arquivos abaixo <strong>não</strong> foram copiados para a pasta pública:</p>
+          <p class="sc-gov-lead">Manifesto original conferido contra <code>fcf13c33…c92e2</code> e ZIP <code>e25896db…8103</code> sem divergências. As 6 telas do <strong>WinLab</strong> foram recapturadas localmente da versão <code>0.9.4 RC (918fac8)</code> com nomes fictícios (<code>LAB-HORIZONTE-01</code> / <code>Escola Horizonte</code>), e 2 telas limpas do <strong>Livro Vermelho</strong> (<code>03.04</code> e <code>03.07</code>) foram promovidas após revisão individual. Os 7 itens abaixo permanecem retidos e <strong>não</strong> estão na pasta pública:</p>
           <div class="archive-table" id="sc-pending-list">
-            <article class="archive-row"><h3>WinLab (06.01–06.06)</h3><p>6 capturas retidas preventivamente por exibição de rótulo de cliente/marca (<code>LAB-MICROLINS-01</code> / Microlins). Aguardam autorização ou nova captura genérica.</p><span class="archive-status">Privacidade / marca</span></article>
-            <article class="archive-row"><h3>Make Me Angel (01.03, 01.04, 01.08)</h3><p>3 capturas retidas por conterem fotos de eventos com rostos identificáveis, menções a marcas de terceiros ou captura completa que inclui essas seções.</p><span class="archive-status">Privacidade / terceiros</span></article>
-            <article class="archive-row"><h3>Livro Vermelho (03.03, 03.04, 03.06, 03.07)</h3><p>4 capturas de repositório privado reservadas para curadoria editorial futura.</p><span class="archive-status">Curadoria editorial</span></article>
+            <article class="archive-row"><h3>Make Me Angel (01.03, 01.04, 01.08)</h3><p>3 capturas retidas por conterem fotos de eventos com rostos identificáveis, menções a marcas de terceiros ou captura completa incluindo essas seções.</p><span class="archive-status">Privacidade / terceiros</span></article>
+            <article class="archive-row"><h3>Livro Vermelho (03.03, 03.06)</h3><p>2 capturas retidas por redundância editorial (atributos em tablet 03.11 e painel do mestre 03.05 já cobrem o fluxo).</p><span class="archive-status">Curadoria editorial</span></article>
             <article class="archive-row"><h3>AcademiaApp (02.06) e Taekwondo (05.04)</h3><p>Edição de treino (redundante com 02.05) e formulário de currículo em rascunho.</p><span class="archive-status">Curadoria editorial</span></article>
           </div>
         </div>

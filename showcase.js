@@ -14,6 +14,22 @@
     angel: {
       id: 'angel',
       badge: 'Preview demonstrativo · preços ocultados · sem checkout'
+    },
+    rpg: {
+      id: 'rpg',
+      badge: 'Ambiente demonstrativo · campanha fictícia em memória · sem backend'
+    },
+    floodsim: {
+      id: 'floodsim',
+      badge: 'Estudo acadêmico offline · dados sintéticos · sem valor de previsão oficial'
+    },
+    tkd: {
+      id: 'tkd',
+      badge: 'Biblioteca pública demonstrativa · iniciativa educacional independente'
+    },
+    winlab: {
+      id: 'winlab',
+      badge: 'Configurador web demonstrativo · estação fictícia LAB-HORIZONTE-01 · sem ponte Windows'
     }
   };
 
@@ -67,10 +83,22 @@
     });
     document.getElementById('demo-panel-academia').hidden = id !== 'academia';
     document.getElementById('demo-panel-angel').hidden = id !== 'angel';
+    document.getElementById('demo-panel-rpg').hidden = id !== 'rpg';
+    document.getElementById('demo-panel-floodsim').hidden = id !== 'floodsim';
+    document.getElementById('demo-panel-tkd').hidden = id !== 'tkd';
+    document.getElementById('demo-panel-winlab').hidden = id !== 'winlab';
     if (id === 'angel' && angelState.mode === 'local') {
       renderAngelLocal(angelState.section);
     }
-    announce('Demonstração ativa: ' + (id === 'academia' ? 'AcademiaApp (dados fictícios).' : 'Make Me Angel (preview navegável).'));
+    var labels = {
+      academia: 'AcademiaApp (dados fictícios)',
+      angel: 'Make Me Angel (preview navegável)',
+      rpg: 'Livro Vermelho (campanha fictícia)',
+      floodsim: 'Pádua FloodSim (experimental · dados sintéticos)',
+      tkd: 'Taekwondo para Todos (biblioteca pública)',
+      winlab: 'WinLab (configurador fictício LAB-HORIZONTE-01)'
+    };
+    announce('Demonstração ativa: ' + labels[id] + '.');
   }
 
   /* =========================================================================
@@ -419,6 +447,304 @@
     }, 8000);
   }
 
+  /* =========================================================================
+   * 4. Pilot 3 — Livro Vermelho (Fictional Character Sheet & Tactical Map)
+   * ========================================================================= */
+  function createInitialRpgState() {
+    return {
+      view: 'sheet',
+      hp: 37,
+      maxHp: 44,
+      rollLog: ['Exemplo inicial: Percepção = 16 (d20: 12 + 4)'],
+      selectedToken: 'lyra',
+      round: 1,
+      turnIndex: 0,
+      tokens: [
+        { id: 'lyra', label: 'LV', name: 'Lyra do Vale', side: 'ally', init: 21, x: 1, y: 2 },
+        { id: 'doran', label: 'DF', name: 'Doran', side: 'ally', init: 16, x: 1, y: 3 },
+        { id: 'mira', label: 'MA', name: 'Mira', side: 'ally', init: 14, x: 0, y: 2 },
+        { id: 'sentinela', label: 'S1', name: 'Sentinela', side: 'enemy', init: 18, x: 4, y: 2 },
+        { id: 'batedor', label: 'B1', name: 'Batedor', side: 'enemy', init: 11, x: 4, y: 3 }
+      ]
+    };
+  }
+  var rpgState = createInitialRpgState();
+  var rpgNavBtns = Array.prototype.slice.call(document.querySelectorAll('[data-rpg-view]'));
+
+  function renderRpgView(view) {
+    rpgState.view = view;
+    rpgNavBtns.forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-rpg-view') === view ? 'true' : 'false');
+    });
+    document.getElementById('rpg-view-sheet').hidden = view !== 'sheet';
+    document.getElementById('rpg-view-map').hidden = view !== 'map';
+    renderRpgSheet();
+    renderRpgMap();
+  }
+
+  function renderRpgSheet() {
+    document.getElementById('rpg-hp-value').textContent = rpgState.hp + ' / ' + rpgState.maxHp;
+    var log = document.getElementById('rpg-roll-log');
+    log.innerHTML = '';
+    rpgState.rollLog.slice(0, 5).forEach(function (entry) {
+      var li = document.createElement('li');
+      li.textContent = entry;
+      log.appendChild(li);
+    });
+  }
+
+  function renderRpgMap() {
+    var gridEl = document.getElementById('rpg-grid');
+    gridEl.innerHTML = '';
+    for (var y = 0; y < 5; y++) {
+      for (var x = 0; x < 6; x++) {
+        (function (cx, cy) {
+          var tok = rpgState.tokens.find(function (t) { return t.x === cx && t.y === cy; });
+          var cell = document.createElement('button');
+          cell.type = 'button';
+          cell.className = 'rpg-cell' + (tok && tok.id === rpgState.selectedToken ? ' is-selected' : '');
+          cell.setAttribute('data-cell', cx + ',' + cy);
+          cell.setAttribute('aria-label', tok ? tok.name + ' em (' + (cx + 1) + ',' + (cy + 1) + ')' : 'Célula livre (' + (cx + 1) + ',' + (cy + 1) + ')');
+          if (tok) {
+            var span = document.createElement('span');
+            span.className = 'rpg-token is-' + tok.side;
+            span.textContent = tok.label;
+            cell.appendChild(span);
+          }
+          cell.addEventListener('click', function () {
+            if (tok) {
+              rpgState.selectedToken = tok.id;
+              document.getElementById('rpg-map-hint').textContent = tok.name + ' selecionado(a). Clique em uma célula livre para mover.';
+              renderRpgMap();
+            } else {
+              var sel = rpgState.tokens.find(function (t) { return t.id === rpgState.selectedToken; });
+              if (!sel) return;
+              var dist = Math.max(Math.abs(cx - sel.x), Math.abs(cy - sel.y)) * 1.5;
+              sel.x = cx;
+              sel.y = cy;
+              var msg = sel.name + ' movido(a) para (' + (cx + 1) + ',' + (cy + 1) + ') — ' + dist.toFixed(1).replace('.', ',') + ' m.';
+              document.getElementById('rpg-map-hint').textContent = msg;
+              announce(msg);
+              renderRpgMap();
+            }
+          });
+          gridEl.appendChild(cell);
+        })(x, y);
+      }
+    }
+
+    var sorted = rpgState.tokens.slice().sort(function (a, b) { return b.init - a.init; });
+    document.getElementById('rpg-round').textContent = 'Rodada ' + rpgState.round;
+    var initList = document.getElementById('rpg-init-list');
+    initList.innerHTML = '';
+    sorted.forEach(function (t, i) {
+      var li = document.createElement('li');
+      if (i === rpgState.turnIndex % sorted.length) li.className = 'is-active';
+      li.innerHTML = '<span></span><strong></strong>';
+      li.querySelector('span').textContent = t.name;
+      li.querySelector('strong').textContent = String(t.init);
+      initList.appendChild(li);
+    });
+  }
+
+  /* =========================================================================
+   * 5. Pilot 4 — Pádua FloodSim (Synthetic Offline Scenarios + Disclaimers)
+   * ========================================================================= */
+  var FLOOD_AREAS = {
+    '2.80': 210,
+    '3.40': 418,
+    '4.25': 717,
+    '5.10': 1032,
+    '5.80': 1290
+  };
+  function renderFloodSim() {
+    var selA = document.getElementById('flood-scen-a').value;
+    var selB = document.getElementById('flood-scen-b').value;
+    var hr = Number(document.getElementById('flood-replay').value);
+    var hrTxt = (hr < 10 ? '0' : '') + hr + ':00';
+    var areaA = FLOOD_AREAS[selA];
+    var areaB = FLOOD_AREAS[selB];
+    var diff = areaB - areaA;
+    var pct = areaA ? ((diff / areaA) * 100).toFixed(1) : '0.0';
+    var factor = 0.55 + 0.45 * Math.sin(((hr - 4) / 20) * Math.PI);
+    var repA = (Number(selA) * Math.max(0.45, factor)).toFixed(2).replace('.', ',');
+    var repB = (Number(selB) * Math.max(0.45, factor)).toFixed(2).replace('.', ',');
+
+    document.getElementById('flood-hour-label').textContent = hrTxt;
+    document.getElementById('flood-replay-hr').textContent = hrTxt;
+    document.getElementById('flood-cota-a').textContent = selA.replace('.', ',') + ' m';
+    document.getElementById('flood-cota-b').textContent = selB.replace('.', ',') + ' m';
+    document.getElementById('flood-area-a').textContent = areaA + ' ha';
+    document.getElementById('flood-area-b').textContent = areaB + ' ha';
+    document.getElementById('flood-rep-a').textContent = repA + ' m';
+    document.getElementById('flood-rep-b').textContent = repB + ' m';
+    document.getElementById('flood-delta').textContent =
+      'Diferença sintética (B − A): ' + (diff >= 0 ? '+' : '') + diff + ' ha (' + (diff >= 0 ? '+' : '') + pct.replace('.', ',') + '%)';
+
+    var scaleA = 0.35 + (areaA / 1400) * 0.6;
+    var scaleB = 0.35 + (areaB / 1400) * 0.6;
+    var svg = document.getElementById('flood-svg');
+    svg.innerHTML =
+      '<rect x="0" y="0" width="480" height="240" fill="#e6f0ed"/>' +
+      '<path d="M0 110 C110 85 210 140 340 108 S450 90 480 120" fill="none" stroke="#1c5b52" stroke-width="5" opacity="0.45"/>' +
+      '<ellipse cx="240" cy="118" rx="' + Math.round(170 * scaleB) + '" ry="' + Math.round(88 * scaleB) + '" fill="#0b5a8a" opacity="0.22" stroke="#0b5a8a" stroke-width="2"/>' +
+      '<ellipse cx="240" cy="118" rx="' + Math.round(170 * scaleA) + '" ry="' + Math.round(88 * scaleA) + '" fill="#1c5b52" opacity="0.30" stroke="#1c5b52" stroke-width="2"/>' +
+      '<text x="16" y="24" font-size="12" font-weight="700" fill="#10302b">Polígonos sintéticos — A (verde) vs. B (azul)</text>' +
+      '<text x="16" y="226" font-size="11" fill="#355851">Replay offline: ' + hrTxt + ' · sem valor de previsão oficial</text>';
+
+    var ptsA = [], ptsB = [];
+    for (var i = 0; i <= 24; i += 2) {
+      var x = 14 + (i / 24) * 292;
+      var f = Math.max(0.45, 0.55 + 0.45 * Math.sin(((i - 4) / 20) * Math.PI));
+      var yA = 76 - ((Number(selA) * f) / 6.0) * 60;
+      var yB = 76 - ((Number(selB) * f) / 6.0) * 60;
+      ptsA.push(x.toFixed(1) + ',' + yA.toFixed(1));
+      ptsB.push(x.toFixed(1) + ',' + yB.toFixed(1));
+    }
+    var markerX = (14 + (hr / 24) * 292).toFixed(1);
+    document.getElementById('flood-curve').innerHTML =
+      '<svg viewBox="0 0 320 88" width="100%" height="88" role="img" aria-label="Curva hidrométrica sintética de 24 horas">' +
+      '<line x1="' + markerX + '" y1="8" x2="' + markerX + '" y2="80" stroke="#809c96" stroke-dasharray="3 3"/>' +
+      '<polyline fill="none" stroke="#1c5b52" stroke-width="2" points="' + ptsA.join(' ') + '"/>' +
+      '<polyline fill="none" stroke="#0b5a8a" stroke-width="2" points="' + ptsB.join(' ') + '"/>' +
+      '</svg>';
+  }
+
+  /* =========================================================================
+   * 6. Pilot 5 — Taekwondo para Todos (Public Library & Hand Atlas)
+   * ========================================================================= */
+  var TKD_ITEMS = [
+    { id: 'sonnal', name: 'Sonnal', hangul: '손날 · Borda externa da mão', cat: 'maos', desc: 'Superfície de contato formada pela borda externa da mão aberta, entre o punho e o dedo mínimo, com dedos unidos e estendidos.', ref: 'Biblioteca pública · categoria Mãos e punhos' },
+    { id: 'sonnaldeung', name: 'Sonnaldeung', hangul: '손날등 · Borda interna da mão', cat: 'maos', desc: 'Superfície oposta ao Sonnal, situada na lateral do indicador com polegar recolhido junto à palma.', ref: 'Biblioteca pública · categoria Mãos e punhos' },
+    { id: 'batangson', name: 'Batangson', hangul: '바탕손 · Base da palma', cat: 'maos', desc: 'Parte inferior da palma usada em defesas e empurrões frontais, mantendo o punho estendido para trás.', ref: 'Biblioteca pública · categoria Mãos e punhos' },
+    { id: 'jumeok', name: 'Jumeok', hangul: '주먹 · Punho fechado', cat: 'maos', desc: 'Formação básica de punho com dedos firmemente dobrados e polegar posicionado sobre as falanges médias.', ref: 'Biblioteca pública · categoria Mãos e punhos' },
+    { id: 'apchagi', name: 'Ap Chagi', hangul: '앞차기 · Chute frontal', cat: 'chutes', desc: 'Chute direto com elevação do joelho e extensão rápida usando a bola do pé (Ap Chuk) como ponto de impacto.', ref: 'Biblioteca pública · categoria Chutes' },
+    { id: 'taegeuk1', name: 'Taegeuk Il Jang', hangul: '태극 1장 · Primeiro Poomsae', cat: 'poomsae', desc: 'Primeira forma da série Taegeuk, associada ao trigrama Keon (Céu) e aos fundamentos de base e defesa baixa.', ref: 'Biblioteca pública · Panorama dos oito Taegeuk' }
+  ];
+  var TKD_REGIONS = {
+    faca: { title: 'Faca da mão (Sonnal)', hangul: '손날 · borda externa', body: 'Utilizada em bloqueios e golpes lineares ou circulares. Mantém os dedos firmes e alinhados ao antebraço.', ref: 'Referência: Ficha pública Sonnal' },
+    palma: { title: 'Base da palma (Batangson)', hangul: '바탕손 · apoio palmar', body: 'Superfície acolchoada na base da mão, indicada para desvios frontais e defesas de controle de distância.', ref: 'Referência: Biblioteca pública Mãos e punhos' },
+    dorso: { title: 'Borda interna (Sonnaldeung)', hangul: '손날등 · lateral radial', body: 'Borda voltada ao polegar; exige atenção ao recolhimento correto do polegar para evitar lesões.', ref: 'Referência: Biblioteca pública Mãos e punhos' },
+    punho: { title: 'Punho fechado (Jumeok)', hangul: '주먹 · alinhamento frontal', body: 'Impacto concentrado nos dois primeiros nós dos dedos (Seondo), alinhados com os ossos do antebraço.', ref: 'Referência: Atlas da mão' }
+  };
+  var tkdState = { view: 'library', cat: 'all', query: '', selectedId: 'sonnal', region: 'faca' };
+
+  function renderTkdLibrary() {
+    var q = tkdState.query.trim().toLowerCase();
+    var matches = TKD_ITEMS.filter(function (it) {
+      var catOk = tkdState.cat === 'all' || it.cat === tkdState.cat;
+      var qOk = !q || (it.name + ' ' + it.hangul + ' ' + it.desc).toLowerCase().indexOf(q) !== -1;
+      return catOk && qOk;
+    });
+    if (matches.length && !matches.some(function (m) { return m.id === tkdState.selectedId; })) {
+      tkdState.selectedId = matches[0].id;
+    }
+    var listEl = document.getElementById('tkd-list');
+    listEl.innerHTML = '';
+    if (!matches.length) {
+      listEl.innerHTML = '<p style="font-size:14px;color:#4f5e58">Nenhum termo encontrado para esta busca.</p>';
+      return;
+    }
+    matches.forEach(function (it) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tkd-item-btn';
+      b.setAttribute('aria-pressed', it.id === tkdState.selectedId ? 'true' : 'false');
+      b.innerHTML = '<strong></strong><span></span>';
+      b.querySelector('strong').textContent = it.name;
+      b.querySelector('span').textContent = it.hangul;
+      b.addEventListener('click', function () {
+        tkdState.selectedId = it.id;
+        renderTkdLibrary();
+      });
+      listEl.appendChild(b);
+    });
+    var active = matches.find(function (m) { return m.id === tkdState.selectedId; }) || matches[0];
+    document.getElementById('tkd-detail').innerHTML =
+      '<h3>' + active.name + '</h3>' +
+      '<p class="tkd-hangul">' + active.hangul + '</p>' +
+      '<p>' + active.desc + '</p>' +
+      '<p class="tkd-ref">' + active.ref + '</p>';
+  }
+
+  function renderTkdAtlas() {
+    var btns = Array.prototype.slice.call(document.querySelectorAll('[data-hand-region]'));
+    btns.forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-hand-region') === tkdState.region ? 'true' : 'false');
+    });
+    var r = TKD_REGIONS[tkdState.region];
+    document.getElementById('tkd-atlas-detail').innerHTML =
+      '<h3>' + r.title + '</h3>' +
+      '<p class="tkd-hangul">' + r.hangul + '</p>' +
+      '<p>' + r.body + '</p>' +
+      '<p class="tkd-ref">' + r.ref + '</p>';
+  }
+
+  /* =========================================================================
+   * 7. Pilot 6 — WinLab Configurator (Fictional LAB-HORIZONTE-01)
+   * ========================================================================= */
+  var WL_POLICIES = [
+    { key: 'blockCmd', label: 'Bloquear Prompt de Comando para conta Aluno' },
+    { key: 'blockRegedit', label: 'Bloquear Editor de Registro' },
+    { key: 'restrictControlPanel', label: 'Restringir Painel de Controle' },
+    { key: 'blockUsbExec', label: 'Bloquear executáveis em pendrives' },
+    { key: 'createRestorePoint', label: 'Criar ponto de reversão antes de aplicar' },
+    { key: 'enableAuditLog', label: 'Gerar log de auditoria local' }
+  ];
+  var WL_PRESETS = {
+    iniciante: { name: 'Escola Horizonte — Iniciante', blockCmd: true, blockRegedit: true, restrictControlPanel: true, blockUsbExec: true, createRestorePoint: true, enableAuditLog: true },
+    intermediario: { name: 'Escola Horizonte — Intermediário', blockCmd: true, blockRegedit: true, restrictControlPanel: false, blockUsbExec: true, createRestorePoint: true, enableAuditLog: true },
+    base: { name: 'Laboratório Base', blockCmd: false, blockRegedit: true, restrictControlPanel: false, blockUsbExec: false, createRestorePoint: true, enableAuditLog: true },
+    totem: { name: 'Totem Público', blockCmd: true, blockRegedit: true, restrictControlPanel: true, blockUsbExec: true, createRestorePoint: true, enableAuditLog: true }
+  };
+  var wlState = { preset: 'iniciante', policies: Object.assign({}, WL_PRESETS.iniciante) };
+
+  function renderWinLab() {
+    var pBtns = Array.prototype.slice.call(document.querySelectorAll('[data-wl-preset]'));
+    pBtns.forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-wl-preset') === wlState.preset ? 'true' : 'false');
+    });
+    var listEl = document.getElementById('wl-policy-list');
+    listEl.innerHTML = '';
+    var activeCount = 0;
+    WL_POLICIES.forEach(function (pol) {
+      var checked = !!wlState.policies[pol.key];
+      if (checked) activeCount += 1;
+      var lbl = document.createElement('label');
+      lbl.className = 'wl-policy-item';
+      var cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = checked;
+      cb.setAttribute('data-wl-policy', pol.key);
+      cb.addEventListener('change', function () {
+        wlState.policies[pol.key] = cb.checked;
+        renderWinLab();
+      });
+      var sp = document.createElement('span');
+      sp.textContent = pol.label;
+      lbl.appendChild(cb);
+      lbl.appendChild(sp);
+      listEl.appendChild(lbl);
+    });
+    document.getElementById('wl-active-count').textContent = activeCount + ' / ' + WL_POLICIES.length;
+    var previewObj = {
+      mode: 'AuditOnly (simulacao web)',
+      station: 'LAB-HORIZONTE-01',
+      institution: 'Escola Horizonte (ficticia)',
+      profile: wlState.policies.name,
+      accounts: { admin: 'LabAdmin', standard: 'Aluno' },
+      policies: {
+        blockCmd: !!wlState.policies.blockCmd,
+        blockRegedit: !!wlState.policies.blockRegedit,
+        restrictControlPanel: !!wlState.policies.restrictControlPanel,
+        blockUsbExec: !!wlState.policies.blockUsbExec,
+        createRestorePoint: !!wlState.policies.createRestorePoint,
+        enableAuditLog: !!wlState.policies.enableAuditLog
+      }
+    };
+    document.getElementById('wl-json-preview').textContent = JSON.stringify(previewObj, null, 2);
+  }
+
   /* Bind Demo Host Events */
   if (demoHost) {
     demoTabs.forEach(function (tab, idx) {
@@ -454,10 +780,30 @@
         acadState = createInitialAcadState();
         document.getElementById('acad-workout-feedback').textContent = '';
         renderAcadView('trainer');
-      } else {
+      } else if (activeDemo === 'angel') {
         unmountAngelLive('');
         setViewport('desktop');
         renderAngelLocal('inicio');
+      } else if (activeDemo === 'rpg') {
+        rpgState = createInitialRpgState();
+        renderRpgView('sheet');
+      } else if (activeDemo === 'floodsim') {
+        document.getElementById('flood-scen-a').value = '3.40';
+        document.getElementById('flood-scen-b').value = '4.25';
+        document.getElementById('flood-replay').value = '12';
+        renderFloodSim();
+      } else if (activeDemo === 'tkd') {
+        tkdState = { view: 'library', cat: 'all', query: '', selectedId: 'sonnal', region: 'faca' };
+        document.getElementById('tkd-search').value = '';
+        document.querySelectorAll('[data-tkd-view]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-tkd-view') === 'library' ? 'true' : 'false'); });
+        document.querySelectorAll('[data-tkd-cat]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-tkd-cat') === 'all' ? 'true' : 'false'); });
+        document.getElementById('tkd-view-library').hidden = false;
+        document.getElementById('tkd-view-atlas').hidden = true;
+        renderTkdLibrary();
+        renderTkdAtlas();
+      } else if (activeDemo === 'winlab') {
+        wlState = { preset: 'iniciante', policies: Object.assign({}, WL_PRESETS.iniciante) };
+        renderWinLab();
       }
       announce('Demonstração reiniciada para o estado inicial.');
     });
@@ -504,6 +850,93 @@
     renderStudents();
     renderExercises();
     renderProgress();
+
+    // Bind & hydrate Pilot 3 (Livro Vermelho)
+    rpgNavBtns.forEach(function (b) {
+      b.addEventListener('click', function () { renderRpgView(b.getAttribute('data-rpg-view')); });
+    });
+    document.getElementById('rpg-hp-dmg').addEventListener('click', function () {
+      rpgState.hp = Math.max(0, rpgState.hp - 5);
+      renderRpgSheet();
+    });
+    document.getElementById('rpg-hp-heal').addEventListener('click', function () {
+      rpgState.hp = Math.min(rpgState.maxHp, rpgState.hp + 5);
+      renderRpgSheet();
+    });
+    document.getElementById('rpg-hp-rest').addEventListener('click', function () {
+      rpgState.hp = Math.min(rpgState.maxHp, rpgState.hp + 8);
+      rpgState.rollLog.unshift('Descanso curto: recuperou até 8 PV fictícios');
+      renderRpgSheet();
+    });
+    document.querySelectorAll('[data-rpg-roll]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var skill = btn.getAttribute('data-rpg-roll');
+        var bonus = Number(btn.getAttribute('data-bonus'));
+        var die = Math.floor(Math.random() * 20) + 1;
+        var entry = skill + ' = ' + (die + bonus) + ' (d20: ' + die + ' + ' + bonus + ')';
+        rpgState.rollLog.unshift(entry);
+        renderRpgSheet();
+        announce('Rolagem simulada: ' + entry);
+      });
+    });
+    document.getElementById('rpg-next-turn').addEventListener('click', function () {
+      rpgState.turnIndex += 1;
+      if (rpgState.turnIndex % rpgState.tokens.length === 0) rpgState.round += 1;
+      renderRpgMap();
+    });
+    renderRpgSheet();
+    renderRpgMap();
+
+    // Bind & hydrate Pilot 4 (Pádua FloodSim)
+    document.getElementById('flood-scen-a').addEventListener('change', renderFloodSim);
+    document.getElementById('flood-scen-b').addEventListener('change', renderFloodSim);
+    document.getElementById('flood-replay').addEventListener('input', renderFloodSim);
+    renderFloodSim();
+
+    // Bind & hydrate Pilot 5 (Taekwondo para Todos)
+    document.querySelectorAll('[data-tkd-view]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var v = btn.getAttribute('data-tkd-view');
+        tkdState.view = v;
+        document.querySelectorAll('[data-tkd-view]').forEach(function (b) {
+          b.setAttribute('aria-pressed', b.getAttribute('data-tkd-view') === v ? 'true' : 'false');
+        });
+        document.getElementById('tkd-view-library').hidden = v !== 'library';
+        document.getElementById('tkd-view-atlas').hidden = v !== 'atlas';
+      });
+    });
+    document.getElementById('tkd-search').addEventListener('input', function (ev) {
+      tkdState.query = ev.target.value;
+      renderTkdLibrary();
+    });
+    document.querySelectorAll('[data-tkd-cat]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        tkdState.cat = btn.getAttribute('data-tkd-cat');
+        document.querySelectorAll('[data-tkd-cat]').forEach(function (b) {
+          b.setAttribute('aria-pressed', b.getAttribute('data-tkd-cat') === tkdState.cat ? 'true' : 'false');
+        });
+        renderTkdLibrary();
+      });
+    });
+    document.querySelectorAll('[data-hand-region]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        tkdState.region = btn.getAttribute('data-hand-region');
+        renderTkdAtlas();
+      });
+    });
+    renderTkdLibrary();
+    renderTkdAtlas();
+
+    // Bind & hydrate Pilot 6 (WinLab Configurator)
+    document.querySelectorAll('[data-wl-preset]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var p = btn.getAttribute('data-wl-preset');
+        wlState.preset = p;
+        wlState.policies = Object.assign({}, WL_PRESETS[p]);
+        renderWinLab();
+      });
+    });
+    renderWinLab();
   }
 
   /* =========================================================================
