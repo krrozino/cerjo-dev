@@ -354,23 +354,23 @@
 
   var ANGEL_MAP = {
     inicio: {
-      desktop: { src: '/assets/showcase/make-me-angel/make-me-angel-01-01-full.webp', w: 1440, h: 810, alt: 'Make Me Angel — página inicial desktop com preços ocultados' },
-      mobile: { src: '/assets/showcase/make-me-angel/make-me-angel-01-05-full.webp', w: 780, h: 1688, alt: 'Make Me Angel — página inicial mobile com preços ocultados' },
+      desktop: { src: '/assets/showcase/make-me-angel/make-me-angel-01-01.5980842b-full.webp', w: 1440, h: 810, alt: 'Make Me Angel — página inicial desktop com preços ocultados' },
+      mobile: { src: '/assets/showcase/make-me-angel/make-me-angel-01-05.0339e1b3-full.webp', w: 780, h: 1688, alt: 'Make Me Angel — página inicial mobile com preços ocultados' },
       caption: 'Seção inicial (revisão 84f9136 · preços ocultados · sem checkout). Troque o formato na barra acima para comparar desktop e mobile.'
     },
     metodo: {
-      desktop: { src: '/assets/showcase/make-me-angel/make-me-angel-01-02-full.webp', w: 1440, h: 810, alt: 'Make Me Angel — método de atendimento em desktop' },
-      mobile: { src: '/assets/showcase/make-me-angel/make-me-angel-01-05-full.webp', w: 780, h: 1688, alt: 'Make Me Angel — visualização mobile do início e estrutura' },
+      desktop: { src: '/assets/showcase/make-me-angel/make-me-angel-01-02.2e16a341-full.webp', w: 1440, h: 810, alt: 'Make Me Angel — método de atendimento em desktop' },
+      mobile: { src: '/assets/showcase/make-me-angel/make-me-angel-01-05.0339e1b3-full.webp', w: 780, h: 1688, alt: 'Make Me Angel — visualização mobile do início e estrutura' },
       caption: 'Método de atendimento apresentado em etapas claras. Captura aprovada sem dados privados de clientes.'
     },
     materiais: {
-      desktop: { src: '/assets/showcase/make-me-angel/make-me-angel-01-06-full.webp', w: 780, h: 1688, alt: 'Make Me Angel — materiais do curso em captura mobile' },
-      mobile: { src: '/assets/showcase/make-me-angel/make-me-angel-01-06-full.webp', w: 780, h: 1688, alt: 'Make Me Angel — materiais do curso em captura mobile' },
+      desktop: { src: '/assets/showcase/make-me-angel/make-me-angel-01-06.9d5bffc8-full.webp', w: 780, h: 1688, alt: 'Make Me Angel — materiais do curso em captura mobile' },
+      mobile: { src: '/assets/showcase/make-me-angel/make-me-angel-01-06.9d5bffc8-full.webp', w: 780, h: 1688, alt: 'Make Me Angel — materiais do curso em captura mobile' },
       caption: 'Apresentação dos materiais do curso (captura mobile aprovada).'
     },
     faq: {
-      desktop: { src: '/assets/showcase/make-me-angel/make-me-angel-01-07-full.webp', w: 780, h: 1688, alt: 'Make Me Angel — dúvidas frequentes' },
-      mobile: { src: '/assets/showcase/make-me-angel/make-me-angel-01-07-full.webp', w: 780, h: 1688, alt: 'Make Me Angel — dúvidas frequentes' },
+      desktop: { src: '/assets/showcase/make-me-angel/make-me-angel-01-07.d6a814e6-full.webp', w: 780, h: 1688, alt: 'Make Me Angel — dúvidas frequentes' },
+      mobile: { src: '/assets/showcase/make-me-angel/make-me-angel-01-07.d6a814e6-full.webp', w: 780, h: 1688, alt: 'Make Me Angel — dúvidas frequentes' },
       caption: 'Dúvidas frequentes simuladas localmente em HTML nativo, além da captura aprovada.'
     }
   };

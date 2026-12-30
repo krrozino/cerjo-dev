@@ -4,7 +4,7 @@
   font-style: normal;
   font-weight: 700 800;
   font-display: swap;
-  src: url("/assets/fonts/bricolage-grotesque-latin.woff2") format("woff2");
+  src: url("/assets/fonts/bricolage-grotesque-latin.183c5d98.woff2") format("woff2");
 }
 
 @font-face {
@@ -12,7 +12,7 @@
   font-style: normal;
   font-weight: 400 700;
   font-display: swap;
-  src: url("/assets/fonts/source-sans-3-latin.woff2") format("woff2");
+  src: url("/assets/fonts/source-sans-3-latin.19143dca.woff2") format("woff2");
 }
 
 @font-face {

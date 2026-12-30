@@ -28,7 +28,7 @@
   ],
   "headers": [
     {
-      "source": "/assets/fonts/(.*)",
+      "source": "/assets/fonts/(.*\\.[0-9a-f]{8}\\.woff2)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -37,7 +37,7 @@
       ]
     },
     {
-      "source": "/assets/showcase/(.*)",
+      "source": "/assets/showcase/(.*\\.[0-9a-f]{8}-(?:thumb|full)\\.webp)",
       "headers": [
         {
           "key": "Cache-Control",

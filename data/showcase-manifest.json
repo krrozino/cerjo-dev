@@ -14,7 +14,8 @@
     "totalSourceApprovedBytes": 7558471,
     "totalThumbWebpBytes": 733990,
     "totalFullWebpBytes": 2188942,
-    "generatedAt": "2026-12-30T19:31:01.343Z"
+    "generatedAt": "2026-12-30T19:31:01.343Z",
+    "cacheVersioning": "content-hash-filename-sha256-8"
   },
   "projects": [
     {
@@ -141,16 +142,18 @@
       "privacyNote": "Landing autorizada pelo solicitante; preços ocultados na coleta local.",
       "requiredDisclaimer": null,
       "thumb": {
-        "src": "/assets/showcase/make-me-angel/make-me-angel-01-01-thumb.webp",
+        "src": "/assets/showcase/make-me-angel/make-me-angel-01-01.879aaeaa-thumb.webp",
         "width": 640,
         "height": 360,
-        "bytes": 11740
+        "bytes": 11740,
+        "contentHash": "879aaeaa"
       },
       "full": {
-        "src": "/assets/showcase/make-me-angel/make-me-angel-01-01-full.webp",
+        "src": "/assets/showcase/make-me-angel/make-me-angel-01-01.5980842b-full.webp",
         "width": 1440,
         "height": 810,
-        "bytes": 46666
+        "bytes": 46666,
+        "contentHash": "5980842b"
       },
       "alt": "Make Me Angel — Página inicial (desktop)"
     },
@@ -172,16 +175,18 @@
       "privacyNote": "Landing autorizada; conteúdo institucional sem dados pessoais de clientes.",
       "requiredDisclaimer": null,
       "thumb": {
-        "src": "/assets/showcase/make-me-angel/make-me-angel-01-02-thumb.webp",
+        "src": "/assets/showcase/make-me-angel/make-me-angel-01-02.c4ac9837-thumb.webp",
         "width": 640,
         "height": 360,
-        "bytes": 12414
+        "bytes": 12414,
+        "contentHash": "c4ac9837"
       },
       "full": {
-        "src": "/assets/showcase/make-me-angel/make-me-angel-01-02-full.webp",
+        "src": "/assets/showcase/make-me-angel/make-me-angel-01-02.2e16a341-full.webp",
         "width": 1440,
         "height": 810,
-        "bytes": 52778
+        "bytes": 52778,
+        "contentHash": "2e16a341"
       },
       "alt": "Make Me Angel — Método de atendimento (desktop)"
     },
@@ -203,16 +208,18 @@
       "privacyNote": "Landing autorizada; preços ocultados na coleta local.",
       "requiredDisclaimer": null,
       "thumb": {
-        "src": "/assets/showcase/make-me-angel/make-me-angel-01-05-thumb.webp",
+        "src": "/assets/showcase/make-me-angel/make-me-angel-01-05.1b530be1-thumb.webp",
         "width": 420,
         "height": 909,
-        "bytes": 27668
+        "bytes": 27668,
+        "contentHash": "1b530be1"
       },
       "full": {
-        "src": "/assets/showcase/make-me-angel/make-me-angel-01-05-full.webp",
+        "src": "/assets/showcase/make-me-angel/make-me-angel-01-05.0339e1b3-full.webp",
         "width": 780,
         "height": 1688,
-        "bytes": 64916
+        "bytes": 64916,
+        "contentHash": "0339e1b3"
       },
       "alt": "Make Me Angel — Página inicial (mobile)"
     },
@@ -234,16 +241,18 @@
       "privacyNote": "Landing autorizada; sem checkout nem dados de compra.",
       "requiredDisclaimer": null,
       "thumb": {
-        "src": "/assets/showcase/make-me-angel/make-me-angel-01-06-thumb.webp",
+        "src": "/assets/showcase/make-me-angel/make-me-angel-01-06.727d133d-thumb.webp",
         "width": 420,
         "height": 909,
-        "bytes": 29652
+        "bytes": 29652,
+        "contentHash": "727d133d"
       },
       "full": {
-        "src": "/assets/showcase/make-me-angel/make-me-angel-01-06-full.webp",
+        "src": "/assets/showcase/make-me-angel/make-me-angel-01-06.9d5bffc8-full.webp",
         "width": 780,
         "height": 1688,
-        "bytes": 69968
+        "bytes": 69968,
+        "contentHash": "9d5bffc8"
       },
       "alt": "Make Me Angel — Materiais do curso (mobile)"
     },
@@ -265,16 +274,18 @@
       "privacyNote": "Landing autorizada; preços ocultados na coleta local.",
       "requiredDisclaimer": null,
       "thumb": {
-        "src": "/assets/showcase/make-me-angel/make-me-angel-01-07-thumb.webp",
+        "src": "/assets/showcase/make-me-angel/make-me-angel-01-07.c3ab97e8-thumb.webp",
         "width": 420,
         "height": 909,
-        "bytes": 17152
+        "bytes": 17152,
+        "contentHash": "c3ab97e8"
       },
       "full": {
-        "src": "/assets/showcase/make-me-angel/make-me-angel-01-07-full.webp",
+        "src": "/assets/showcase/make-me-angel/make-me-angel-01-07.d6a814e6-full.webp",
         "width": 780,
         "height": 1688,
-        "bytes": 40306
+        "bytes": 40306,
+        "contentHash": "d6a814e6"
       },
       "alt": "Make Me Angel — Dúvidas frequentes (mobile)"
     },
@@ -296,16 +307,18 @@
       "privacyNote": "Componentes locais com dados fictícios em memória; sem contas reais.",
       "requiredDisclaimer": null,
       "thumb": {
-        "src": "/assets/showcase/academia-app/academia-app-02-01-thumb.webp",
+        "src": "/assets/showcase/academia-app/academia-app-02-01.2921ba7a-thumb.webp",
         "width": 640,
         "height": 360,
-        "bytes": 10908
+        "bytes": 10908,
+        "contentHash": "2921ba7a"
       },
       "full": {
-        "src": "/assets/showcase/academia-app/academia-app-02-01-full.webp",
+        "src": "/assets/showcase/academia-app/academia-app-02-01.558f46c4-full.webp",
         "width": 1440,
         "height": 810,
-        "bytes": 46838
+        "bytes": 46838,
+        "contentHash": "558f46c4"
       },
       "alt": "AcademiaApp — Painel do treinador (desktop)"
     },
@@ -327,16 +340,18 @@
       "privacyNote": "Nomes e identificadores completamente fictícios em memória.",
       "requiredDisclaimer": null,
       "thumb": {
-        "src": "/assets/showcase/academia-app/academia-app-02-02-thumb.webp",
+        "src": "/assets/showcase/academia-app/academia-app-02-02.2b49c841-thumb.webp",
         "width": 640,
         "height": 360,
-        "bytes": 12106
+        "bytes": 12106,
+        "contentHash": "2b49c841"
       },
       "full": {
-        "src": "/assets/showcase/academia-app/academia-app-02-02-full.webp",
+        "src": "/assets/showcase/academia-app/academia-app-02-02.d036e8e5-full.webp",
         "width": 1440,
         "height": 810,
-        "bytes": 50528
+        "bytes": 50528,
+        "contentHash": "d036e8e5"
       },
       "alt": "AcademiaApp — Gestão de alunos (desktop)"
     },
@@ -358,16 +373,18 @@
       "privacyNote": "Catálogo demonstrativo com dados fictícios; sem vídeos privados.",
       "requiredDisclaimer": null,
       "thumb": {
-        "src": "/assets/showcase/academia-app/academia-app-02-03-thumb.webp",
+        "src": "/assets/showcase/academia-app/academia-app-02-03.cbbfbba1-thumb.webp",
         "width": 640,
         "height": 360,
-        "bytes": 7950
+        "bytes": 7950,
+        "contentHash": "cbbfbba1"
       },
       "full": {
-        "src": "/assets/showcase/academia-app/academia-app-02-03-full.webp",
+        "src": "/assets/showcase/academia-app/academia-app-02-03.2b096db1-full.webp",
         "width": 1440,
         "height": 810,
-        "bytes": 32624
+        "bytes": 32624,
+        "contentHash": "2b096db1"
       },
       "alt": "AcademiaApp — Catálogo de exercícios (desktop)"
     },
@@ -389,16 +406,18 @@
       "privacyNote": "Templates fictícios de demonstração em memória.",
       "requiredDisclaimer": null,
       "thumb": {
-        "src": "/assets/showcase/academia-app/academia-app-02-04-thumb.webp",
+        "src": "/assets/showcase/academia-app/academia-app-02-04.d0b011f4-thumb.webp",
         "width": 640,
         "height": 360,
-        "bytes": 6820
+        "bytes": 6820,
+        "contentHash": "d0b011f4"
       },
       "full": {
-        "src": "/assets/showcase/academia-app/academia-app-02-04-full.webp",
+        "src": "/assets/showcase/academia-app/academia-app-02-04.facaee5c-full.webp",
         "width": 1440,
         "height": 810,
-        "bytes": 29374
+        "bytes": 29374,
+        "contentHash": "facaee5c"
       },
       "alt": "AcademiaApp — Fichas de treino (desktop)"
     },
@@ -420,16 +439,18 @@
       "privacyNote": "Ambiente local com dados fictícios; sem persistência em produção.",
       "requiredDisclaimer": null,
       "thumb": {
-        "src": "/assets/showcase/academia-app/academia-app-02-05-thumb.webp",
+        "src": "/assets/showcase/academia-app/academia-app-02-05.91e7ccb5-thumb.webp",
         "width": 640,
         "height": 360,
-        "bytes": 7380
+        "bytes": 7380,
+        "contentHash": "91e7ccb5"
       },
       "full": {
-        "src": "/assets/showcase/academia-app/academia-app-02-05-full.webp",
+        "src": "/assets/showcase/academia-app/academia-app-02-05.2a9034e3-full.webp",
         "width": 1440,
         "height": 810,
-        "bytes": 31138
+        "bytes": 31138,
+        "contentHash": "2a9034e3"
       },
       "alt": "AcademiaApp — Criação de treino (desktop)"
     },
@@ -451,16 +472,18 @@
       "privacyNote": "Identidade de teste e plano fictício em memória.",
       "requiredDisclaimer": null,
       "thumb": {
-        "src": "/assets/showcase/academia-app/academia-app-02-07-thumb.webp",
+        "src": "/assets/showcase/academia-app/academia-app-02-07.72a12ac4-thumb.webp",
         "width": 420,
         "height": 909,
-        "bytes": 14606
+        "bytes": 14606,
+        "contentHash": "72a12ac4"
       },
       "full": {
-        "src": "/assets/showcase/academia-app/academia-app-02-07-full.webp",
+        "src": "/assets/showcase/academia-app/academia-app-02-07.c47932fe-full.webp",
         "width": 780,
         "height": 1688,
-        "bytes": 36048
+        "bytes": 36048,
+        "contentHash": "c47932fe"
       },
       "alt": "AcademiaApp — Início do aluno (mobile)"
     },
@@ -482,16 +505,18 @@
       "privacyNote": "Sessão simulada em memória; sem conexão com Firebase.",
       "requiredDisclaimer": null,
       "thumb": {
-        "src": "/assets/showcase/academia-app/academia-app-02-08-thumb.webp",
+        "src": "/assets/showcase/academia-app/academia-app-02-08.f2feb0f5-thumb.webp",
         "width": 420,
         "height": 909,
-        "bytes": 18254
+        "bytes": 18254,
+        "contentHash": "f2feb0f5"
       },
       "full": {
-        "src": "/assets/showcase/academia-app/academia-app-02-08-full.webp",
+        "src": "/assets/showcase/academia-app/academia-app-02-08.e96cbc75-full.webp",
         "width": 780,
         "height": 1688,
-        "bytes": 41270
+        "bytes": 41270,
+        "contentHash": "e96cbc75"
       },
       "alt": "AcademiaApp — Execução do treino (mobile)"
     },
@@ -513,16 +538,18 @@
       "privacyNote": "Dados simulados em memória; sem gravação real.",
       "requiredDisclaimer": null,
       "thumb": {
-        "src": "/assets/showcase/academia-app/academia-app-02-09-thumb.webp",
+        "src": "/assets/showcase/academia-app/academia-app-02-09.cd10476a-thumb.webp",
         "width": 420,
         "height": 909,
-        "bytes": 8954
+        "bytes": 8954,
+        "contentHash": "cd10476a"
       },
       "full": {
-        "src": "/assets/showcase/academia-app/academia-app-02-09-full.webp",
+        "src": "/assets/showcase/academia-app/academia-app-02-09.79425ee6-full.webp",
         "width": 780,
         "height": 1688,
-        "bytes": 21510
+        "bytes": 21510,
+        "contentHash": "79425ee6"
       },
       "alt": "AcademiaApp — Registro de série (mobile)"
     },
@@ -544,16 +571,18 @@
       "privacyNote": "Série de medições fictícia para demonstração de interface.",
       "requiredDisclaimer": null,
       "thumb": {
-        "src": "/assets/showcase/academia-app/academia-app-02-10-thumb.webp",
+        "src": "/assets/showcase/academia-app/academia-app-02-10.4a6076b4-thumb.webp",
         "width": 420,
         "height": 909,
-        "bytes": 18822
+        "bytes": 18822,
+        "contentHash": "4a6076b4"
       },
       "full": {
-        "src": "/assets/showcase/academia-app/academia-app-02-10-full.webp",
+        "src": "/assets/showcase/academia-app/academia-app-02-10.e95ea9d5-full.webp",
         "width": 780,
         "height": 1688,
-        "bytes": 45278
+        "bytes": 45278,
+        "contentHash": "e95ea9d5"
       },
       "alt": "AcademiaApp — Evolução (mobile)"
     },
@@ -575,16 +604,18 @@
       "privacyNote": "Dados fictícios em memória; sem usuários reais.",
       "requiredDisclaimer": null,
       "thumb": {
-        "src": "/assets/showcase/academia-app/academia-app-02-11-thumb.webp",
+        "src": "/assets/showcase/academia-app/academia-app-02-11.3a09cf6b-thumb.webp",
         "width": 420,
         "height": 909,
-        "bytes": 21278
+        "bytes": 21278,
+        "contentHash": "3a09cf6b"
       },
       "full": {
-        "src": "/assets/showcase/academia-app/academia-app-02-11-full.webp",
+        "src": "/assets/showcase/academia-app/academia-app-02-11.2de54552-full.webp",
         "width": 780,
         "height": 1688,
-        "bytes": 56116
+        "bytes": 56116,
+        "contentHash": "2de54552"
       },
       "alt": "AcademiaApp — Histórico de cargas (mobile)"
     },
@@ -606,16 +637,18 @@
       "privacyNote": "Campanha e personagens totalmente fictícios; repositório privado.",
       "requiredDisclaimer": null,
       "thumb": {
-        "src": "/assets/showcase/livro-vermelho/livro-vermelho-03-01-thumb.webp",
+        "src": "/assets/showcase/livro-vermelho/livro-vermelho-03-01.e45e9ebe-thumb.webp",
         "width": 640,
         "height": 360,
-        "bytes": 8588
+        "bytes": 8588,
+        "contentHash": "e45e9ebe"
       },
       "full": {
-        "src": "/assets/showcase/livro-vermelho/livro-vermelho-03-01-full.webp",
+        "src": "/assets/showcase/livro-vermelho/livro-vermelho-03-01.f1a80e91-full.webp",
         "width": 1440,
         "height": 810,
-        "bytes": 35032
+        "bytes": 35032,
+        "contentHash": "f1a80e91"
       },
       "alt": "Livro Vermelho — Página inicial (desktop)"
     },
@@ -637,16 +670,18 @@
       "privacyNote": "Personagem fictício (Lyra do Vale) sem foto pessoal.",
       "requiredDisclaimer": null,
       "thumb": {
-        "src": "/assets/showcase/livro-vermelho/livro-vermelho-03-02-thumb.webp",
+        "src": "/assets/showcase/livro-vermelho/livro-vermelho-03-02.2dbbf36e-thumb.webp",
         "width": 640,
         "height": 360,
-        "bytes": 12202
+        "bytes": 12202,
+        "contentHash": "2dbbf36e"
       },
       "full": {
-        "src": "/assets/showcase/livro-vermelho/livro-vermelho-03-02-full.webp",
+        "src": "/assets/showcase/livro-vermelho/livro-vermelho-03-02.0ef40369-full.webp",
         "width": 1440,
         "height": 810,
-        "bytes": 45674
+        "bytes": 45674,
+        "contentHash": "0ef40369"
       },
       "alt": "Livro Vermelho — Ficha de personagem (desktop)"
     },
@@ -668,16 +703,18 @@
       "privacyNote": "Campanha e itens totalmente fictícios; revisada individualmente em 2026-12-30 sem dados pessoais.",
       "requiredDisclaimer": null,
       "thumb": {
-        "src": "/assets/showcase/livro-vermelho/livro-vermelho-03-04-thumb.webp",
+        "src": "/assets/showcase/livro-vermelho/livro-vermelho-03-04.9968f9be-thumb.webp",
         "width": 640,
         "height": 360,
-        "bytes": 8198
+        "bytes": 8198,
+        "contentHash": "9968f9be"
       },
       "full": {
-        "src": "/assets/showcase/livro-vermelho/livro-vermelho-03-04-full.webp",
+        "src": "/assets/showcase/livro-vermelho/livro-vermelho-03-04.f22194e2-full.webp",
         "width": 1440,
         "height": 810,
-        "bytes": 29856
+        "bytes": 29856,
+        "contentHash": "f22194e2"
       },
       "alt": "Livro Vermelho — Inventário (desktop)"
     },
@@ -699,16 +736,18 @@
       "privacyNote": "Campanha sintética criada exclusivamente para demonstração.",
       "requiredDisclaimer": null,
       "thumb": {
-        "src": "/assets/showcase/livro-vermelho/livro-vermelho-03-05-thumb.webp",
+        "src": "/assets/showcase/livro-vermelho/livro-vermelho-03-05.29b0ff67-thumb.webp",
         "width": 640,
         "height": 360,
-        "bytes": 10616
+        "bytes": 10616,
+        "contentHash": "29b0ff67"
       },
       "full": {
-        "src": "/assets/showcase/livro-vermelho/livro-vermelho-03-05-full.webp",
+        "src": "/assets/showcase/livro-vermelho/livro-vermelho-03-05.e067e3c7-full.webp",
         "width": 1440,
         "height": 810,
-        "bytes": 38384
+        "bytes": 38384,
+        "contentHash": "e067e3c7"
       },
       "alt": "Livro Vermelho — Painel do mestre (desktop)"
     },
@@ -730,16 +769,18 @@
       "privacyNote": "Campanha fictícia sem dados pessoais; revisada individualmente em 2026-12-30.",
       "requiredDisclaimer": null,
       "thumb": {
-        "src": "/assets/showcase/livro-vermelho/livro-vermelho-03-07-thumb.webp",
+        "src": "/assets/showcase/livro-vermelho/livro-vermelho-03-07.e91cafcb-thumb.webp",
         "width": 640,
         "height": 360,
-        "bytes": 15574
+        "bytes": 15574,
+        "contentHash": "e91cafcb"
       },
       "full": {
-        "src": "/assets/showcase/livro-vermelho/livro-vermelho-03-07-full.webp",
+        "src": "/assets/showcase/livro-vermelho/livro-vermelho-03-07.7225f896-full.webp",
         "width": 1440,
         "height": 810,
-        "bytes": 62404
+        "bytes": 62404,
+        "contentHash": "7225f896"
       },
       "alt": "Livro Vermelho — Escudo do mestre (desktop)"
     },
@@ -761,16 +802,18 @@
       "privacyNote": "Grade demonstrativa offline com personagens fictícios.",
       "requiredDisclaimer": null,
       "thumb": {
-        "src": "/assets/showcase/livro-vermelho/livro-vermelho-03-08-thumb.webp",
+        "src": "/assets/showcase/livro-vermelho/livro-vermelho-03-08.f47a38c4-thumb.webp",
         "width": 640,
         "height": 360,
-        "bytes": 12588
+        "bytes": 12588,
+        "contentHash": "f47a38c4"
       },
       "full": {
-        "src": "/assets/showcase/livro-vermelho/livro-vermelho-03-08-full.webp",
+        "src": "/assets/showcase/livro-vermelho/livro-vermelho-03-08.568e5125-full.webp",
         "width": 1440,
         "height": 810,
-        "bytes": 42084
+        "bytes": 42084,
+        "contentHash": "568e5125"
       },
       "alt": "Livro Vermelho — Mapa de batalha (desktop)"
     },
@@ -792,16 +835,18 @@
       "privacyNote": "Dados fictícios em memória; sem sincronização entre jogadores.",
       "requiredDisclaimer": null,
       "thumb": {
-        "src": "/assets/showcase/livro-vermelho/livro-vermelho-03-09-thumb.webp",
+        "src": "/assets/showcase/livro-vermelho/livro-vermelho-03-09.132e3173-thumb.webp",
         "width": 420,
         "height": 909,
-        "bytes": 20970
+        "bytes": 20970,
+        "contentHash": "132e3173"
       },
       "full": {
-        "src": "/assets/showcase/livro-vermelho/livro-vermelho-03-09-full.webp",
+        "src": "/assets/showcase/livro-vermelho/livro-vermelho-03-09.4313cf78-full.webp",
         "width": 780,
         "height": 1688,
-        "bytes": 49898
+        "bytes": 49898,
+        "contentHash": "4313cf78"
       },
       "alt": "Livro Vermelho — Combate (mobile)"
     },
@@ -823,16 +868,18 @@
       "privacyNote": "Combate simulado com personagens sintéticos.",
       "requiredDisclaimer": null,
       "thumb": {
-        "src": "/assets/showcase/livro-vermelho/livro-vermelho-03-10-thumb.webp",
+        "src": "/assets/showcase/livro-vermelho/livro-vermelho-03-10.2faf5f08-thumb.webp",
         "width": 420,
         "height": 909,
-        "bytes": 20500
+        "bytes": 20500,
+        "contentHash": "2faf5f08"
       },
       "full": {
-        "src": "/assets/showcase/livro-vermelho/livro-vermelho-03-10-full.webp",
+        "src": "/assets/showcase/livro-vermelho/livro-vermelho-03-10.0ccff870-full.webp",
         "width": 780,
         "height": 1688,
-        "bytes": 47328
+        "bytes": 47328,
+        "contentHash": "0ccff870"
       },
       "alt": "Livro Vermelho — Iniciativa (mobile)"
     },
@@ -854,16 +901,18 @@
       "privacyNote": "Personagem fictício em memória.",
       "requiredDisclaimer": null,
       "thumb": {
-        "src": "/assets/showcase/livro-vermelho/livro-vermelho-03-11-thumb.webp",
+        "src": "/assets/showcase/livro-vermelho/livro-vermelho-03-11.a892f7a1-thumb.webp",
         "width": 640,
         "height": 916,
-        "bytes": 22804
+        "bytes": 22804,
+        "contentHash": "a892f7a1"
       },
       "full": {
-        "src": "/assets/showcase/livro-vermelho/livro-vermelho-03-11-full.webp",
+        "src": "/assets/showcase/livro-vermelho/livro-vermelho-03-11.5d9f2a2b-full.webp",
         "width": 834,
         "height": 1194,
-        "bytes": 38262
+        "bytes": 38262,
+        "contentHash": "5d9f2a2b"
       },
       "alt": "Livro Vermelho — Atributos (tablet)"
     },
@@ -885,16 +934,18 @@
       "privacyNote": "Estação e série sintéticas; não representa medição ou alerta oficial.",
       "requiredDisclaimer": "Projeto experimental em desenvolvimento. Simulação com dados fictícios, sem valor de previsão oficial.",
       "thumb": {
-        "src": "/assets/showcase/padua-floodsim/padua-floodsim-04-01-thumb.webp",
+        "src": "/assets/showcase/padua-floodsim/padua-floodsim-04-01.d34481c9-thumb.webp",
         "width": 640,
         "height": 360,
-        "bytes": 10832
+        "bytes": 10832,
+        "contentHash": "d34481c9"
       },
       "full": {
-        "src": "/assets/showcase/padua-floodsim/padua-floodsim-04-01-full.webp",
+        "src": "/assets/showcase/padua-floodsim/padua-floodsim-04-01.b3a6854c-full.webp",
         "width": 1440,
         "height": 810,
-        "bytes": 45498
+        "bytes": 45498,
+        "contentHash": "b3a6854c"
       },
       "alt": "Pádua FloodSim — Painel Rio Agora (desktop)"
     },
@@ -916,16 +967,18 @@
       "privacyNote": "Geometrias sintéticas offline; cartografia oficial fora desta coleta.",
       "requiredDisclaimer": "Projeto experimental em desenvolvimento. Simulação com dados fictícios, sem valor de previsão oficial.",
       "thumb": {
-        "src": "/assets/showcase/padua-floodsim/padua-floodsim-04-02-thumb.webp",
+        "src": "/assets/showcase/padua-floodsim/padua-floodsim-04-02.e33ed7b8-thumb.webp",
         "width": 640,
         "height": 360,
-        "bytes": 11290
+        "bytes": 11290,
+        "contentHash": "e33ed7b8"
       },
       "full": {
-        "src": "/assets/showcase/padua-floodsim/padua-floodsim-04-02-full.webp",
+        "src": "/assets/showcase/padua-floodsim/padua-floodsim-04-02.1d63fdfe-full.webp",
         "width": 1440,
         "height": 810,
-        "bytes": 52114
+        "bytes": 52114,
+        "contentHash": "1d63fdfe"
       },
       "alt": "Pádua FloodSim — Mapa da simulação (desktop)"
     },
@@ -947,16 +1000,18 @@
       "privacyNote": "Dados puramente ilustrativos de estudo acadêmico.",
       "requiredDisclaimer": "Projeto experimental em desenvolvimento. Simulação com dados fictícios, sem valor de previsão oficial.",
       "thumb": {
-        "src": "/assets/showcase/padua-floodsim/padua-floodsim-04-03-thumb.webp",
+        "src": "/assets/showcase/padua-floodsim/padua-floodsim-04-03.edce987d-thumb.webp",
         "width": 640,
         "height": 360,
-        "bytes": 12896
+        "bytes": 12896,
+        "contentHash": "edce987d"
       },
       "full": {
-        "src": "/assets/showcase/padua-floodsim/padua-floodsim-04-03-full.webp",
+        "src": "/assets/showcase/padua-floodsim/padua-floodsim-04-03.5fbc13e4-full.webp",
         "width": 1440,
         "height": 810,
-        "bytes": 58112
+        "bytes": 58112,
+        "contentHash": "5fbc13e4"
       },
       "alt": "Pádua FloodSim — Comparação de cenários (desktop)"
     },
@@ -978,16 +1033,18 @@
       "privacyNote": "Registros fictícios para validação de interface e proveniência.",
       "requiredDisclaimer": "Projeto experimental em desenvolvimento. Simulação com dados fictícios, sem valor de previsão oficial.",
       "thumb": {
-        "src": "/assets/showcase/padua-floodsim/padua-floodsim-04-04-thumb.webp",
+        "src": "/assets/showcase/padua-floodsim/padua-floodsim-04-04.03ace89c-thumb.webp",
         "width": 640,
         "height": 360,
-        "bytes": 13048
+        "bytes": 13048,
+        "contentHash": "03ace89c"
       },
       "full": {
-        "src": "/assets/showcase/padua-floodsim/padua-floodsim-04-04-full.webp",
+        "src": "/assets/showcase/padua-floodsim/padua-floodsim-04-04.1939eb5c-full.webp",
         "width": 1440,
         "height": 810,
-        "bytes": 62800
+        "bytes": 62800,
+        "contentHash": "1939eb5c"
       },
       "alt": "Pádua FloodSim — Histórico de eventos (desktop)"
     },
@@ -1009,16 +1066,18 @@
       "privacyNote": "Reprodução offline sem valor de previsão ou alerta operacional.",
       "requiredDisclaimer": "Projeto experimental em desenvolvimento. Simulação com dados fictícios, sem valor de previsão oficial.",
       "thumb": {
-        "src": "/assets/showcase/padua-floodsim/padua-floodsim-04-05-thumb.webp",
+        "src": "/assets/showcase/padua-floodsim/padua-floodsim-04-05.4eff5598-thumb.webp",
         "width": 640,
         "height": 360,
-        "bytes": 8072
+        "bytes": 8072,
+        "contentHash": "4eff5598"
       },
       "full": {
-        "src": "/assets/showcase/padua-floodsim/padua-floodsim-04-05-full.webp",
+        "src": "/assets/showcase/padua-floodsim/padua-floodsim-04-05.b9dace1c-full.webp",
         "width": 1440,
         "height": 810,
-        "bytes": 42692
+        "bytes": 42692,
+        "contentHash": "b9dace1c"
       },
       "alt": "Pádua FloodSim — Replay hidrológico (desktop)"
     },
@@ -1040,16 +1099,18 @@
       "privacyNote": "Demonstração acadêmica com dados fictícios.",
       "requiredDisclaimer": "Projeto experimental em desenvolvimento. Simulação com dados fictícios, sem valor de previsão oficial.",
       "thumb": {
-        "src": "/assets/showcase/padua-floodsim/padua-floodsim-04-06-thumb.webp",
+        "src": "/assets/showcase/padua-floodsim/padua-floodsim-04-06.8d3d488e-thumb.webp",
         "width": 640,
         "height": 916,
-        "bytes": 39106
+        "bytes": 39106,
+        "contentHash": "8d3d488e"
       },
       "full": {
-        "src": "/assets/showcase/padua-floodsim/padua-floodsim-04-06-full.webp",
+        "src": "/assets/showcase/padua-floodsim/padua-floodsim-04-06.68a3343a-full.webp",
         "width": 834,
         "height": 1194,
-        "bytes": 68814
+        "bytes": 68814,
+        "contentHash": "68a3343a"
       },
       "alt": "Pádua FloodSim — Painel Rio Agora (tablet)"
     },
@@ -1071,16 +1132,18 @@
       "privacyNote": "Biblioteca pública de build estático local; iniciativa independente.",
       "requiredDisclaimer": null,
       "thumb": {
-        "src": "/assets/showcase/taekwondo-para-todos/taekwondo-para-todos-05-01-thumb.webp",
+        "src": "/assets/showcase/taekwondo-para-todos/taekwondo-para-todos-05-01.8a545a4c-thumb.webp",
         "width": 640,
         "height": 360,
-        "bytes": 10636
+        "bytes": 10636,
+        "contentHash": "8a545a4c"
       },
       "full": {
-        "src": "/assets/showcase/taekwondo-para-todos/taekwondo-para-todos-05-01-full.webp",
+        "src": "/assets/showcase/taekwondo-para-todos/taekwondo-para-todos-05-01.542c3bd9-full.webp",
         "width": 1440,
         "height": 810,
-        "bytes": 44426
+        "bytes": 44426,
+        "contentHash": "542c3bd9"
       },
       "alt": "Taekwondo para Todos — Página inicial (desktop)"
     },
@@ -1102,16 +1165,18 @@
       "privacyNote": "Build estático local com 26 fichas públicas.",
       "requiredDisclaimer": null,
       "thumb": {
-        "src": "/assets/showcase/taekwondo-para-todos/taekwondo-para-todos-05-02-thumb.webp",
+        "src": "/assets/showcase/taekwondo-para-todos/taekwondo-para-todos-05-02.42392d92-thumb.webp",
         "width": 640,
         "height": 360,
-        "bytes": 7142
+        "bytes": 7142,
+        "contentHash": "42392d92"
       },
       "full": {
-        "src": "/assets/showcase/taekwondo-para-todos/taekwondo-para-todos-05-02-full.webp",
+        "src": "/assets/showcase/taekwondo-para-todos/taekwondo-para-todos-05-02.031fe038-full.webp",
         "width": 1440,
         "height": 810,
-        "bytes": 31524
+        "bytes": 31524,
+        "contentHash": "031fe038"
       },
       "alt": "Taekwondo para Todos — Biblioteca de mãos e punhos (desktop)"
     },
@@ -1133,16 +1198,18 @@
       "privacyNote": "Conteúdo educacional estático de iniciativa independente.",
       "requiredDisclaimer": null,
       "thumb": {
-        "src": "/assets/showcase/taekwondo-para-todos/taekwondo-para-todos-05-03-thumb.webp",
+        "src": "/assets/showcase/taekwondo-para-todos/taekwondo-para-todos-05-03.06e825e9-thumb.webp",
         "width": 640,
         "height": 360,
-        "bytes": 8250
+        "bytes": 8250,
+        "contentHash": "06e825e9"
       },
       "full": {
-        "src": "/assets/showcase/taekwondo-para-todos/taekwondo-para-todos-05-03-full.webp",
+        "src": "/assets/showcase/taekwondo-para-todos/taekwondo-para-todos-05-03.e14299e3-full.webp",
         "width": 1440,
         "height": 810,
-        "bytes": 37976
+        "bytes": 37976,
+        "contentHash": "e14299e3"
       },
       "alt": "Taekwondo para Todos — Atlas corporal (desktop)"
     },
@@ -1164,16 +1231,18 @@
       "privacyNote": "Build estático público.",
       "requiredDisclaimer": null,
       "thumb": {
-        "src": "/assets/showcase/taekwondo-para-todos/taekwondo-para-todos-05-05-thumb.webp",
+        "src": "/assets/showcase/taekwondo-para-todos/taekwondo-para-todos-05-05.59bacf7e-thumb.webp",
         "width": 420,
         "height": 909,
-        "bytes": 26352
+        "bytes": 26352,
+        "contentHash": "59bacf7e"
       },
       "full": {
-        "src": "/assets/showcase/taekwondo-para-todos/taekwondo-para-todos-05-05-full.webp",
+        "src": "/assets/showcase/taekwondo-para-todos/taekwondo-para-todos-05-05.e07d44a7-full.webp",
         "width": 780,
         "height": 1688,
-        "bytes": 66172
+        "bytes": 66172,
+        "contentHash": "e07d44a7"
       },
       "alt": "Taekwondo para Todos — Página inicial (mobile)"
     },
@@ -1195,16 +1264,18 @@
       "privacyNote": "Ilustração esquemática original de orientação didática.",
       "requiredDisclaimer": null,
       "thumb": {
-        "src": "/assets/showcase/taekwondo-para-todos/taekwondo-para-todos-05-06-thumb.webp",
+        "src": "/assets/showcase/taekwondo-para-todos/taekwondo-para-todos-05-06.d414a109-thumb.webp",
         "width": 420,
         "height": 909,
-        "bytes": 17158
+        "bytes": 17158,
+        "contentHash": "d414a109"
       },
       "full": {
-        "src": "/assets/showcase/taekwondo-para-todos/taekwondo-para-todos-05-06-full.webp",
+        "src": "/assets/showcase/taekwondo-para-todos/taekwondo-para-todos-05-06.cf1f01e4-full.webp",
         "width": 780,
         "height": 1688,
-        "bytes": 42996
+        "bytes": 42996,
+        "contentHash": "cf1f01e4"
       },
       "alt": "Taekwondo para Todos — Atlas da mão (mobile)"
     },
@@ -1226,16 +1297,18 @@
       "privacyNote": "Build estático público com referências documentadas.",
       "requiredDisclaimer": null,
       "thumb": {
-        "src": "/assets/showcase/taekwondo-para-todos/taekwondo-para-todos-05-07-thumb.webp",
+        "src": "/assets/showcase/taekwondo-para-todos/taekwondo-para-todos-05-07.a00f522f-thumb.webp",
         "width": 640,
         "height": 916,
-        "bytes": 38760
+        "bytes": 38760,
+        "contentHash": "a00f522f"
       },
       "full": {
-        "src": "/assets/showcase/taekwondo-para-todos/taekwondo-para-todos-05-07-full.webp",
+        "src": "/assets/showcase/taekwondo-para-todos/taekwondo-para-todos-05-07.bd3d300d-full.webp",
         "width": 834,
         "height": 1194,
-        "bytes": 67316
+        "bytes": 67316,
+        "contentHash": "bd3d300d"
       },
       "alt": "Taekwondo para Todos — Ficha de Sonnal (tablet)"
     },
@@ -1257,16 +1330,18 @@
       "privacyNote": "Iniciativa independente de estudo.",
       "requiredDisclaimer": null,
       "thumb": {
-        "src": "/assets/showcase/taekwondo-para-todos/taekwondo-para-todos-05-08-thumb.webp",
+        "src": "/assets/showcase/taekwondo-para-todos/taekwondo-para-todos-05-08.6d2c669a-thumb.webp",
         "width": 640,
         "height": 916,
-        "bytes": 44264
+        "bytes": 44264,
+        "contentHash": "6d2c669a"
       },
       "full": {
-        "src": "/assets/showcase/taekwondo-para-todos/taekwondo-para-todos-05-08-full.webp",
+        "src": "/assets/showcase/taekwondo-para-todos/taekwondo-para-todos-05-08.4f516719-full.webp",
         "width": 834,
         "height": 1194,
-        "bytes": 80072
+        "bytes": 80072,
+        "contentHash": "4f516719"
       },
       "alt": "Taekwondo para Todos — Poomsae e Taegeuk (tablet)"
     },
@@ -1288,16 +1363,18 @@
       "privacyNote": "Recaptura sanitizada local de WinLab 0.9.4 RC (918fac8) em 2026-12-30 com estação e instituição fictícias (LAB-HORIZONTE-01 / Escola Horizonte).",
       "requiredDisclaimer": null,
       "thumb": {
-        "src": "/assets/showcase/winlab/winlab-06-01-thumb.webp",
+        "src": "/assets/showcase/winlab/winlab-06-01.986c16d3-thumb.webp",
         "width": 640,
         "height": 360,
-        "bytes": 12312
+        "bytes": 12312,
+        "contentHash": "986c16d3"
       },
       "full": {
-        "src": "/assets/showcase/winlab/winlab-06-01-full.webp",
+        "src": "/assets/showcase/winlab/winlab-06-01.d8f165dc-full.webp",
         "width": 1440,
         "height": 810,
-        "bytes": 57828
+        "bytes": 57828,
+        "contentHash": "d8f165dc"
       },
       "alt": "WinLab — Painel da estação (desktop)"
     },
@@ -1319,16 +1396,18 @@
       "privacyNote": "Recaptura sanitizada local de WinLab 0.9.4 RC (918fac8) em 2026-12-30; sem vínculo com instituição real.",
       "requiredDisclaimer": null,
       "thumb": {
-        "src": "/assets/showcase/winlab/winlab-06-02-thumb.webp",
+        "src": "/assets/showcase/winlab/winlab-06-02.873d1c16-thumb.webp",
         "width": 640,
         "height": 360,
-        "bytes": 15934
+        "bytes": 15934,
+        "contentHash": "873d1c16"
       },
       "full": {
-        "src": "/assets/showcase/winlab/winlab-06-02-full.webp",
+        "src": "/assets/showcase/winlab/winlab-06-02.f185276b-full.webp",
         "width": 1440,
         "height": 810,
-        "bytes": 80882
+        "bytes": 80882,
+        "contentHash": "f185276b"
       },
       "alt": "WinLab — Permissões e restrições (desktop)"
     },
@@ -1350,16 +1429,18 @@
       "privacyNote": "Recaptura sanitizada local de WinLab 0.9.4 RC (918fac8) em 2026-12-30; dados simulados.",
       "requiredDisclaimer": null,
       "thumb": {
-        "src": "/assets/showcase/winlab/winlab-06-03-thumb.webp",
+        "src": "/assets/showcase/winlab/winlab-06-03.f0950c23-thumb.webp",
         "width": 640,
         "height": 360,
-        "bytes": 10426
+        "bytes": 10426,
+        "contentHash": "f0950c23"
       },
       "full": {
-        "src": "/assets/showcase/winlab/winlab-06-03-full.webp",
+        "src": "/assets/showcase/winlab/winlab-06-03.8a7fcb58-full.webp",
         "width": 1440,
         "height": 810,
-        "bytes": 51998
+        "bytes": 51998,
+        "contentHash": "8a7fcb58"
       },
       "alt": "WinLab — Controles de segurança (desktop)"
     },
@@ -1381,16 +1462,18 @@
       "privacyNote": "Recaptura sanitizada local de WinLab 0.9.4 RC (918fac8) em 2026-12-30; perfis fictícios.",
       "requiredDisclaimer": null,
       "thumb": {
-        "src": "/assets/showcase/winlab/winlab-06-04-thumb.webp",
+        "src": "/assets/showcase/winlab/winlab-06-04.81ff971a-thumb.webp",
         "width": 640,
         "height": 360,
-        "bytes": 12876
+        "bytes": 12876,
+        "contentHash": "81ff971a"
       },
       "full": {
-        "src": "/assets/showcase/winlab/winlab-06-04-full.webp",
+        "src": "/assets/showcase/winlab/winlab-06-04.bd3da124-full.webp",
         "width": 1440,
         "height": 810,
-        "bytes": 64972
+        "bytes": 64972,
+        "contentHash": "bd3da124"
       },
       "alt": "WinLab — Perfis de laboratório (desktop)"
     },
@@ -1412,16 +1495,18 @@
       "privacyNote": "Recaptura sanitizada local de WinLab 0.9.4 RC (918fac8) em 2026-12-30; sem contas reais.",
       "requiredDisclaimer": null,
       "thumb": {
-        "src": "/assets/showcase/winlab/winlab-06-05-thumb.webp",
+        "src": "/assets/showcase/winlab/winlab-06-05.b40c2981-thumb.webp",
         "width": 640,
         "height": 360,
-        "bytes": 13624
+        "bytes": 13624,
+        "contentHash": "b40c2981"
       },
       "full": {
-        "src": "/assets/showcase/winlab/winlab-06-05-full.webp",
+        "src": "/assets/showcase/winlab/winlab-06-05.0acf77e1-full.webp",
         "width": 1440,
         "height": 810,
-        "bytes": 66634
+        "bytes": 66634,
+        "contentHash": "0acf77e1"
       },
       "alt": "WinLab — Contas simuladas (desktop)"
     },
@@ -1443,16 +1528,18 @@
       "privacyNote": "Recaptura sanitizada local de WinLab 0.9.4 RC (918fac8) em 2026-12-30; sem aplicação real no Windows.",
       "requiredDisclaimer": null,
       "thumb": {
-        "src": "/assets/showcase/winlab/winlab-06-06-thumb.webp",
+        "src": "/assets/showcase/winlab/winlab-06-06.d918d971-thumb.webp",
         "width": 640,
         "height": 916,
-        "bytes": 63268
+        "bytes": 63268,
+        "contentHash": "d918d971"
       },
       "full": {
-        "src": "/assets/showcase/winlab/winlab-06-06-full.webp",
+        "src": "/assets/showcase/winlab/winlab-06-06.2de70135-full.webp",
         "width": 834,
         "height": 1194,
-        "bytes": 111836
+        "bytes": 111836,
+        "contentHash": "2de70135"
       },
       "alt": "WinLab — Configurador web (tablet)"
     }
