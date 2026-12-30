@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f1f4f6">
+<meta name="theme-color" content="#f1f4f6" id="meta-theme-color">
 <meta name="description" content="Cerjo Showcase: galeria curada de capturas desktop, tablet e mobile e demonstrações interativas isoladas com dados fictícios dos projetos de Sérgio Izaque.">
 <title>Cerjo Showcase — Galeria e Demos Interativas | cerjo.dev</title>
 <link rel="canonical" href="https://cerjo.dev/showcase">
@@ -23,7 +23,19 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.183c5d98.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/source-sans-3-latin.19143dca.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.classList.add('has-js')</script>
+<script>
+(function(){
+  var r=document.documentElement;
+  r.classList.add('has-js');
+  try{
+    var t=localStorage.getItem('cerjo-theme');
+    if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+    r.setAttribute('data-theme',t==='dark'?'dark':'light');
+    var m=document.getElementById('meta-theme-color');
+    if(m)m.setAttribute('content',t==='dark'?'#0a1117':'#f1f4f6');
+  }catch(e){r.setAttribute('data-theme','light');}
+})();
+</script>
 <link rel="stylesheet" href="/portfolio.css">
 <link rel="stylesheet" href="/showcase.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Cerjo Showcase","url":"https://cerjo.dev/showcase","about":{"@type":"Person","name":"Sérgio Izaque","url":"https://cerjo.dev/"}}</script>
@@ -31,19 +43,29 @@
 <body>
 <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
 
-<header class="site-header">
+<header class="site-header" id="site-header">
   <div class="container header-inner">
     <a class="brand" href="/" aria-label="cerjo.dev — voltar à página inicial">
       <span class="brand-mark" aria-hidden="true">cj</span>
       <span class="brand-name">cerjo.dev</span>
     </a>
-    <nav class="site-nav" aria-label="Navegação principal">
+    <nav class="site-nav" id="site-nav" aria-label="Navegação principal">
       <a href="/">Início</a>
       <a href="#demos">Demos</a>
       <a href="#galeria">Galeria</a>
       <a href="#curadoria-acervo">Curadoria</a>
       <a class="nav-cta" href="/#contato">Contato</a>
     </nav>
+    <div class="header-utils" aria-label="Preferências de visualização">
+      <button type="button" class="util-btn icon-btn" id="theme-toggle" aria-pressed="false" aria-label="Alternar tema claro e escuro" title="Alternar tema">
+        <svg class="icon-moon" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M16.5 12.1A7 7 0 0 1 7.9 3.5a7.5 7.5 0 1 0 8.6 8.6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <svg class="icon-sun" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 2.2v2.1M10 15.7v2.1M2.2 10h2.1M15.7 10h2.1M4.5 4.5 6 6M14 14l1.5 1.5M15.5 4.5 14 6M6 14l-1.5 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <button type="button" class="util-btn icon-btn nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu de navegação">
+        <svg class="icon-menu" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg class="icon-close" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="m4.5 4.5 11 11m0-11-11 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
   </div>
 </header>
 

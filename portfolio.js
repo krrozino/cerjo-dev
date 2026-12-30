@@ -1,10 +1,460 @@
 (function () {
   'use strict';
 
-  var app = document.getElementById('wb-app');
-  if (!app) return;
+  var root = document.documentElement;
+  var reduceMotionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  var finePointerQuery = window.matchMedia ? window.matchMedia('(pointer: fine)') : null;
+  var motionPaused = false;
 
-  var data = {
+  function isMotionAllowed() {
+    return !motionPaused && !(reduceMotionQuery && reduceMotionQuery.matches);
+  }
+
+  /* =========================================================================
+   * 1. Theme Toggle (Light / Dark) — persisted preference, zero FOUC
+   * ========================================================================= */
+  var themeToggle = document.getElementById('theme-toggle');
+  var metaTheme = document.getElementById('meta-theme-color');
+
+  function applyTheme(theme) {
+    var next = theme === 'dark' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    if (metaTheme) metaTheme.setAttribute('content', next === 'dark' ? '#0a1117' : '#f1f4f6');
+    if (themeToggle) {
+      themeToggle.setAttribute('aria-pressed', next === 'dark' ? 'true' : 'false');
+      themeToggle.setAttribute('aria-label', next === 'dark' ? 'Ativar tema claro' : 'Ativar tema escuro');
+    }
+    try { localStorage.setItem('cerjo-theme', next); } catch (e) {}
+    if (typeof window.__cerjoRedrawFields === 'function') window.__cerjoRedrawFields();
+  }
+
+  if (themeToggle) {
+    applyTheme(root.getAttribute('data-theme') || 'light');
+    themeToggle.addEventListener('click', function () {
+      var cur = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      applyTheme(cur === 'dark' ? 'light' : 'dark');
+    });
+  }
+
+  /* =========================================================================
+   * 2. Motion Pause Control
+   * ========================================================================= */
+  var motionToggle = document.getElementById('motion-toggle');
+  if (motionToggle) {
+    motionToggle.addEventListener('click', function () {
+      motionPaused = !motionPaused;
+      root.classList.toggle('motion-paused', motionPaused);
+      motionToggle.setAttribute('aria-pressed', motionPaused ? 'true' : 'false');
+      motionToggle.setAttribute('aria-label', motionPaused ? 'Retomar animações decorativas' : 'Pausar animações decorativas');
+      if (motionPaused) {
+        setKineticOffset(0, 0, 0);
+      }
+      if (typeof window.__cerjoRedrawFields === 'function') window.__cerjoRedrawFields();
+    });
+  }
+
+  /* =========================================================================
+   * 3. Mobile Navigation Drawer
+   * ========================================================================= */
+  var navToggle = document.getElementById('nav-toggle');
+  var siteNav = document.getElementById('site-nav');
+
+  function setNavOpen(open) {
+    if (!navToggle || !siteNav) return;
+    siteNav.classList.toggle('is-open', open);
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.setAttribute('aria-label', open ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
+  }
+
+  if (navToggle && siteNav) {
+    navToggle.addEventListener('click', function () {
+      setNavOpen(!siteNav.classList.contains('is-open'));
+    });
+    siteNav.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        setNavOpen(false);
+      });
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && siteNav.classList.contains('is-open')) {
+        setNavOpen(false);
+        navToggle.focus();
+      }
+    });
+  }
+
+  /* =========================================================================
+   * 4. Active Nav Indicator (ScrollSpy) + Scroll Progress Bar
+   * ========================================================================= */
+  var siteHeader = document.getElementById('site-header');
+  var progressBar = document.getElementById('scroll-progress-bar');
+  var navIndicator = document.getElementById('nav-indicator');
+  var navLinks = siteNav ? Array.prototype.slice.call(siteNav.querySelectorAll('a[data-nav-section]')) : [];
+  var sectionIds = navLinks.map(function (a) { return a.getAttribute('data-nav-section'); });
+  var sections = sectionIds.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  var activeSectionId = null;
+
+  function moveNavIndicator(link) {
+    if (!navIndicator || !siteNav) return;
+    if (!link || window.innerWidth <= 860 || link.classList.contains('nav-cta')) {
+      navIndicator.classList.remove('is-visible');
+      return;
+    }
+    var left = link.offsetLeft;
+    var width = link.offsetWidth;
+    navIndicator.style.width = width + 'px';
+    navIndicator.style.transform = 'translate3d(' + left + 'px, -50%, 0)';
+    navIndicator.classList.add('is-visible');
+  }
+
+  function setActiveSection(id) {
+    if (activeSectionId === id) return;
+    activeSectionId = id;
+    var activeLink = null;
+    navLinks.forEach(function (a) {
+      var match = a.getAttribute('data-nav-section') === id;
+      if (match) {
+        a.setAttribute('aria-current', 'location');
+        activeLink = a;
+      } else {
+        a.removeAttribute('aria-current');
+      }
+    });
+    moveNavIndicator(activeLink);
+  }
+
+  if (sections.length && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          setActiveSection(entry.target.id);
+        }
+      });
+    }, { rootMargin: '-28% 0px -58% 0px', threshold: 0 });
+    sections.forEach(function (s) { io.observe(s); });
+  }
+
+  function updateScrollUI() {
+    var y = window.scrollY || 0;
+    if (siteHeader) siteHeader.classList.toggle('is-scrolled', y > 16);
+    if (progressBar) {
+      var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      var ratio = Math.min(1, Math.max(0, y / max));
+      progressBar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+    }
+    if (y < 140) {
+      setActiveSection(null);
+    } else if (window.innerHeight + y >= document.documentElement.scrollHeight - 40) {
+      setActiveSection('contato');
+    }
+  }
+  window.addEventListener('scroll', updateScrollUI, { passive: true });
+  window.addEventListener('resize', function () {
+    var activeLink = siteNav ? siteNav.querySelector('a[aria-current="location"]') : null;
+    moveNavIndicator(activeLink);
+    updateScrollUI();
+  }, { passive: true });
+  updateScrollUI();
+
+  /* =========================================================================
+   * 5. Kinetic Typography (controlled split layers converging on focus/hover)
+   * ========================================================================= */
+  var ktAnchor = document.getElementById('kt-anchor');
+  var heroSection = document.getElementById('inicio');
+
+  function setKineticOffset(x, y, o) {
+    if (!ktAnchor) return;
+    ktAnchor.style.setProperty('--kt-x', x.toFixed(2) + 'px');
+    ktAnchor.style.setProperty('--kt-y', y.toFixed(2) + 'px');
+    ktAnchor.style.setProperty('--kt-o', o.toFixed(2));
+  }
+
+  if (ktAnchor && heroSection) {
+    var convergeTargets = heroSection.querySelectorAll('#hero-title, [data-converge-target]');
+    convergeTargets.forEach(function (el) {
+      el.addEventListener('mouseenter', function () { setKineticOffset(0, 0, 0); });
+      el.addEventListener('focus', function () { setKineticOffset(0, 0, 0); });
+    });
+
+    heroSection.addEventListener('pointermove', function (ev) {
+      if (!isMotionAllowed() || (finePointerQuery && !finePointerQuery.matches)) return;
+      var rect = ktAnchor.getBoundingClientRect();
+      var cx = rect.left + rect.width / 2;
+      var cy = rect.top + rect.height / 2;
+      var dx = ev.clientX - cx;
+      var dy = ev.clientY - cy;
+      var dist = Math.hypot(dx, dy);
+      if (dist < 110) {
+        setKineticOffset(0, 0, 0);
+        return;
+      }
+      var nx = Math.max(-1, Math.min(1, dx / 420));
+      var ny = Math.max(-1, Math.min(1, dy / 260));
+      var strength = Math.min(1, (dist - 110) / 360);
+      setKineticOffset(nx * 4.5 * strength, ny * 2.2 * strength, 0.38 * strength);
+    }, { passive: true });
+
+    heroSection.addEventListener('pointerleave', function () {
+      setKineticOffset(0, 0, 0);
+    });
+  }
+
+  /* =========================================================================
+   * 6. Blueprint Coordinate Field Canvas (zero continuous CPU idle loop!)
+   * ========================================================================= */
+  var activeFields = [];
+  window.__cerjoRafCount = 0;
+
+  function initBlueprintField(canvasId, sectionEl, isDarkStage) {
+    var canvas = document.getElementById(canvasId);
+    if (!canvas || !sectionEl || !canvas.getContext) return;
+    if (finePointerQuery && !finePointerQuery.matches) return;
+
+    var ctx = canvas.getContext('2d');
+    var width = 0;
+    var height = 0;
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    var spacing = 36;
+    var targetX = -9999;
+    var targetY = -9999;
+    var curX = -9999;
+    var curY = -9999;
+    var active = false;
+    var visible = true;
+    var rafId = null;
+
+    function resize() {
+      var r = sectionEl.getBoundingClientRect();
+      width = Math.max(1, Math.round(r.width));
+      height = Math.max(1, Math.round(r.height));
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      draw();
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, width, height);
+      var dark = isDarkStage || root.getAttribute('data-theme') === 'dark';
+      var baseDot = dark ? 'rgba(111, 195, 247, 0.14)' : 'rgba(18, 32, 43, 0.10)';
+      var signalHex = dark ? '111, 195, 247' : '11, 90, 138';
+      var riverHex = dark ? '92, 209, 190' : '23, 92, 83';
+      var radius = 175;
+      var radiusSq = radius * radius;
+
+      var hasPointer = active && curX > -500 && curY > -500 && isMotionAllowed();
+      if (hasPointer) {
+        var g = ctx.createRadialGradient(curX, curY, 6, curX, curY, radius + 30);
+        g.addColorStop(0, 'rgba(' + signalHex + ', ' + (dark ? '0.13' : '0.09') + ')');
+        g.addColorStop(1, 'rgba(' + signalHex + ', 0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, width, height);
+      }
+
+      for (var y = spacing / 2; y < height; y += spacing) {
+        for (var x = spacing / 2; x < width; x += spacing) {
+          var drawX = x;
+          var drawY = y;
+          var size = 1.25;
+          var color = baseDot;
+          var drawCross = false;
+
+          if (hasPointer) {
+            var dx = x - curX;
+            var dy = y - curY;
+            var dSq = dx * dx + dy * dy;
+            if (dSq < radiusSq) {
+              var dist = Math.sqrt(dSq) || 1;
+              var t = 1 - dist / radius;
+              var push = t * t * 9;
+              drawX += (dx / dist) * push;
+              drawY += (dy / dist) * push;
+              size = 1.25 + t * 1.45;
+              color = t > 0.58
+                ? 'rgba(' + riverHex + ', ' + (0.28 + t * 0.42).toFixed(2) + ')'
+                : 'rgba(' + signalHex + ', ' + (0.18 + t * 0.45).toFixed(2) + ')';
+              drawCross = t > 0.62;
+            }
+          }
+
+          if (drawCross) {
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(drawX - 4, drawY);
+            ctx.lineTo(drawX + 4, drawY);
+            ctx.moveTo(drawX, drawY - 4);
+            ctx.lineTo(drawX, drawY + 4);
+            ctx.stroke();
+          } else {
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.arc(drawX, drawY, size, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+    }
+
+    function step() {
+      rafId = null;
+      if (!visible || document.hidden || !isMotionAllowed()) return;
+      window.__cerjoRafCount += 1;
+
+      var dx = targetX - curX;
+      var dy = targetY - curY;
+      curX += dx * 0.28;
+      curY += dy * 0.28;
+      draw();
+
+      // Stop completely once settled (zero idle CPU!)
+      if (Math.abs(dx) > 0.2 || Math.abs(dy) > 0.2) {
+        rafId = requestAnimationFrame(step);
+      }
+    }
+
+    function schedule() {
+      if (rafId !== null || !visible || document.hidden || !isMotionAllowed()) return;
+      rafId = requestAnimationFrame(step);
+    }
+
+    sectionEl.addEventListener('pointermove', function (ev) {
+      if (!isMotionAllowed()) return;
+      var r = sectionEl.getBoundingClientRect();
+      targetX = ev.clientX - r.left;
+      targetY = ev.clientY - r.top;
+      if (!active) {
+        curX = targetX;
+        curY = targetY;
+        active = true;
+      }
+      schedule();
+    }, { passive: true });
+
+    sectionEl.addEventListener('pointerleave', function () {
+      active = false;
+      targetX = -9999;
+      targetY = -9999;
+      curX = -9999;
+      curY = -9999;
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      draw();
+    });
+
+    if ('IntersectionObserver' in window) {
+      var fio = new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+        if (!visible && rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      }, { threshold: 0.02 });
+      fio.observe(sectionEl);
+    }
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden && rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    });
+
+    window.addEventListener('resize', resize, { passive: true });
+    resize();
+    activeFields.push({ draw: draw });
+  }
+
+  root.classList.add('has-canvas');
+  initBlueprintField('hero-field', document.getElementById('inicio'), false);
+  initBlueprintField('contact-field', document.getElementById('contato'), true);
+  window.__cerjoRedrawFields = function () {
+    activeFields.forEach(function (f) { f.draw(); });
+  };
+
+  /* =========================================================================
+   * 7. Contextual Section Reveals (subtle, non-blocking)
+   * ========================================================================= */
+  var revealSections = Array.prototype.slice.call(document.querySelectorAll('.reveal-section'));
+  if (revealSections.length && 'IntersectionObserver' in window && isMotionAllowed()) {
+    revealSections.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top > window.innerHeight) el.classList.add('is-pending');
+    });
+    var rio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.remove('is-pending');
+          rio.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.06 });
+    revealSections.forEach(function (el) { rio.observe(el); });
+  }
+
+  /* =========================================================================
+   * 8. Classified Project Catalog Filters (5 Areas × 4 Stages = 15 Projects)
+   * ========================================================================= */
+  var areaBtns = Array.prototype.slice.call(document.querySelectorAll('[data-area-filter]'));
+  var stageBtns = Array.prototype.slice.call(document.querySelectorAll('[data-stage-filter]'));
+  var catalogCards = Array.prototype.slice.call(document.querySelectorAll('#catalog-grid .catalog-card'));
+  var catalogCount = document.getElementById('catalog-count');
+  var catalogEmpty = document.getElementById('catalog-empty');
+  var catalogReset = document.getElementById('catalog-reset');
+  var currentArea = 'all';
+  var currentStage = 'all';
+  var currentLang = 'pt';
+
+  function updateCatalog() {
+    var shown = 0;
+    catalogCards.forEach(function (card) {
+      var areaOk = currentArea === 'all' || card.getAttribute('data-area') === currentArea;
+      var stageOk = currentStage === 'all' || card.getAttribute('data-stage') === currentStage;
+      var show = areaOk && stageOk;
+      card.hidden = !show;
+      if (show) shown += 1;
+    });
+    if (catalogCount) {
+      catalogCount.textContent = currentLang === 'en'
+        ? 'Showing ' + shown + ' of ' + catalogCards.length + ' projects'
+        : 'Exibindo ' + shown + ' de ' + catalogCards.length + ' projetos';
+    }
+    if (catalogEmpty) catalogEmpty.hidden = shown > 0;
+  }
+
+  areaBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      currentArea = btn.getAttribute('data-area-filter');
+      areaBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      updateCatalog();
+    });
+  });
+
+  stageBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      currentStage = btn.getAttribute('data-stage-filter');
+      stageBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      updateCatalog();
+    });
+  });
+
+  if (catalogReset) {
+    catalogReset.addEventListener('click', function () {
+      currentArea = 'all';
+      currentStage = 'all';
+      areaBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-area-filter') === 'all' ? 'true' : 'false'); });
+      stageBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-stage-filter') === 'all' ? 'true' : 'false'); });
+      updateCatalog();
+    });
+  }
+
+  /* =========================================================================
+   * 9. Workbench Interactive Showcase (AcademiaApp — zero-timeout sync)
+   * ========================================================================= */
+  var app = document.getElementById('wb-app');
+  var wbData = {
     treinador: {
       label: 'Fluxo do treinador',
       shortLabel: 'Painel',
@@ -135,188 +585,386 @@
     }
   };
 
-  var tabs = Array.prototype.slice.call(app.querySelectorAll('[role="tab"]'));
-  var sidebarLabel = document.getElementById('wb-sidebar-label');
-  var screensContainer = document.getElementById('wb-screens');
-  var bridgeText = document.getElementById('wb-bridge-text');
-  var bridgeBtn = document.getElementById('wb-bridge-btn');
-  var prevBtn = document.getElementById('wb-prev');
-  var nextBtn = document.getElementById('wb-next');
-  var stage = document.getElementById('wb-stage');
-  var canvas = document.getElementById('wb-canvas');
-  var image = document.getElementById('wb-image');
-  var stepEl = document.getElementById('wb-step');
-  var titleEl = document.getElementById('wb-caption-title');
-  var bodyEl = document.getElementById('wb-caption-body');
-  var techEl = document.getElementById('wb-caption-tech');
+  var wbApi = null;
 
-  var currentRole = 'treinador';
-  var currentIndex = 0;
-  var renderSeq = 0;
+  if (app) {
+    var tabs = Array.prototype.slice.call(app.querySelectorAll('[role="tab"]'));
+    var sidebarLabel = document.getElementById('wb-sidebar-label');
+    var screensContainer = document.getElementById('wb-screens');
+    var bridgeText = document.getElementById('wb-bridge-text');
+    var bridgeBtn = document.getElementById('wb-bridge-btn');
+    var prevBtn = document.getElementById('wb-prev');
+    var nextBtn = document.getElementById('wb-next');
+    var stage = document.getElementById('wb-stage');
+    var canvas = document.getElementById('wb-canvas');
+    var image = document.getElementById('wb-image');
+    var stepEl = document.getElementById('wb-step');
+    var titleEl = document.getElementById('wb-caption-title');
+    var bodyEl = document.getElementById('wb-caption-body');
+    var techEl = document.getElementById('wb-caption-tech');
 
-  // Synchronous, zero-timeout update so image, caption, attributes, and buttons can never drift out of sync.
-  function renderScreen(screen, index, focusButton) {
-    var group = data[currentRole];
-    var total = group.screens.length;
-    renderSeq += 1;
+    var currentRole = 'treinador';
+    var currentIndex = 0;
+    var renderSeq = 0;
 
-    canvas.classList.toggle('wb-canvas--phone', screen.phone);
-    stage.setAttribute('data-role', currentRole);
-    stage.setAttribute('data-screen-id', screen.id);
-    stage.setAttribute('data-render-seq', String(renderSeq));
+    function renderScreen(screen, index, focusButton) {
+      var group = wbData[currentRole];
+      var total = group.screens.length;
+      renderSeq += 1;
 
-    image.setAttribute('data-screen-id', screen.id);
-    if (image.getAttribute('src') !== screen.src) {
-      image.setAttribute('src', screen.src);
-    }
-    image.width = screen.width;
-    image.height = screen.height;
-    image.alt = screen.alt;
+      canvas.classList.toggle('wb-canvas--phone', screen.phone);
+      stage.setAttribute('data-role', currentRole);
+      stage.setAttribute('data-screen-id', screen.id);
+      stage.setAttribute('data-render-seq', String(renderSeq));
 
-    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!reduceMotion) {
-      image.classList.remove('is-swapping');
-      void image.offsetWidth;
-      image.classList.add('is-swapping');
-    }
+      image.setAttribute('data-screen-id', screen.id);
+      if (image.getAttribute('src') !== screen.src) image.setAttribute('src', screen.src);
+      image.width = screen.width;
+      image.height = screen.height;
+      image.alt = screen.alt;
 
-    stepEl.textContent = 'Tela ' + (index + 1) + ' de ' + total + ' · ' + group.shortLabel;
-    titleEl.textContent = screen.title;
-    bodyEl.textContent = screen.body;
-    techEl.textContent = screen.tech;
+      if (isMotionAllowed()) {
+        image.classList.remove('is-swapping');
+        void image.offsetWidth;
+        image.classList.add('is-swapping');
+      }
 
-    var buttons = screensContainer.querySelectorAll('.wb-screen-btn');
-    for (var i = 0; i < buttons.length; i++) {
-      var isCurrent = i === index;
-      buttons[i].setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
-      if (isCurrent && focusButton) {
-        buttons[i].focus();
+      stepEl.textContent = (currentLang === 'en' ? 'Screen ' : 'Tela ') + (index + 1) + (currentLang === 'en' ? ' of ' : ' de ') + total + ' · ' + group.shortLabel;
+      titleEl.textContent = screen.title;
+      bodyEl.textContent = screen.body;
+      techEl.textContent = screen.tech;
+
+      var buttons = screensContainer.querySelectorAll('.wb-screen-btn');
+      for (var i = 0; i < buttons.length; i++) {
+        var isCurrent = i === index;
+        buttons[i].setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+        if (isCurrent && focusButton) buttons[i].focus();
       }
     }
-  }
 
-  function stepBy(delta) {
-    var group = data[currentRole];
-    var total = group.screens.length;
-    currentIndex = (currentIndex + delta + total) % total;
-    renderScreen(group.screens[currentIndex], currentIndex, false);
-  }
-
-  function bindScreenButtons() {
-    var buttons = Array.prototype.slice.call(screensContainer.querySelectorAll('.wb-screen-btn'));
-    var group = data[currentRole];
-    buttons.forEach(function (btn, idx) {
-      btn.addEventListener('click', function () {
-        currentIndex = idx;
-        renderScreen(group.screens[idx], idx, false);
-      });
-      btn.addEventListener('keydown', function (event) {
-        var total = group.screens.length;
-        var nextIdx = idx;
-        if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
-          nextIdx = (idx + 1) % total;
-        } else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
-          nextIdx = (idx - 1 + total) % total;
-        } else if (event.key === 'Home') {
-          nextIdx = 0;
-        } else if (event.key === 'End') {
-          nextIdx = total - 1;
-        } else {
-          return;
-        }
-        event.preventDefault();
-        currentIndex = nextIdx;
-        renderScreen(group.screens[nextIdx], nextIdx, true);
-      });
-    });
-  }
-
-  function renderRole(role, focusTab, reuseExistingButtons) {
-    var group = data[role];
-    if (!group) return;
-    currentRole = role;
-    currentIndex = 0;
-
-    tabs.forEach(function (tab) {
-      var selected = tab.getAttribute('data-role') === role;
-      tab.setAttribute('aria-selected', selected ? 'true' : 'false');
-      tab.setAttribute('tabindex', selected ? '0' : '-1');
-      if (selected && focusTab) tab.focus();
-    });
-
-    stage.setAttribute('aria-labelledby', group.tabId);
-    sidebarLabel.textContent = group.label;
-    bridgeText.textContent = group.bridgeText;
-    bridgeBtn.textContent = group.bridgeButton;
-    bridgeBtn.setAttribute('data-target', group.bridgeTarget);
-
-    var existing = screensContainer.querySelectorAll('.wb-screen-btn');
-    if (reuseExistingButtons && existing.length === group.screens.length) {
-      bindScreenButtons();
-    } else {
-      screensContainer.innerHTML = '';
-      group.screens.forEach(function (screen, idx) {
-        var btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'wb-screen-btn';
-        btn.setAttribute('data-screen-index', String(idx));
-        btn.setAttribute('aria-pressed', idx === 0 ? 'true' : 'false');
-
-        var t = document.createElement('span');
-        t.className = 'wb-screen-title';
-        t.textContent = screen.title;
-
-        var h = document.createElement('span');
-        h.className = 'wb-screen-hint';
-        h.textContent = screen.hint;
-
-        btn.appendChild(t);
-        btn.appendChild(h);
-        screensContainer.appendChild(btn);
-      });
-      bindScreenButtons();
+    function stepBy(delta) {
+      var group = wbData[currentRole];
+      var total = group.screens.length;
+      currentIndex = (currentIndex + delta + total) % total;
+      renderScreen(group.screens[currentIndex], currentIndex, false);
     }
 
-    renderScreen(group.screens[0], 0, false);
-  }
+    function bindScreenButtons() {
+      var buttons = Array.prototype.slice.call(screensContainer.querySelectorAll('.wb-screen-btn'));
+      var group = wbData[currentRole];
+      buttons.forEach(function (btn, idx) {
+        btn.addEventListener('click', function () {
+          currentIndex = idx;
+          renderScreen(group.screens[idx], idx, false);
+        });
+        btn.addEventListener('keydown', function (event) {
+          var total = group.screens.length;
+          var nextIdx = idx;
+          if (event.key === 'ArrowDown' || event.key === 'ArrowRight') nextIdx = (idx + 1) % total;
+          else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') nextIdx = (idx - 1 + total) % total;
+          else if (event.key === 'Home') nextIdx = 0;
+          else if (event.key === 'End') nextIdx = total - 1;
+          else return;
+          event.preventDefault();
+          currentIndex = nextIdx;
+          renderScreen(group.screens[nextIdx], nextIdx, true);
+        });
+      });
+    }
 
-  tabs.forEach(function (tab, idx) {
-    tab.addEventListener('click', function () {
-      renderRole(tab.getAttribute('data-role'), false, false);
-    });
-    tab.addEventListener('keydown', function (event) {
-      var nextIdx = idx;
-      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
-        nextIdx = (idx + 1) % tabs.length;
-      } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
-        nextIdx = (idx - 1 + tabs.length) % tabs.length;
-      } else if (event.key === 'Home') {
-        nextIdx = 0;
-      } else if (event.key === 'End') {
-        nextIdx = tabs.length - 1;
+    function renderRole(role, focusTab, reuseExistingButtons) {
+      var group = wbData[role];
+      if (!group) return;
+      currentRole = role;
+      currentIndex = 0;
+
+      tabs.forEach(function (tab) {
+        var selected = tab.getAttribute('data-role') === role;
+        tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+        tab.setAttribute('tabindex', selected ? '0' : '-1');
+        if (selected && focusTab) tab.focus();
+      });
+
+      stage.setAttribute('aria-labelledby', group.tabId);
+      sidebarLabel.textContent = group.label;
+      bridgeText.textContent = group.bridgeText;
+      bridgeBtn.textContent = group.bridgeButton;
+      bridgeBtn.setAttribute('data-target', group.bridgeTarget);
+
+      var existing = screensContainer.querySelectorAll('.wb-screen-btn');
+      if (reuseExistingButtons && existing.length === group.screens.length) {
+        bindScreenButtons();
       } else {
-        return;
+        screensContainer.innerHTML = '';
+        group.screens.forEach(function (screen, idx) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'wb-screen-btn';
+          btn.setAttribute('data-screen-index', String(idx));
+          btn.setAttribute('aria-pressed', idx === 0 ? 'true' : 'false');
+          var t = document.createElement('span');
+          t.className = 'wb-screen-title';
+          t.textContent = screen.title;
+          var h = document.createElement('span');
+          h.className = 'wb-screen-hint';
+          h.textContent = screen.hint;
+          btn.appendChild(t);
+          btn.appendChild(h);
+          screensContainer.appendChild(btn);
+        });
+        bindScreenButtons();
       }
-      event.preventDefault();
-      renderRole(tabs[nextIdx].getAttribute('data-role'), true, false);
+
+      renderScreen(group.screens[0], 0, false);
+    }
+
+    tabs.forEach(function (tab, idx) {
+      tab.addEventListener('click', function () {
+        renderRole(tab.getAttribute('data-role'), false, false);
+      });
+      tab.addEventListener('keydown', function (event) {
+        var nextIdx = idx;
+        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') nextIdx = (idx + 1) % tabs.length;
+        else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+        else if (event.key === 'Home') nextIdx = 0;
+        else if (event.key === 'End') nextIdx = tabs.length - 1;
+        else return;
+        event.preventDefault();
+        renderRole(tabs[nextIdx].getAttribute('data-role'), true, false);
+      });
+    });
+
+    if (prevBtn) prevBtn.addEventListener('click', function () { stepBy(-1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { stepBy(1); });
+    bridgeBtn.addEventListener('click', function () {
+      var target = bridgeBtn.getAttribute('data-target');
+      if (target) renderRole(target, true, false);
+    });
+
+    renderRole('treinador', false, true);
+
+    wbApi = {
+      refreshLang: function () {
+        var idx = currentIndex;
+        renderRole(currentRole, false, false);
+        if (idx > 0 && wbData[currentRole].screens[idx]) {
+          currentIndex = idx;
+          renderScreen(wbData[currentRole].screens[idx], idx, false);
+        }
+      }
+    };
+  }
+
+  /* =========================================================================
+   * 10. Client-side Language Switcher (PT-BR default / EN evaluation)
+   * ========================================================================= */
+  var I18N_EN = {
+    'skip': 'Skip to content',
+    'nav.projects': 'Projects',
+    'nav.showcase': 'Showcase',
+    'nav.experience': 'Experience',
+    'nav.education': 'Education',
+    'nav.articles': 'Articles',
+    'nav.contact': 'Contact',
+    'hero.identity': 'Sérgio Izaque, software developer',
+    'hero.titleLead': 'Software built to solve',
+    'hero.titleAnchor': 'real routines.',
+    'hero.lead': 'I build web systems, mobile apps, and automation tools grounded in real problems — from daily gym operations to flood research along the Pomba River.',
+    'hero.ctaProjects': 'Explore projects',
+    'hero.ctaShowcase': 'Open Showcase',
+    'hero.scopeEduLabel': 'Education',
+    'hero.scopeEduVal': 'B.Ed. in Computing, UFF',
+    'hero.scopeAreasLabel': 'Focus areas',
+    'hero.scopeAreasVal': 'Commercial, research, automation, creative & education',
+    'hero.deviceLabel': 'Trainer web dashboard',
+    'hero.evidenceCaption': '<strong>AcademiaApp in evolution.</strong> Anonymized real captures: Next.js trainer dashboard and React Native / Expo mobile app.',
+    'wb.kicker': 'Featured interactive sample',
+    'wb.title': 'AcademiaApp: two workflows connected by one product',
+    'wb.intro': 'Trainers organize exercises, workout templates, and attendance on the web. On mobile, students run workouts, log loads, and track personal records. Switch views below to inspect real captures with zero external calls.',
+    'wb.status': 'Active product in evolution',
+    'wb.cta': 'Open case study',
+    'wb.roleTrainer': 'Trainer view',
+    'wb.roleTrainerSub': 'Next.js web dashboard',
+    'wb.roleStudent': 'Student view',
+    'wb.roleStudentSub': 'React Native & Expo app',
+    'wb.bridgeLabel': 'How both sides connect',
+    'wb.prev': 'Previous',
+    'wb.next': 'Next',
+    'wb.disclaimer': 'Captures provided by the developer from a real environment and own account. Visible names and emails are redacted; counts illustrate the interface, not public usage metrics.',
+    'proj.kicker': 'Portfolio architecture · 15 initiatives',
+    'proj.title': 'Projects by audience and real maturity stage',
+    'proj.desc': 'Every project appears once, classified by the audience it serves and its verifiable stage — never mixing production, experimental research, and future proposals.',
+    'area.comercial.short': 'Commercial',
+    'area.pesquisa.short': 'Research & innovation',
+    'area.engenharia.short': 'Engineering & automation',
+    'area.all': 'All areas (15)',
+    'area.comercial': 'Commercial (6)',
+    'area.pesquisa': 'Research & innovation (2)',
+    'area.engenharia': 'Engineering & automation (2)',
+    'area.criativos': 'Creative & personal (2)',
+    'area.educacao': 'Education & knowledge (3)',
+    'stage.all': 'All stages',
+    'stage.producao': 'In production (6)',
+    'stage.experimental': 'Experimental (2)',
+    'stage.desenvolvimento': 'In development (4)',
+    'stage.futuro': 'Future proposals (3)',
+    'proj.maes.desc': 'Landing page built to present a client initiative and gather digital products, materials, and social links in one fast, responsive address.',
+    'proj.openCase': 'Open case study',
+    'proj.flood.plate': 'Experimental geoinformation',
+    'proj.flood.desc': 'Experimental academic platform to visualize official Pomba River flood extents and study monitoring and forecasting. Synthetic data only in Showcase; not an official forecast.',
+    'proj.flood.cta': 'Explore research',
+    'proj.winlab.plate': 'Editorial illustration · automation',
+    'proj.winlab.desc': 'Local-first tool to prepare shared Windows workstations with usage policies, automated checks, and safe rollback mechanisms (MVP 0.9.4 RC pilot).',
+    'proj.winlab.cta': 'Explore tool',
+    'catalog.title': 'Complete classified index',
+    'catalog.sub': 'Filter by audience/area or maturity stage. Each of the 15 initiatives has a single classification.',
+    'catalog.empty': 'No project matches this combination of area and stage.',
+    'catalog.reset': 'Show all 15 projects',
+    'sc.kicker': 'Gallery and interactive demos',
+    'sc.title': 'Explore Cerjo Showcase',
+    'sc.desc': 'Browse 43 curated desktop, tablet, and mobile captures (content-hashed SHA-256 URLs) and six isolated interactive demos running on fictional data.',
+    'sc.ctaDemos': 'Try demos',
+    'sc.ctaGallery': 'Open gallery',
+    'arch.title': 'Classification criteria and transparency',
+    'arch.sub': 'How production products, prototypes, research, and future proposals are distinguished',
+    'exp.kicker': 'Verifiable track record',
+    'exp.title': 'Professional experience and engineering tracks',
+    'exp.desc': 'Timeline composed strictly from verifiable deliveries, research, and repositories. Undisclosed private affiliations are not listed.',
+    'exp.t1.date': 'Current',
+    'exp.t1.tag': 'Independent',
+    'exp.t1.title': 'Independent Software Development — cerjo.dev',
+    'exp.t1.desc': 'Design, implementation, and maintenance of web/mobile products (AcademiaApp, NutriApp), client landing pages (Mães que Oram, Make Me Angel), and Windows automation tools (WinLab Configurator).',
+    'exp.t2.tag': 'Research',
+    'exp.t2.title': 'Applied Geoinformation Research — Pádua FloodSim',
+    'exp.t2.desc': 'Academic V1 visualizing official Brazilian Geological Survey (SGB) flood extents along the Pomba River, methodology documentation, validation protocol, and Zenodo DOI release.',
+    'exp.t3.date': 'Ongoing',
+    'exp.t3.tag': 'Academic',
+    'exp.t3.title': 'Academic and Collaborative Projects — UFF / PaduaDevs',
+    'exp.t3.desc': 'Building StageTrack for supervised internship records and contributing to the Sprint 0 architecture of EduGrid for school schedule optimization.',
+    'exp.t4.date': 'Continuous',
+    'exp.t4.tag': 'Independent',
+    'exp.t4.title': 'Engineering, Education & Personal Initiatives',
+    'exp.t4.desc': 'Ongoing evolution of DevBoard, Sports Motion Analyzer (experimental CV), Taekwondo para Todos (public encyclopedia), Injorn Web, and O Livro Vermelho.',
+    'edu.kicker': 'Academic background',
+    'edu.title': 'Grounded in computing, education, and applied engineering',
+    'edu.status': 'In progress',
+    'edu.degree': 'Licenciatura in Computing (B.Ed.)',
+    'edu.org': 'Fluminense Federal University (UFF)',
+    'edu.desc': 'Training focused on computer science, teaching practices, and applied research — guiding both technical architecture and interface clarity.',
+    'edu.aboutTitle': 'Engineering guided by everyday use',
+    'edu.aboutP1': 'My interest in software started from concrete situations: a slow routine, an idea needing structure, or an academic question clarified by building a tool.',
+    'edu.aboutP2': 'I give equal weight to the interface people see and the structure behind it: data modeling, access rules, automated tests, and maintainability.',
+    'cap.web.title': 'Websites & landing pages',
+    'cap.web.desc': 'Fast, responsive, low-maintenance pages for businesses and independent initiatives.',
+    'cap.apps.title': 'Systems & mobile apps',
+    'cap.apps.desc': 'Web and mobile applications managing routines, records, and role-based workflows.',
+    'cap.auto.title': 'Automation & improvements',
+    'cap.auto.desc': 'PowerShell scripts, validations, security rules, and tests that prevent operational drift.',
+    'cap.stack.title': 'Core technologies',
+    'art.kicker': 'Documentation & technical output',
+    'art.title': 'Articles, case studies, and academic record',
+    'art.desc': 'Only real, verifiable publications and documentation appear here — no invented blog posts or metrics.',
+    'art.doi.desc': 'Academic release registered with methodology documentation, official SGB sources, and temporal validation protocol.',
+    'art.method': 'Methodology',
+    'art.validation': 'Validation',
+    'art.cases.tag': 'Case studies',
+    'art.cases.title': 'Technical documentation on cerjo.dev',
+    'art.cases.desc': 'Four write-ups detailing context, architecture decisions, known limits, and next steps for each project.',
+    'art.blog.tag': 'In preparation',
+    'art.blog.title': 'Technical blog articles',
+    'art.blog.desc': 'No standalone blog articles are published yet outside the case studies and Zenodo DOI above. New posts on web engineering, testing, and geoinformation will appear when published.',
+    'contact.kicker': 'Contact',
+    'contact.title': 'Have a project or opportunity? Reach out directly.',
+    'contact.desc': 'If you want to talk about web/mobile development, automation, applied research, or any case study, I reply directly by email.',
+    'contact.cta': 'Send an email',
+    'footer.note': 'Independent portfolio of Sérgio Izaque'
+  };
+
+  var wbPt = JSON.parse(JSON.stringify(wbData));
+  var wbEn = {
+    treinador: {
+      label: 'Trainer workflow',
+      shortLabel: 'Dashboard',
+      bridgeText: 'Workouts created by the trainer on the web appear directly on the student app, enforced by Firestore Security Rules.',
+      bridgeButton: 'Switch to student view',
+      screens: [
+        { title: 'Workout split templates', hint: 'Building A, B, and C splits', body: 'Trainers search movements in the exercise bank and build splits (Workout A, B, C) by click or drag before assigning them to students.', tech: 'Technical note: separation between exercise catalog, reusable templates, and individual prescriptions with domain tests and Security Rules.' },
+        { title: 'Overview dashboard', hint: 'Absence alerts and activity', body: 'Centralizes students without recent check-ins, quick shortcuts to build templates, and recent workouts logged from the mobile app.', tech: 'Technical note: Next.js dashboard connected to Firestore collections, updating as workout sessions are logged.' },
+        { title: 'Exercise catalog', hint: 'Searchable by muscle group', body: 'Search movements by name or muscle group and register custom exercises tailored to the gym methodology.', tech: 'Technical note: direct filtering by muscle category with support for editing or removing custom entries.' },
+        { title: 'Student management', hint: 'Plans, enrollment, and app status', body: 'Shows plan expiration, enrollment status, and confirmation of accounts activated by each student on first login.', tech: 'Technical note: personal identifiers redacted in this capture; access control separates trainer and student permissions via Security Rules.' },
+        { title: 'Administrative actions', hint: 'Assignment, loads, and metrics', body: 'Groups inline shortcuts to assign a ready-made template, adjust individual loads, and open metrics and assessment history.', tech: 'Technical note: contextual actions per student avoid redundant intermediate screens during daily gym operations.' }
+      ]
+    },
+    aluno: {
+      label: 'Student workflow',
+      shortLabel: 'App',
+      bridgeText: 'Loads, measurements, and workout sessions logged on mobile feed the trainer dashboard on the web.',
+      bridgeButton: 'Back to trainer view',
+      screens: [
+        { title: 'Active workout plan', hint: 'Quick access to daily splits', body: 'Directly presents the active plan, split count (Workout A, B, and C), and a single tap to open the routine.', tech: 'Technical note: React Native and Expo app designed for continuous load logging and progression during training.' },
+        { title: 'Personal records board', hint: 'Max loads and repetitions', body: 'Consolidates the highest load and rep count per exercise along with the date each mark was achieved.', tech: 'Technical note: history derived directly from sets logged by the user, with no duplicate manual entry.' },
+        { title: 'Achievements & milestones', hint: 'Progress tied to real usage', body: 'Turns concrete training milestones (such as the first logged set or crossing 50 kg) into clear consistency markers.', tech: 'Technical note: unlock rules computed from workout records and tested in an isolated domain layer.' },
+        { title: 'Physical evolution', hint: 'Weight and measurement history', body: 'Allows logging daily weight and switching between body stats, photos, and load progression in one place.', tech: 'Technical note: empty state handled with clear guidance when no measurements exist yet.' }
+      ]
+    }
+  };
+
+  var i18nNodes = Array.prototype.slice.call(document.querySelectorAll('[data-i18n]'));
+  var ptSnapshot = {};
+  i18nNodes.forEach(function (el) {
+    ptSnapshot[el.getAttribute('data-i18n')] = el.innerHTML;
+  });
+  var ptTitle = document.title;
+  var langBtns = Array.prototype.slice.call(document.querySelectorAll('[data-lang-btn]'));
+
+  function applyLang(lang) {
+    currentLang = lang === 'en' ? 'en' : 'pt';
+    root.setAttribute('lang', currentLang === 'en' ? 'en' : 'pt-BR');
+    document.title = currentLang === 'en'
+      ? 'Sérgio Izaque — Software Engineering & Applied Research | cerjo.dev'
+      : ptTitle;
+
+    i18nNodes.forEach(function (el) {
+      var key = el.getAttribute('data-i18n');
+      var nextVal = currentLang === 'en' ? (I18N_EN[key] || ptSnapshot[key]) : ptSnapshot[key];
+      if (nextVal !== undefined) el.innerHTML = nextVal;
+      if (el.id === 'kt-anchor') el.setAttribute('data-text', el.textContent);
+    });
+
+    // Update Workbench data strings for active language
+    ['treinador', 'aluno'].forEach(function (role) {
+      var src = currentLang === 'en' ? wbEn[role] : wbPt[role];
+      wbData[role].label = src.label;
+      wbData[role].shortLabel = src.shortLabel;
+      wbData[role].bridgeText = src.bridgeText;
+      wbData[role].bridgeButton = src.bridgeButton;
+      src.screens.forEach(function (s, i) {
+        wbData[role].screens[i].title = s.title;
+        wbData[role].screens[i].hint = s.hint;
+        wbData[role].screens[i].body = s.body;
+        wbData[role].screens[i].tech = s.tech;
+      });
+    });
+    if (wbApi) wbApi.refreshLang();
+
+    langBtns.forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang-btn') === currentLang ? 'true' : 'false');
+    });
+
+    try { localStorage.setItem('cerjo-lang', currentLang); } catch (e) {}
+    updateCatalog();
+    var activeLink = siteNav ? siteNav.querySelector('a[aria-current="location"]') : null;
+    moveNavIndicator(activeLink);
+  }
+
+  langBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      applyLang(b.getAttribute('data-lang-btn'));
     });
   });
 
-  if (prevBtn) {
-    prevBtn.addEventListener('click', function () {
-      stepBy(-1);
-    });
-  }
-  if (nextBtn) {
-    nextBtn.addEventListener('click', function () {
-      stepBy(1);
-    });
-  }
-  bridgeBtn.addEventListener('click', function () {
-    var target = bridgeBtn.getAttribute('data-target');
-    if (target) renderRole(target, true, false);
-  });
-
-  // Hydrate pre-rendered trainer buttons without clearing DOM height (zero CLS).
-  renderRole('treinador', false, true);
+  try {
+    var savedLang = localStorage.getItem('cerjo-lang');
+    if (savedLang === 'en') applyLang('en');
+  } catch (e) {}
 })();

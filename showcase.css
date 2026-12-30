@@ -1401,3 +1401,31 @@
     transition: none !important;
   }
 }
+
+/* Dark Theme Harmony for Cerjo Showcase */
+html[data-theme="dark"] .sc-filter-btn[aria-pressed="true"] {
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+  border-color: var(--btn-bg);
+}
+
+html[data-theme="dark"] .floodsim-banner {
+  background: var(--river-soft);
+  border-color: #2f6b63;
+  border-left-color: var(--river);
+  color: #ccf5ee;
+}
+
+html[data-theme="dark"] .sc-card-media {
+  background: #14212b;
+}
+
+html[data-theme="dark"] .sc-card-disclaimer {
+  border-top-color: #2b4c47;
+  color: #8ee5d6;
+}
+
+html[data-theme="dark"] .sc-filter-btn:hover {
+  border-color: var(--signal);
+  color: var(--signal);
+}

@@ -1,6 +1,42 @@
 (function () {
   'use strict';
 
+  /* Theme & mobile menu sync with Home */
+  var themeToggle = document.getElementById('theme-toggle');
+  var metaTheme = document.getElementById('meta-theme-color');
+  function applyTheme(t) {
+    var next = t === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', next);
+    if (metaTheme) metaTheme.setAttribute('content', next === 'dark' ? '#0a1117' : '#f1f4f6');
+    if (themeToggle) {
+      themeToggle.setAttribute('aria-pressed', next === 'dark' ? 'true' : 'false');
+      themeToggle.setAttribute('aria-label', next === 'dark' ? 'Ativar tema claro' : 'Ativar tema escuro');
+    }
+    try { localStorage.setItem('cerjo-theme', next); } catch (e) {}
+  }
+  if (themeToggle) {
+    applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
+    themeToggle.addEventListener('click', function () {
+      var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      applyTheme(cur === 'dark' ? 'light' : 'dark');
+    });
+  }
+  var navToggle = document.getElementById('nav-toggle');
+  var siteNav = document.getElementById('site-nav');
+  if (navToggle && siteNav) {
+    navToggle.addEventListener('click', function () {
+      var open = !siteNav.classList.contains('is-open');
+      siteNav.classList.toggle('is-open', open);
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    siteNav.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        siteNav.classList.remove('is-open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
   var FLOODSIM_DISCLAIMER = 'Projeto experimental em desenvolvimento. Simulação com dados fictícios, sem valor de previsão oficial.';
 
   /* =========================================================================
