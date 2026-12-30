@@ -1427,6 +1427,15 @@ html[data-theme="dark"] .filter-btn.is-stage[aria-pressed="true"] {
   line-height: 1.2;
 }
 
+.ver-note {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-left: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
 .catalog-card p {
   margin: 0 0 16px;
   font-size: 14px;

@@ -41,7 +41,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Cerjo Showcase","url":"https://cerjo.dev/showcase","about":{"@type":"Person","name":"Sérgio Izaque","url":"https://cerjo.dev/"}}</script>
 </head>
 <body>
-<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<a class="skip-link" href="#conteudo" data-i18n="skip">Ir para o conteúdo</a>
 
 <header class="site-header" id="site-header">
   <div class="container header-inner">
@@ -50,13 +50,17 @@
       <span class="brand-name">cerjo.dev</span>
     </a>
     <nav class="site-nav" id="site-nav" aria-label="Navegação principal">
-      <a href="/">Início</a>
-      <a href="#demos">Demos</a>
-      <a href="#galeria">Galeria</a>
-      <a href="#curadoria-acervo">Curadoria</a>
-      <a class="nav-cta" href="/#contato">Contato</a>
+      <a href="/" data-i18n="nav.home">Início</a>
+      <a href="#demos" data-i18n="nav.demos">Demos</a>
+      <a href="#galeria" data-i18n="nav.gallery">Galeria</a>
+      <a href="#curadoria-acervo" data-i18n="nav.curation">Curadoria</a>
+      <a class="nav-cta" href="/#contato" data-i18n="nav.contact">Contato</a>
     </nav>
     <div class="header-utils" aria-label="Preferências de visualização">
+      <div class="lang-switch" role="group" aria-label="Idioma">
+        <button type="button" class="util-btn is-lang" data-lang-btn="pt" aria-pressed="true" title="Português">PT</button>
+        <button type="button" class="util-btn is-lang" data-lang-btn="en" aria-pressed="false" title="English">EN</button>
+      </div>
       <button type="button" class="util-btn icon-btn" id="theme-toggle" aria-pressed="false" aria-label="Alternar tema claro e escuro" title="Alternar tema">
         <svg class="icon-moon" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M16.5 12.1A7 7 0 0 1 7.9 3.5a7.5 7.5 0 1 0 8.6 8.6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
         <svg class="icon-sun" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 2.2v2.1M10 15.7v2.1M2.2 10h2.1M15.7 10h2.1M4.5 4.5 6 6M14 14l1.5 1.5M15.5 4.5 14 6M6 14l-1.5 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -73,26 +77,26 @@
   <section class="sc-hero" id="inicio" aria-labelledby="sc-hero-title">
     <div class="container sc-hero-inner">
       <div class="sc-hero-copy">
-        <p class="hero-identity">Cerjo Showcase · acervo curado e demos piloto</p>
-        <h1 id="sc-hero-title">Produtos em uso, revisados tela por tela.</h1>
-        <p class="hero-lead">Reuni capturas verificadas por integridade SHA-256 e um ambiente reutilizável de demonstrações interativas. Tudo roda localmente no navegador com dados fictícios, sem contas reais nem acesso a ambientes de produção.</p>
+        <p class="hero-identity" data-i18n="hero.kicker">Cerjo Showcase · acervo curado e demos piloto</p>
+        <h1 id="sc-hero-title" data-i18n="hero.title">Produtos em uso, revisados tela por tela.</h1>
+        <p class="hero-lead" data-i18n="hero.lead">Reuni capturas verificadas por integridade SHA-256 e um ambiente reutilizável de demonstrações interativas. Tudo roda localmente no navegador com dados fictícios, sem contas reais nem acesso a ambientes de produção.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#demos">Testar demos interativas</a>
-          <a class="btn btn-ghost" href="#galeria">Explorar galeria</a>
+          <a class="btn btn-primary" href="#demos" data-i18n="hero.ctaDemos">Testar demos interativas</a>
+          <a class="btn btn-ghost" href="#galeria" data-i18n="hero.ctaGallery">Explorar galeria</a>
         </div>
       </div>
       <dl class="sc-facts" aria-label="Resumo da curadoria do Showcase">
         <div>
-          <dt>Acervo verificado</dt>
-          <dd>43 capturas aprovadas · 7 retidas em revisão</dd>
+          <dt data-i18n="facts.archiveLabel">Acervo verificado</dt>
+          <dd data-i18n="facts.archiveVal">43 capturas aprovadas · 7 retidas em revisão</dd>
         </div>
         <div>
-          <dt>Demonstrações interativas</dt>
-          <dd>6 módulos isolados (AcademiaApp, Make Me Angel, Livro Vermelho, FloodSim, Taekwondo e WinLab)</dd>
+          <dt data-i18n="facts.demosLabel">Demonstrações interativas</dt>
+          <dd data-i18n="facts.demosVal">6 módulos isolados (AcademiaApp, Make Me Angel, Livro Vermelho, FloodSim, Taekwondo e WinLab)</dd>
         </div>
         <div>
-          <dt>Isolamento</dt>
-          <dd>Dados fictícios em memória · zero backend ou produção</dd>
+          <dt data-i18n="facts.isoLabel">Isolamento</dt>
+          <dd data-i18n="facts.isoVal">Dados fictícios em memória · zero backend ou produção</dd>
         </div>
       </dl>
     </div>
@@ -103,12 +107,12 @@
     <div class="container">
       <div class="workbench-head">
         <div>
-          <p class="kicker kicker-light">Ambiente demonstrativo reutilizável</p>
-          <h2 id="sc-demos-title">Demonstrações interativas dentro do portfólio</h2>
-          <p class="workbench-intro">Alterne entre os seis módulos demonstrativos abaixo, ajuste a visualização entre desktop, tablet e mobile, expanda a área de inspeção ou reinicie o estado em memória a qualquer momento.</p>
+          <p class="kicker kicker-light" data-i18n="demos.kicker">Ambiente demonstrativo reutilizável</p>
+          <h2 id="sc-demos-title" data-i18n="demos.title">Demonstrações interativas dentro do portfólio</h2>
+          <p class="workbench-intro" data-i18n="demos.intro">Alterne entre os seis módulos demonstrativos abaixo, ajuste a visualização entre desktop, tablet e mobile, expanda a área de inspeção ou reinicie o estado em memória a qualquer momento.</p>
         </div>
         <div class="workbench-meta">
-          <span class="status-note">Sem contas reais nem produção</span>
+          <span class="status-note" data-i18n="demos.badge">Sem contas reais nem produção</span>
         </div>
       </div>
 
@@ -117,27 +121,27 @@
         <div class="demo-tabs" role="tablist" aria-label="Escolher demonstração interativa">
           <button type="button" class="wb-role" role="tab" id="demo-tab-academia" aria-selected="true" aria-controls="demo-panel-academia" data-demo="academia">
             <span class="wb-role-name">AcademiaApp</span>
-            <span class="wb-role-sub">App interativo · dados fictícios</span>
+            <span class="wb-role-sub" data-i18n="tab.academia">App interativo · dados fictícios</span>
           </button>
           <button type="button" class="wb-role" role="tab" id="demo-tab-angel" aria-selected="false" aria-controls="demo-panel-angel" tabindex="-1" data-demo="angel">
             <span class="wb-role-name">Make Me Angel</span>
-            <span class="wb-role-sub">Preview navegável da landing</span>
+            <span class="wb-role-sub" data-i18n="tab.angel">Preview navegável da landing</span>
           </button>
           <button type="button" class="wb-role" role="tab" id="demo-tab-rpg" aria-selected="false" aria-controls="demo-panel-rpg" tabindex="-1" data-demo="rpg">
             <span class="wb-role-name">Livro Vermelho</span>
-            <span class="wb-role-sub">Ficha e mapa tático · fictício</span>
+            <span class="wb-role-sub" data-i18n="tab.rpg">Ficha e mapa tático · fictício</span>
           </button>
           <button type="button" class="wb-role" role="tab" id="demo-tab-floodsim" aria-selected="false" aria-controls="demo-panel-floodsim" tabindex="-1" data-demo="floodsim">
             <span class="wb-role-name">Pádua FloodSim</span>
-            <span class="wb-role-sub">Cenários sintéticos · experimental</span>
+            <span class="wb-role-sub" data-i18n="tab.flood">Cenários sintéticos · experimental</span>
           </button>
           <button type="button" class="wb-role" role="tab" id="demo-tab-tkd" aria-selected="false" aria-controls="demo-panel-tkd" tabindex="-1" data-demo="tkd">
             <span class="wb-role-name">Taekwondo</span>
-            <span class="wb-role-sub">Biblioteca pública e atlas</span>
+            <span class="wb-role-sub" data-i18n="tab.tkd">Biblioteca pública e atlas</span>
           </button>
           <button type="button" class="wb-role" role="tab" id="demo-tab-winlab" aria-selected="false" aria-controls="demo-panel-winlab" tabindex="-1" data-demo="winlab">
             <span class="wb-role-name">WinLab</span>
-            <span class="wb-role-sub">Configurador web · fictício</span>
+            <span class="wb-role-sub" data-i18n="tab.winlab">Configurador web · fictício</span>
           </button>
         </div>
 
@@ -151,8 +155,8 @@
                 <button type="button" class="demo-tool-btn" data-vp="tablet" aria-pressed="false">Tablet</button>
                 <button type="button" class="demo-tool-btn" data-vp="mobile" aria-pressed="false">Mobile</button>
               </div>
-              <button type="button" class="demo-tool-btn" id="demo-expand" aria-expanded="false">Expandir</button>
-              <button type="button" class="demo-tool-btn" id="demo-reset">Reiniciar demo</button>
+              <button type="button" class="demo-tool-btn" id="demo-expand" aria-expanded="false" data-i18n="ctrl.expand">Expandir</button>
+              <button type="button" class="demo-tool-btn" id="demo-reset" data-i18n="ctrl.reset">Reiniciar demo</button>
             </div>
           </div>
           <p class="demo-live-status" id="demo-live-status" aria-live="polite"></p>
@@ -505,13 +509,13 @@
       <!-- Catálogo preparado para futuras demos -->
       <div class="upcoming-demos" id="proximas-demos" aria-labelledby="upcoming-title">
         <div class="upcoming-head">
-          <h3 id="upcoming-title">Próximas demonstrações planejadas</h3>
-          <p>Os 6 produtos do acervo inicial já possuem módulos ativos acima; a mesma infraestrutura receberá os próximos projetos quando autorizados.</p>
+          <h3 id="upcoming-title" data-i18n="up.title">Próximas demonstrações planejadas</h3>
+          <p data-i18n="up.sub">Os 6 produtos do acervo inicial já possuem módulos ativos acima; a mesma infraestrutura receberá os próximos projetos quando autorizados.</p>
         </div>
         <div class="upcoming-grid" id="upcoming-grid">
-          <article class="upcoming-card"><span>Em preparação</span><h4>STEEL</h4><p>Demonstração conceitual futura em ambiente isolado.</p></article>
-          <article class="upcoming-card"><span>Em preparação</span><h4>Alquimia Clube</h4><p>Catálogo demonstrativo fictício sem dados reais.</p></article>
-          <article class="upcoming-card"><span>Em preparação · privado</span><h4>Control Center</h4><p>Painel operacional com telemetria exclusivamente sintética.</p></article>
+          <article class="upcoming-card"><span data-i18n="up.steel.badge">Em produção · v1.0.0 (demo futura)</span><h4>STEEL</h4><p data-i18n="up.steel.desc">PWA local-first em produção; demonstração sintética isolada prevista para etapa futura.</p></article>
+          <article class="upcoming-card"><span data-i18n="up.alq.badge">Em produção · v1.0.2 (demo futura)</span><h4>Alquimia Clube</h4><p data-i18n="up.alq.desc">Aplicativo publicado; eventual catálogo demonstrativo usará apenas dados fictícios sem informações de clientes.</p></article>
+          <article class="upcoming-card"><span data-i18n="up.cc.badge">Interno · v1.0.1 (demo futura)</span><h4>Cerjo Control Center</h4><p data-i18n="up.cc.desc">Produto interno (evolução do DevBoard); eventual demo exibirá telemetria exclusivamente sintética.</p></article>
         </div>
       </div>
     </div>
@@ -522,15 +526,15 @@
     <div class="container">
       <div class="section-intro">
         <div>
-          <p class="kicker">Galeria curada</p>
-          <h2 id="sc-gallery-title">Capturas aprovadas por projeto e dispositivo</h2>
+          <p class="kicker" data-i18n="gal.kicker">Galeria curada</p>
+          <h2 id="sc-gallery-title" data-i18n="gal.title">Capturas aprovadas por projeto e dispositivo</h2>
         </div>
-        <p class="section-desc">As 43 imagens públicas aprovadas (incluindo 6 novas capturas sanitizadas do WinLab) foram convertidas para WebP com carregamento sob demanda. Clique em qualquer captura para ampliar.</p>
+        <p class="section-desc" data-i18n="gal.desc">As 43 imagens públicas aprovadas (incluindo 6 novas capturas sanitizadas do WinLab) foram convertidas para WebP com URLs versionadas por hash SHA-256. Clique em qualquer captura para ampliar.</p>
       </div>
 
       <div class="sc-filters">
         <div class="sc-filter-group" id="filter-projects" role="group" aria-label="Filtrar galeria por projeto">
-          <button type="button" class="sc-filter-btn" data-project="all" aria-pressed="true">Todos (43)</button>
+          <button type="button" class="sc-filter-btn" data-project="all" aria-pressed="true" data-i18n="gal.all">Todos (43)</button>
           <button type="button" class="sc-filter-btn" data-project="academia-app" aria-pressed="false">AcademiaApp (10)</button>
           <button type="button" class="sc-filter-btn" data-project="make-me-angel" aria-pressed="false">Make Me Angel (5)</button>
           <button type="button" class="sc-filter-btn" data-project="padua-floodsim" aria-pressed="false">Pádua FloodSim (6)</button>
@@ -541,7 +545,7 @@
 
         <div class="sc-filter-row-bottom">
           <div class="sc-filter-group" id="filter-devices" role="group" aria-label="Filtrar galeria por dispositivo">
-            <button type="button" class="sc-filter-btn" data-device="all" aria-pressed="true">Todos os formatos</button>
+            <button type="button" class="sc-filter-btn" data-device="all" aria-pressed="true" data-i18n="dev.all">Todos os formatos</button>
             <button type="button" class="sc-filter-btn" data-device="desktop" aria-pressed="false">Desktop</button>
             <button type="button" class="sc-filter-btn" data-device="tablet" aria-pressed="false">Tablet</button>
             <button type="button" class="sc-filter-btn" data-device="mobile" aria-pressed="false">Mobile</button>
@@ -551,7 +555,7 @@
       </div>
 
       <!-- Aviso científico obrigatório do FloodSim -->
-      <aside class="floodsim-banner" id="floodsim-banner" role="note" aria-label="Aviso científico obrigatório do Pádua FloodSim">
+      <aside class="floodsim-banner" id="floodsim-banner" role="note" aria-label="Aviso científico obrigatório do Pádua FloodSim" data-i18n="flood.banner">
         <strong>Aviso científico — Pádua FloodSim:</strong> Projeto experimental em desenvolvimento. Simulação com dados fictícios, sem valor de previsão oficial.
       </aside>
 
@@ -575,8 +579,8 @@
       <details class="archive" id="curadoria-acervo">
         <summary class="archive-summary">
           <div class="archive-summary-text">
-            <strong>Transparência de curadoria e integridade do acervo</strong>
-            <span>50/50 hashes SHA-256 conferidos · 43 aprovadas (6 WinLab recapturadas e sanitizadas) · 7 retidas</span>
+            <strong data-i18n="gov.title">Transparência de curadoria e integridade do acervo</strong>
+            <span data-i18n="gov.sub">50/50 hashes SHA-256 conferidos · 43 aprovadas (6 WinLab recapturadas e sanitizadas) · 7 retidas</span>
           </div>
           <span class="archive-toggle" aria-hidden="true"></span>
         </summary>
@@ -602,11 +606,11 @@
         <h2 id="lb-title">Título da captura</h2>
       </div>
       <div class="lb-actions">
-        <button type="button" class="demo-tool-btn" id="lb-prev" aria-label="Captura anterior">Anterior</button>
+        <button type="button" class="demo-tool-btn" id="lb-prev" aria-label="Captura anterior" data-i18n="lb.prev">Anterior</button>
         <span class="lb-counter" id="lb-counter">1 / 1</span>
-        <button type="button" class="demo-tool-btn" id="lb-next" aria-label="Próxima captura">Próxima</button>
-        <button type="button" class="demo-tool-btn" id="lb-zoom" aria-pressed="false">Ampliar (1:1)</button>
-        <button type="button" class="demo-tool-btn is-close" id="lb-close" aria-label="Fechar visualização ampliada">Fechar</button>
+        <button type="button" class="demo-tool-btn" id="lb-next" aria-label="Próxima captura" data-i18n="lb.next">Próxima</button>
+        <button type="button" class="demo-tool-btn" id="lb-zoom" aria-pressed="false" data-i18n="lb.zoom">Ampliar (1:1)</button>
+        <button type="button" class="demo-tool-btn is-close" id="lb-close" aria-label="Fechar visualização ampliada" data-i18n="lb.close">Fechar</button>
       </div>
     </div>
     <div class="lb-canvas" id="lb-canvas">

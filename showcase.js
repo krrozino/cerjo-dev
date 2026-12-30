@@ -37,6 +37,102 @@
     });
   }
 
+  var currentLang = 'pt';
+  var SC_I18N_EN = {
+    'skip': 'Skip to content',
+    'nav.home': 'Home',
+    'nav.demos': 'Demos',
+    'nav.gallery': 'Gallery',
+    'nav.curation': 'Curation',
+    'nav.contact': 'Contact',
+    'hero.kicker': 'Cerjo Showcase · curated archive & pilot demos',
+    'hero.title': 'Products in use, reviewed screen by screen.',
+    'hero.lead': 'SHA-256 verified captures paired with a reusable interactive demo environment. Everything runs locally in the browser with fictional data — zero real accounts or production access.',
+    'hero.ctaDemos': 'Try interactive demos',
+    'hero.ctaGallery': 'Explore gallery',
+    'facts.archiveLabel': 'Verified archive',
+    'facts.archiveVal': '43 approved captures · 7 retained under review',
+    'facts.demosLabel': 'Interactive demos',
+    'facts.demosVal': '6 isolated modules (AcademiaApp, Make Me Angel, Livro Vermelho, FloodSim, Taekwondo & WinLab)',
+    'facts.isoLabel': 'Isolation',
+    'facts.isoVal': 'In-memory fictional data · zero backend or production',
+    'demos.kicker': 'Reusable demo environment',
+    'demos.title': 'Interactive demos inside the portfolio',
+    'demos.intro': 'Switch between the six demo modules below, toggle desktop/tablet/mobile frames, expand the viewport, or reset in-memory state at any time.',
+    'demos.badge': 'No real accounts or production',
+    'tab.academia': 'Interactive app · fictional data',
+    'tab.angel': 'Navigable landing preview',
+    'tab.rpg': 'Sheet & tactical map · fictional',
+    'tab.flood': 'Synthetic scenarios · experimental',
+    'tab.tkd': 'Public library & atlas',
+    'tab.winlab': 'Web configurator · fictional',
+    'ctrl.expand': 'Expand',
+    'ctrl.reset': 'Reset demo',
+    'up.title': 'Planned upcoming demos',
+    'up.sub': 'All 6 initial archive products have active modules above; this same shell will host additional projects as authorized.',
+    'up.steel.badge': 'In production · v1.0.0 (future demo)',
+    'up.steel.desc': 'Local-first PWA in production; isolated synthetic demo planned for a future round.',
+    'up.alq.badge': 'In production · v1.0.2 (future demo)',
+    'up.alq.desc': 'Published application; any future demo catalog will strictly use fictional data with no client details.',
+    'up.cc.badge': 'Internal · v1.0.1 (future demo)',
+    'up.cc.desc': 'Internal product (evolved from DevBoard); any future demo will display synthetic telemetry only.',
+    'gal.kicker': 'Curated gallery',
+    'gal.title': 'Approved captures by project and device',
+    'gal.desc': 'All 43 public approved images (including 6 newly sanitized WinLab captures) converted to WebP with SHA-256 content-hashed URLs. Click any capture to zoom.',
+    'gal.all': 'All (43)',
+    'dev.all': 'All formats',
+    'flood.banner': '<strong>Scientific notice — Pádua FloodSim:</strong> Experimental project in development. Simulation with fictional data, with no official forecast value.',
+    'gov.title': 'Curation transparency and archive integrity',
+    'gov.sub': '50/50 SHA-256 hashes verified · 43 approved (6 WinLab recaptured & sanitized) · 7 retained',
+    'lb.prev': 'Previous',
+    'lb.next': 'Next',
+    'lb.zoom': 'Zoom (1:1)',
+    'lb.close': 'Close'
+  };
+  var scI18nNodes = Array.prototype.slice.call(document.querySelectorAll('[data-i18n]'));
+  var scPtSnap = {};
+  scI18nNodes.forEach(function (el) { scPtSnap[el.getAttribute('data-i18n')] = el.innerHTML; });
+  var scPtTitle = document.title;
+  var scLangBtns = Array.prototype.slice.call(document.querySelectorAll('[data-lang-btn]'));
+
+  var DEMO_BADGES_EN = {
+    academia: 'Demo environment · fictional in-memory data · isolated from production',
+    angel: 'Demo preview · pricing hidden · no checkout',
+    rpg: 'Demo environment · fictional in-memory campaign · no backend',
+    floodsim: 'Offline academic study · synthetic data · no official forecast value',
+    tkd: 'Public demo library · independent educational initiative',
+    winlab: 'Web configurator demo · fictional LAB-HORIZONTE-01 station · no Windows bridge'
+  };
+
+  function applyShowcaseLang(lang) {
+    currentLang = lang === 'en' ? 'en' : 'pt';
+    document.documentElement.setAttribute('lang', currentLang === 'en' ? 'en' : 'pt-BR');
+    document.title = currentLang === 'en'
+      ? 'Cerjo Showcase — Gallery & Interactive Demos | cerjo.dev'
+      : scPtTitle;
+    scI18nNodes.forEach(function (el) {
+      var k = el.getAttribute('data-i18n');
+      var val = currentLang === 'en' ? (SC_I18N_EN[k] || scPtSnap[k]) : scPtSnap[k];
+      if (val !== undefined) el.innerHTML = val;
+    });
+    scLangBtns.forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang-btn') === currentLang ? 'true' : 'false');
+    });
+    if (typeof demoBadge !== 'undefined' && demoBadge && typeof activeDemo !== 'undefined') {
+      demoBadge.textContent = currentLang === 'en'
+        ? DEMO_BADGES_EN[activeDemo]
+        : DEMO_CATALOG[activeDemo].badge;
+    }
+    if (typeof galleryState !== 'undefined' && galleryState.manifest) {
+      renderGallery();
+    }
+    try { localStorage.setItem('cerjo-lang', currentLang); } catch (e) {}
+  }
+
+  scLangBtns.forEach(function (b) {
+    b.addEventListener('click', function () { applyShowcaseLang(b.getAttribute('data-lang-btn')); });
+  });
+
   var FLOODSIM_DISCLAIMER = 'Projeto experimental em desenvolvimento. Simulação com dados fictícios, sem valor de previsão oficial.';
 
   /* =========================================================================
@@ -1058,7 +1154,9 @@
 
     grid.hidden = false;
     emptyEl.hidden = true;
-    countEl.textContent = 'Exibindo ' + shown.length + ' de ' + filtered.length + ' capturas aprovadas';
+    countEl.textContent = currentLang === 'en'
+      ? 'Showing ' + shown.length + ' of ' + filtered.length + ' approved captures'
+      : 'Exibindo ' + shown.length + ' de ' + filtered.length + ' capturas aprovadas';
 
     shown.forEach(function (item, idx) {
       var card = document.createElement('article');
@@ -1118,7 +1216,9 @@
     loadMoreBtn.hidden = shown.length >= filtered.length;
     if (!loadMoreBtn.hidden) {
       var remaining = filtered.length - shown.length;
-      loadMoreBtn.textContent = 'Carregar mais capturas (' + remaining + ' restantes)';
+      loadMoreBtn.textContent = currentLang === 'en'
+        ? 'Load more captures (' + remaining + ' remaining)'
+        : 'Carregar mais capturas (' + remaining + ' restantes)';
     }
   }
 
@@ -1209,6 +1309,10 @@
     galleryState.visibleLimit += PAGE_SIZE;
     renderGallery();
   });
+
+  try {
+    if (localStorage.getItem('cerjo-lang') === 'en') applyShowcaseLang('en');
+  } catch (e) {}
 
   fetch('/data/showcase-manifest.json')
     .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
