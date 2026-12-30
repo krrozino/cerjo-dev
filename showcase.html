@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f1f4f6">
+<meta name="description" content="Cerjo Showcase: galeria curada de capturas desktop, tablet e mobile e demonstrações interativas isoladas com dados fictícios dos projetos de Sérgio Izaque.">
+<title>Cerjo Showcase — Galeria e Demos Interativas | cerjo.dev</title>
+<link rel="canonical" href="https://cerjo.dev/showcase">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="cerjo.dev">
+<meta property="og:title" content="Cerjo Showcase — Galeria e Demos Interativas | cerjo.dev">
+<meta property="og:description" content="Explore capturas otimizadas e demonstrações interativas isoladas com dados fictícios.">
+<meta property="og:url" content="https://cerjo.dev/showcase">
+<meta property="og:image" content="https://cerjo.dev/og-image.jpg">
+<meta property="og:image:alt" content="cerjo.dev — Cerjo Showcase">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cerjo Showcase — Galeria e Demos Interativas | cerjo.dev">
+<meta name="twitter:description" content="Galeria curada por dispositivo e demonstrações piloto interativas com dados fictícios.">
+<meta name="twitter:image" content="https://cerjo.dev/og-image.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('has-js')</script>
+<link rel="stylesheet" href="/portfolio.css">
+<link rel="stylesheet" href="/showcase.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Cerjo Showcase","url":"https://cerjo.dev/showcase","about":{"@type":"Person","name":"Sérgio Izaque","url":"https://cerjo.dev/"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="cerjo.dev — voltar à página inicial">
+      <span class="brand-mark" aria-hidden="true">cj</span>
+      <span class="brand-name">cerjo.dev</span>
+    </a>
+    <nav class="site-nav" aria-label="Navegação principal">
+      <a href="/">Início</a>
+      <a href="#demos">Demos</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#curadoria-acervo">Curadoria</a>
+      <a class="nav-cta" href="/#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="sc-hero" id="inicio" aria-labelledby="sc-hero-title">
+    <div class="container sc-hero-inner">
+      <div class="sc-hero-copy">
+        <p class="hero-identity">Cerjo Showcase · acervo curado e demos piloto</p>
+        <h1 id="sc-hero-title">Produtos em uso, revisados tela por tela.</h1>
+        <p class="hero-lead">Reuni capturas verificadas por integridade SHA-256 e um ambiente reutilizável de demonstrações interativas. Tudo roda localmente no navegador com dados fictícios, sem contas reais nem acesso a ambientes de produção.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#demos">Testar demos interativas</a>
+          <a class="btn btn-ghost" href="#galeria">Explorar galeria</a>
+        </div>
+      </div>
+      <dl class="sc-facts" aria-label="Resumo da curadoria do Showcase">
+        <div>
+          <dt>Acervo verificado</dt>
+          <dd>35 capturas aprovadas · 15 retidas em revisão</dd>
+        </div>
+        <div>
+          <dt>Pilotos interativos</dt>
+          <dd>AcademiaApp e Make Me Angel</dd>
+        </div>
+        <div>
+          <dt>Isolamento</dt>
+          <dd>Dados fictícios em memória · zero backend ou produção</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- Seção 2: Infraestrutura Reutilizável de Demos Interativas -->
+  <section class="sc-demos" id="demos" aria-labelledby="sc-demos-title">
+    <div class="container">
+      <div class="workbench-head">
+        <div>
+          <p class="kicker kicker-light">Ambiente demonstrativo reutilizável</p>
+          <h2 id="sc-demos-title">Demonstrações piloto dentro do portfólio</h2>
+          <p class="workbench-intro">Alterne entre os dois pilotos abaixo, ajuste a visualização entre desktop, tablet e mobile, expanda a área de inspeção ou reinicie o estado demonstrativo a qualquer momento.</p>
+        </div>
+        <div class="workbench-meta">
+          <span class="status-note">Sem contas reais nem produção</span>
+        </div>
+      </div>
+
+      <div class="demo-host" id="demo-host">
+        <!-- Seletor de pilotos -->
+        <div class="demo-tabs" role="tablist" aria-label="Escolher demonstração interativa">
+          <button type="button" class="wb-role" role="tab" id="demo-tab-academia" aria-selected="true" aria-controls="demo-panel-academia" data-demo="academia">
+            <span class="wb-role-name">AcademiaApp</span>
+            <span class="wb-role-sub">App interativo · dados fictícios</span>
+          </button>
+          <button type="button" class="wb-role" role="tab" id="demo-tab-angel" aria-selected="false" aria-controls="demo-panel-angel" tabindex="-1" data-demo="angel">
+            <span class="wb-role-name">Make Me Angel</span>
+            <span class="wb-role-sub">Preview navegável da landing</span>
+          </button>
+        </div>
+
+        <!-- Barra compartilhada de controles -->
+        <div class="demo-shell" id="demo-shell" data-viewport="desktop">
+          <div class="demo-toolbar">
+            <span class="demo-env-badge" id="demo-env-badge">Ambiente demonstrativo · dados fictícios em memória · isolado de produção</span>
+            <div class="demo-controls">
+              <div class="demo-vp-group" role="group" aria-label="Tamanho da visualização da demonstração">
+                <button type="button" class="demo-tool-btn" data-vp="desktop" aria-pressed="true">Desktop</button>
+                <button type="button" class="demo-tool-btn" data-vp="tablet" aria-pressed="false">Tablet</button>
+                <button type="button" class="demo-tool-btn" data-vp="mobile" aria-pressed="false">Mobile</button>
+              </div>
+              <button type="button" class="demo-tool-btn" id="demo-expand" aria-expanded="false">Expandir</button>
+              <button type="button" class="demo-tool-btn" id="demo-reset">Reiniciar demo</button>
+            </div>
+          </div>
+          <p class="demo-live-status" id="demo-live-status" aria-live="polite"></p>
+
+          <!-- Área responsiva (viewport frame) -->
+          <div class="demo-stage-bg">
+            <div class="demo-viewport-frame" id="demo-viewport-frame" data-viewport="desktop">
+
+              <!-- PILOTO 1: AcademiaApp -->
+              <div class="demo-panel demo-academia" id="demo-panel-academia" role="tabpanel" aria-labelledby="demo-tab-academia">
+                <div class="acad-topbar">
+                  <div class="acad-brand">
+                    <strong>AcademiaApp Demo</strong>
+                    <span>Simulação local · sem Firebase</span>
+                  </div>
+                  <nav class="acad-nav" aria-label="Navegação da demonstração do AcademiaApp">
+                    <button type="button" class="acad-nav-btn" data-acad-view="trainer" aria-pressed="true">Treinador · Painel</button>
+                    <button type="button" class="acad-nav-btn" data-acad-view="workout" aria-pressed="false">Aluno · Treino</button>
+                    <button type="button" class="acad-nav-btn" data-acad-view="progress" aria-pressed="false">Aluno · Evolução</button>
+                  </nav>
+                </div>
+
+                <!-- View: Treinador -->
+                <div class="acad-view" id="acad-view-trainer">
+                  <div class="acad-kpis">
+                    <div class="acad-kpi"><span>Alunos fictícios</span><strong id="acad-kpi-total">4</strong></div>
+                    <div class="acad-kpi"><span>Ativos esta semana</span><strong id="acad-kpi-active">2</strong></div>
+                    <div class="acad-kpi"><span>Ausentes (+4 dias)</span><strong id="acad-kpi-absent">2</strong></div>
+                  </div>
+                  <div class="acad-filter-bar" role="group" aria-label="Filtrar alunos fictícios">
+                    <button type="button" class="acad-chip" data-student-filter="all" aria-pressed="true">Todos</button>
+                    <button type="button" class="acad-chip" data-student-filter="active" aria-pressed="false">Ativos</button>
+                    <button type="button" class="acad-chip" data-student-filter="absent" aria-pressed="false">Ausentes (+4 dias)</button>
+                  </div>
+                  <div class="acad-student-list" id="acad-student-list">
+                    <div class="acad-student-row">
+                      <div><strong>Clara Vale</strong><small>Último treino: hoje · Ativa</small></div>
+                      <span class="acad-badge">Treino A · Pernas</span>
+                    </div>
+                    <div class="acad-student-row">
+                      <div><strong>Lucas Vidal</strong><small>Último treino: ontem · Ativo</small></div>
+                      <span class="acad-badge">Treino B · Peito e ombros</span>
+                    </div>
+                    <div class="acad-student-row">
+                      <div><strong>Ana Luz</strong><small>Último treino: há 5 dias · Ausente</small></div>
+                      <span class="acad-badge is-warn">Treino A · Pernas</span>
+                    </div>
+                    <div class="acad-student-row">
+                      <div><strong>Matheus Lira</strong><small>Último treino: há 7 dias · Ausente</small></div>
+                      <span class="acad-badge is-warn">Treino C · Costas e braços</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- View: Aluno · Treino -->
+                <div class="acad-view" id="acad-view-workout" hidden>
+                  <div class="acad-workout-head">
+                    <div>
+                      <h3>Sessão simulada</h3>
+                      <p>Ajuste carga e repetições para registrar uma série em memória.</p>
+                    </div>
+                    <div class="acad-divisions" role="group" aria-label="Escolher divisão de treino">
+                      <button type="button" class="acad-chip" data-division="A" aria-pressed="true">Treino A · Pernas</button>
+                      <button type="button" class="acad-chip" data-division="B" aria-pressed="false">Treino B · Peito e ombros</button>
+                    </div>
+                  </div>
+                  <div class="acad-progress-wrap">
+                    <span id="acad-progress-label">0 séries registradas nesta sessão</span>
+                    <div class="acad-progress-track"><div class="acad-progress-fill" id="acad-progress-fill" style="width:0%"></div></div>
+                  </div>
+                  <div class="acad-exercise-list" id="acad-exercise-list"></div>
+                  <p class="acad-feedback" id="acad-workout-feedback" aria-live="polite"></p>
+                </div>
+
+                <!-- View: Aluno · Evolução -->
+                <div class="acad-view" id="acad-view-progress" hidden>
+                  <div class="acad-progress-grid">
+                    <div class="acad-card">
+                      <h3>Recordes pessoais (sessão)</h3>
+                      <ul class="acad-pr-list" id="acad-pr-list"></ul>
+                    </div>
+                    <div class="acad-card">
+                      <h3>Registro de peso fictício</h3>
+                      <form class="acad-weight-form" id="acad-weight-form">
+                        <label for="acad-weight-input">Peso (kg)</label>
+                        <div class="acad-weight-row">
+                          <input id="acad-weight-input" type="number" step="0.1" min="30" max="250" value="72.4" required>
+                          <button type="submit" class="btn-acad-primary">Registrar peso</button>
+                        </div>
+                      </form>
+                      <div class="acad-chart" id="acad-chart" aria-label="Gráfico simples de evolução de peso fictício"></div>
+                    </div>
+                  </div>
+                  <div class="acad-card">
+                    <h3>Histórico registrado nesta visita</h3>
+                    <ul class="acad-history-list" id="acad-history-list"></ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PILOTO 2: Make Me Angel -->
+              <div class="demo-panel demo-angel" id="demo-panel-angel" role="tabpanel" aria-labelledby="demo-tab-angel" hidden>
+                <div class="angel-topbar">
+                  <div class="angel-mode-nav" role="group" aria-label="Seções do preview local Make Me Angel">
+                    <button type="button" class="acad-chip" data-angel-section="inicio" aria-pressed="true">Início</button>
+                    <button type="button" class="acad-chip" data-angel-section="metodo" aria-pressed="false">Método</button>
+                    <button type="button" class="acad-chip" data-angel-section="materiais" aria-pressed="false">Materiais (mobile)</button>
+                    <button type="button" class="acad-chip" data-angel-section="faq" aria-pressed="false">Dúvidas frequentes</button>
+                  </div>
+                  <div class="angel-embed-actions">
+                    <button type="button" class="demo-tool-btn is-accent" id="angel-toggle-live" data-mode="local">Carregar preview ao vivo</button>
+                    <a class="angel-ext-link" href="https://landing-page-angelica-preview.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir original</a>
+                  </div>
+                </div>
+
+                <div class="angel-local-view" id="angel-local-view">
+                  <div class="angel-image-stage" id="angel-image-stage">
+                    <img id="angel-preview-img" src="/assets/showcase/make-me-angel/make-me-angel-01-01-full.webp" alt="Make Me Angel — página inicial desktop com preços ocultados" width="1440" height="810" loading="lazy" decoding="async">
+                  </div>
+                  <div class="angel-faq-box" id="angel-faq-box" hidden>
+                    <h3>Dúvidas frequentes (interação simulada local)</h3>
+                    <details class="angel-faq-item">
+                      <summary>O que é o método apresentado na landing page?</summary>
+                      <p>Protocolo de pré-atendimento, atendimento e pós-atendimento voltado a profissionais autônomas de estética e saúde.</p>
+                    </details>
+                    <details class="angel-faq-item">
+                      <summary>Esta demonstração inclui checkout ou valores?</summary>
+                      <p>Não. Na coleta aprovada os valores foram ocultados e nenhum fluxo de compra ou cookie opcional é acionado.</p>
+                    </details>
+                    <details class="angel-faq-item">
+                      <summary>Por que há um preview local além da incorporação ao vivo?</summary>
+                      <p>Para garantir carregamento leve na abertura da página e manter navegação funcional mesmo offline ou caso o navegador bloqueie iframes externos.</p>
+                    </details>
+                  </div>
+                  <p class="angel-caption" id="angel-caption">Preview local com captura otimizada em WebP (revisão 84f9136 · preços ocultados · sem checkout). Use o botão acima para carregar a página real sob demanda.</p>
+                </div>
+
+                <div class="angel-live-wrap" id="angel-live-wrap" hidden>
+                  <p class="angel-live-note" id="angel-live-status">Preparando preview externo…</p>
+                  <div class="angel-iframe-slot" id="angel-iframe-slot"></div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <noscript>
+        <div class="sc-noscript-box">
+          <p><strong>Demonstrações interativas requerem JavaScript.</strong> Abaixo estão links diretos para os estudos de caso e o preview externo autorizado:</p>
+          <ul>
+            <li><a href="/projetos/academia">Estudo de caso AcademiaApp</a></li>
+            <li><a href="https://landing-page-angelica-preview.vercel.app/" target="_blank" rel="noopener noreferrer">Preview externo Make Me Angel</a></li>
+          </ul>
+        </div>
+      </noscript>
+
+      <!-- Catálogo preparado para futuras demos -->
+      <div class="upcoming-demos" id="proximas-demos" aria-labelledby="upcoming-title">
+        <div class="upcoming-head">
+          <h3 id="upcoming-title">Catálogo preparado para próximas demonstrações</h3>
+          <p>A infraestrutura acima foi desenhada para receber novos módulos isolados sem alterar o host compartilhado.</p>
+        </div>
+        <div class="upcoming-grid" id="upcoming-grid">
+          <article class="upcoming-card"><span>Planejada · RPG sintético</span><h4>Livro Vermelho</h4><p>Ficha interativa e ordem de iniciativa com campanha fictícia em memória.</p></article>
+          <article class="upcoming-card upcoming-card--river"><span>Experimental · offline</span><h4>Pádua FloodSim</h4><p>Visualização sintética de cenários. Projeto experimental em desenvolvimento, sem valor de previsão oficial.</p></article>
+          <article class="upcoming-card"><span>Aguardando revisão de marca</span><h4>WinLab Configurator</h4><p>Demo web estática sem ponte Windows; retida até sanitização de capturas.</p></article>
+          <article class="upcoming-card"><span>Planejada · estática</span><h4>Taekwondo para Todos</h4><p>Biblioteca navegável de mãos, punhos e atlas corporal.</p></article>
+          <article class="upcoming-card"><span>Em preparação</span><h4>STEEL</h4><p>Demonstração conceitual futura em ambiente isolado.</p></article>
+          <article class="upcoming-card"><span>Em preparação</span><h4>Alquimia Clube</h4><p>Catálogo demonstrativo fictício sem dados reais.</p></article>
+          <article class="upcoming-card"><span>Em preparação · privado</span><h4>Control Center</h4><p>Painel operacional com telemetria exclusivamente sintética.</p></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção 3: Galeria Profissional Curada -->
+  <section class="sc-gallery" id="galeria" aria-labelledby="sc-gallery-title">
+    <div class="container">
+      <div class="section-intro">
+        <div>
+          <p class="kicker">Galeria curada</p>
+          <h2 id="sc-gallery-title">Capturas aprovadas por projeto e dispositivo</h2>
+        </div>
+        <p class="section-desc">As 35 imagens públicas foram convertidas para WebP com carregamento sob demanda. Clique em qualquer captura para ampliar em resolução completa e ler o contexto.</p>
+      </div>
+
+      <div class="sc-filters">
+        <div class="sc-filter-group" id="filter-projects" role="group" aria-label="Filtrar galeria por projeto">
+          <button type="button" class="sc-filter-btn" data-project="all" aria-pressed="true">Todos (35)</button>
+          <button type="button" class="sc-filter-btn" data-project="academia-app" aria-pressed="false">AcademiaApp (10)</button>
+          <button type="button" class="sc-filter-btn" data-project="make-me-angel" aria-pressed="false">Make Me Angel (5)</button>
+          <button type="button" class="sc-filter-btn" data-project="padua-floodsim" aria-pressed="false">Pádua FloodSim (6)</button>
+          <button type="button" class="sc-filter-btn" data-project="livro-vermelho" aria-pressed="false">Livro Vermelho (7)</button>
+          <button type="button" class="sc-filter-btn" data-project="taekwondo-para-todos" aria-pressed="false">Taekwondo (7)</button>
+        </div>
+
+        <div class="sc-filter-row-bottom">
+          <div class="sc-filter-group" id="filter-devices" role="group" aria-label="Filtrar galeria por dispositivo">
+            <button type="button" class="sc-filter-btn" data-device="all" aria-pressed="true">Todos os formatos</button>
+            <button type="button" class="sc-filter-btn" data-device="desktop" aria-pressed="false">Desktop</button>
+            <button type="button" class="sc-filter-btn" data-device="tablet" aria-pressed="false">Tablet</button>
+            <button type="button" class="sc-filter-btn" data-device="mobile" aria-pressed="false">Mobile</button>
+          </div>
+          <p class="sc-count" id="sc-count" aria-live="polite">Exibindo 9 de 35 capturas aprovadas</p>
+        </div>
+      </div>
+
+      <!-- Aviso científico obrigatório do FloodSim -->
+      <aside class="floodsim-banner" id="floodsim-banner" role="note" aria-label="Aviso científico obrigatório do Pádua FloodSim">
+        <strong>Aviso científico — Pádua FloodSim:</strong> Projeto experimental em desenvolvimento. Simulação com dados fictícios, sem valor de previsão oficial.
+      </aside>
+
+      <div class="sc-grid" id="sc-grid">
+        <!-- Fallback estático inicial (mantém altura e funciona sem JS) -->
+        <article class="sc-card"><button type="button" class="sc-card-btn" disabled><div class="sc-card-media"><img src="/assets/showcase/academia-app/academia-app-02-01-thumb.webp" alt="AcademiaApp — Painel do treinador (desktop)" width="640" height="360" loading="lazy" decoding="async"></div><div class="sc-card-body"><p class="sc-card-meta">AcademiaApp · Desktop</p><h3>Painel do treinador</h3><p>Painel web do treinador centralizando resumo de alunos, banco de exercícios, fichas e feed recente.</p></div></button></article>
+        <article class="sc-card"><button type="button" class="sc-card-btn" disabled><div class="sc-card-media"><img src="/assets/showcase/make-me-angel/make-me-angel-01-01-thumb.webp" alt="Make Me Angel — Página inicial (desktop)" width="640" height="360" loading="lazy" decoding="async"></div><div class="sc-card-body"><p class="sc-card-meta">Make Me Angel · Desktop</p><h3>Página inicial</h3><p>Abertura da landing page com proposta de valor direta, retrato profissional e chamada para ação em destaque.</p></div></button></article>
+        <article class="sc-card"><button type="button" class="sc-card-btn" disabled><div class="sc-card-media"><img src="/assets/showcase/padua-floodsim/padua-floodsim-04-01-thumb.webp" alt="Pádua FloodSim — Painel Rio Agora (desktop)" width="640" height="360" loading="lazy" decoding="async"></div><div class="sc-card-body"><p class="sc-card-meta">Pádua FloodSim · Desktop</p><h3>Painel Rio Agora</h3><p>Projeto experimental em desenvolvimento. Simulação com dados fictícios, sem valor de previsão oficial.</p></div></button></article>
+      </div>
+
+      <div class="sc-empty" id="sc-empty" hidden>
+        <p id="sc-empty-text">Nenhuma captura encontrada para esta combinação de projeto e formato.</p>
+        <button type="button" class="btn btn-ghost" id="sc-empty-reset">Mostrar todos os formatos deste projeto</button>
+      </div>
+
+      <div class="sc-more-wrap">
+        <button type="button" class="btn btn-primary" id="sc-load-more">Carregar mais capturas</button>
+      </div>
+
+      <!-- Governança e inventário de pendências -->
+      <details class="archive" id="curadoria-acervo">
+        <summary class="archive-summary">
+          <div class="archive-summary-text">
+            <strong>Transparência de curadoria e integridade do acervo</strong>
+            <span>50/50 hashes SHA-256 conferidos · 35 aprovadas · 15 retidas em revisão de privacidade ou edição</span>
+          </div>
+          <span class="archive-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="sc-governance-body">
+          <p class="sc-gov-lead">Manifesto de origem conferido contra o hash de referência (<code>fcf13c33…c92e2</code>) e pacote ZIP original (<code>e25896db…8103</code>), sem divergências em nenhuma das 50 capturas. Os 15 arquivos abaixo <strong>não</strong> foram copiados para a pasta pública:</p>
+          <div class="archive-table" id="sc-pending-list">
+            <article class="archive-row"><h3>WinLab (06.01–06.06)</h3><p>6 capturas retidas preventivamente por exibição de rótulo de cliente/marca (<code>LAB-MICROLINS-01</code> / Microlins). Aguardam autorização ou nova captura genérica.</p><span class="archive-status">Privacidade / marca</span></article>
+            <article class="archive-row"><h3>Make Me Angel (01.03, 01.04, 01.08)</h3><p>3 capturas retidas por conterem fotos de eventos com rostos identificáveis, menções a marcas de terceiros ou captura completa que inclui essas seções.</p><span class="archive-status">Privacidade / terceiros</span></article>
+            <article class="archive-row"><h3>Livro Vermelho (03.03, 03.04, 03.06, 03.07)</h3><p>4 capturas de repositório privado reservadas para curadoria editorial futura.</p><span class="archive-status">Curadoria editorial</span></article>
+            <article class="archive-row"><h3>AcademiaApp (02.06) e Taekwondo (05.04)</h3><p>Edição de treino (redundante com 02.05) e formulário de currículo em rascunho.</p><span class="archive-status">Curadoria editorial</span></article>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<!-- Lightbox acessível com zoom nativo -->
+<dialog class="sc-lightbox" id="showcase-lightbox" aria-labelledby="lb-title">
+  <div class="lb-inner">
+    <div class="lb-toolbar">
+      <div class="lb-title-group">
+        <span class="lb-meta" id="lb-meta">Projeto · Formato</span>
+        <h2 id="lb-title">Título da captura</h2>
+      </div>
+      <div class="lb-actions">
+        <button type="button" class="demo-tool-btn" id="lb-prev" aria-label="Captura anterior">Anterior</button>
+        <span class="lb-counter" id="lb-counter">1 / 1</span>
+        <button type="button" class="demo-tool-btn" id="lb-next" aria-label="Próxima captura">Próxima</button>
+        <button type="button" class="demo-tool-btn" id="lb-zoom" aria-pressed="false">Ampliar (1:1)</button>
+        <button type="button" class="demo-tool-btn is-close" id="lb-close" aria-label="Fechar visualização ampliada">Fechar</button>
+      </div>
+    </div>
+    <div class="lb-canvas" id="lb-canvas">
+      <img id="lb-image" alt="">
+    </div>
+    <div class="lb-footer">
+      <p class="lb-desc" id="lb-desc"></p>
+      <p class="lb-tech" id="lb-tech"></p>
+      <p class="lb-disclaimer" id="lb-disclaimer" hidden></p>
+    </div>
+  </div>
+</dialog>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <a class="footer-brand" href="/">cerjo.dev</a>
+    <p>Cerjo Showcase · Sérgio Izaque</p>
+    <p>2026</p>
+  </div>
+</footer>
+
+<script src="/showcase.js" defer></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

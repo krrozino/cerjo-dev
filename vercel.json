@@ -20,6 +20,10 @@
     {
       "source": "/projetos/maes-que-oram",
       "destination": "/projetos/maes-que-oram.html"
+    },
+    {
+      "source": "/showcase",
+      "destination": "/showcase.html"
     }
   ]
 }

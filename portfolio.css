@@ -1025,6 +1025,51 @@ html:not(.has-js) .wb-app {
   flex: 1;
 }
 
+/* Showcase Callout (zero extra media on Home) */
+.showcase-callout {
+  margin-top: 40px;
+  padding: 28px 32px;
+  border-radius: var(--radius-md);
+  background: var(--canvas);
+  border: 1px solid var(--border-strong);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 32px;
+}
+
+.showcase-callout-copy {
+  max-width: 60ch;
+}
+
+.showcase-callout-copy .kicker {
+  margin-bottom: 6px;
+}
+
+.showcase-callout-copy h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.showcase-callout-copy p:last-child {
+  margin: 8px 0 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+.showcase-callout-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 /* Archive */
 .archive {
   margin-top: 56px;
@@ -1461,6 +1506,15 @@ html:not(.has-js) .wb-app {
   .project-feature-body,
   .project-body {
     padding: 24px 20px;
+  }
+  .showcase-callout {
+    padding: 22px 20px;
+  }
+  .showcase-callout-actions {
+    width: 100%;
+  }
+  .showcase-callout-actions .btn {
+    flex: 1 1 auto;
   }
   .archive-row {
     grid-template-columns: 1fr;
