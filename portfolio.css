@@ -1,4 +1,22 @@
-/* cerjo.dev — Experiment B (Frontend Design) */
+/* cerjo.dev — Experiment B.1 (Consolidated: Exp B visual identity + Exp A stability & pager) */
+@font-face {
+  font-family: "Bricolage Fallback";
+  src: local("Segoe UI Bold"), local("Segoe UI"), local("Arial Bold"), local("Arial");
+  size-adjust: 103%;
+  ascent-override: 92%;
+  descent-override: 23%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Source Sans Fallback";
+  src: local("Segoe UI"), local("Arial");
+  size-adjust: 95%;
+  ascent-override: 98%;
+  descent-override: 27%;
+  line-gap-override: 0%;
+}
+
 :root {
   --canvas: #f1f4f6;
   --surface: #fbfcfd;
@@ -16,8 +34,8 @@
   --stage-accent: #6fc3f7;
   --river: #1c5b52;
   --river-soft: #d5e4e0;
-  --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
-  --font-body: "Source Sans 3", system-ui, -apple-system, sans-serif;
+  --font-display: "Bricolage Grotesque", "Bricolage Fallback", system-ui, -apple-system, sans-serif;
+  --font-body: "Source Sans 3", "Source Sans Fallback", system-ui, -apple-system, sans-serif;
   --radius-sm: 4px;
   --radius-md: 8px;
 }
@@ -400,11 +418,11 @@ summary:focus-visible,
 
 @media (prefers-reduced-motion: no-preference) {
   .hero-evidence {
-    animation: heroSettle 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: heroSettle 420ms ease-out both;
   }
   @keyframes heroSettle {
-    from { opacity: 0.72; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
+    from { opacity: 0.85; }
+    to { opacity: 1; }
   }
 }
 
@@ -667,16 +685,40 @@ html:not(.has-js) .wb-app {
 .wb-detail-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: 8px 18px;
+  gap: 12px 18px;
+}
+
+.wb-pager {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wb-pager-btn {
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--stage-border);
+  background: var(--stage);
+  color: var(--stage-ink);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.wb-pager-btn:hover {
+  border-color: var(--stage-accent);
+  color: var(--stage-accent);
 }
 
 .wb-step {
   font-size: 14px;
   font-weight: 600;
   color: var(--stage-accent);
-  order: 2;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .wb-detail h3 {
@@ -1404,6 +1446,10 @@ html:not(.has-js) .wb-app {
   }
   .wb-detail {
     padding: 20px;
+  }
+  .wb-pager {
+    width: 100%;
+    justify-content: space-between;
   }
   .workbench,
   .projects,

@@ -23,7 +23,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('has-js')</script>
 <link rel="stylesheet" href="/portfolio.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Sérgio Izaque","url":"https://cerjo.dev/","jobTitle":"Desenvolvedor de software","sameAs":["https://github.com/krrozino","https://www.linkedin.com/in/sergioizaque/","https://www.instagram.com/cerjo.dev/"]}</script>
@@ -83,7 +83,7 @@
             <img src="/assets/academiaapp/aluno-plano-de-treino.webp" alt="Captura real do aplicativo móvel do aluno no AcademiaApp, mostrando plano de treino ativo com três divisões" width="650" height="1204" decoding="async">
           </figure>
         </div>
-        <p class="evidence-caption"><strong>AcademiaApp em produção e evolução.</strong> Capturas reais anonimizadas: painel web em Next.js e aplicativo móvel em React Native / Expo.</p>
+        <p class="evidence-caption"><strong>AcademiaApp em evolução.</strong> Capturas reais anonimizadas: painel web em Next.js e aplicativo móvel em React Native / Expo.</p>
       </div>
     </div>
   </section>
@@ -117,7 +117,28 @@
         <div class="wb-layout">
           <aside class="wb-sidebar" aria-label="Telas da visão selecionada">
             <p class="wb-sidebar-label" id="wb-sidebar-label">Fluxo do treinador</p>
-            <div class="wb-screens" id="wb-screens" role="group" aria-labelledby="wb-sidebar-label"></div>
+            <div class="wb-screens" id="wb-screens" role="group" aria-labelledby="wb-sidebar-label">
+              <button type="button" class="wb-screen-btn" data-screen-index="0" aria-pressed="true">
+                <span class="wb-screen-title">Fichas padrão por divisão</span>
+                <span class="wb-screen-hint">Montagem de rotinas A, B e C</span>
+              </button>
+              <button type="button" class="wb-screen-btn" data-screen-index="1" aria-pressed="false">
+                <span class="wb-screen-title">Painel geral</span>
+                <span class="wb-screen-hint">Alertas de ausência e atividade</span>
+              </button>
+              <button type="button" class="wb-screen-btn" data-screen-index="2" aria-pressed="false">
+                <span class="wb-screen-title">Banco de exercícios</span>
+                <span class="wb-screen-hint">Catálogo pesquisável por grupo</span>
+              </button>
+              <button type="button" class="wb-screen-btn" data-screen-index="3" aria-pressed="false">
+                <span class="wb-screen-title">Gestão de alunos</span>
+                <span class="wb-screen-hint">Planos, matrícula e status no app</span>
+              </button>
+              <button type="button" class="wb-screen-btn" data-screen-index="4" aria-pressed="false">
+                <span class="wb-screen-title">Ações administrativas</span>
+                <span class="wb-screen-hint">Atribuição, cargas e métricas</span>
+              </button>
+            </div>
 
             <div class="wb-bridge">
               <p class="wb-bridge-label">Como os dois lados se conectam</p>
@@ -126,17 +147,21 @@
             </div>
           </aside>
 
-          <div class="wb-stage" id="wb-stage" role="tabpanel" aria-labelledby="tab-treinador" tabindex="0">
+          <div class="wb-stage" id="wb-stage" role="tabpanel" aria-labelledby="tab-treinador" tabindex="0" data-role="treinador" data-screen-id="fichas">
             <div class="wb-canvas wb-canvas--web" id="wb-canvas">
-              <img id="wb-image" src="/assets/academiaapp/treinador-fichas.webp" alt="Editor de templates de treino do AcademiaApp com banco de exercícios e área de montagem por divisão" width="844" height="883" loading="lazy" decoding="async">
+              <img id="wb-image" src="/assets/academiaapp/treinador-fichas.webp" data-screen-id="fichas" alt="Editor de templates de treino do AcademiaApp com banco de exercícios e área de montagem por divisão" width="844" height="883" loading="lazy" decoding="async">
             </div>
             <div class="wb-detail" aria-live="polite">
               <div class="wb-detail-head">
-                <span class="wb-step" id="wb-step">Tela 1 de 5 no painel</span>
                 <h3 id="wb-caption-title">Fichas padrão por divisão</h3>
+                <div class="wb-pager" aria-label="Navegação entre telas da amostra">
+                  <button type="button" class="wb-pager-btn" id="wb-prev" aria-label="Tela anterior">Anterior</button>
+                  <span class="wb-step" id="wb-step">Tela 1 de 5 · Painel</span>
+                  <button type="button" class="wb-pager-btn" id="wb-next" aria-label="Próxima tela">Próxima</button>
+                </div>
               </div>
               <p id="wb-caption-body">O treinador pesquisa movimentos no banco de exercícios e monta divisões (Treino A, B, C) por clique ou arraste, antes de vincular a ficha aos alunos.</p>
-              <p class="wb-tech" id="wb-caption-tech">Detalhe técnico: separação entre catálogo de exercícios, templates reutilizáveis e prescrição individual com testes de domínio em Vitest.</p>
+              <p class="wb-tech" id="wb-caption-tech">Detalhe técnico: separação entre catálogo de exercícios, templates reutilizáveis e prescrição individual com testes de domínio e regras de segurança (Security Rules).</p>
             </div>
           </div>
         </div>
@@ -211,24 +236,24 @@
           <div class="project-body">
             <p class="project-kind project-kind-river">Pesquisa acadêmica experimental</p>
             <h3 id="flood-title">Pádua FloodSim</h3>
-            <p>Plataforma acadêmica experimental para visualizar cenários oficiais de inundação do Rio Pomba e investigar formas de monitoramento e previsão. Não é oferecida como serviço operacional.</p>
+            <p>Plataforma acadêmica experimental para visualizar cenários oficiais de inundação do Rio Pomba e investigar formas de monitoramento e previsão. Não é oferecida como serviço operacional nem previsão oficial.</p>
             <p class="project-stack">Next.js, MapLibre e GeoJSON</p>
             <a class="text-link" href="/projetos/padua-floodsim">Conhecer a pesquisa</a>
           </div>
         </article>
 
         <article class="project-item" aria-labelledby="winlab-title">
-          <div class="project-plate plate-winlab" aria-label="Representação gráfica de verificação de políticas no Windows">
+          <div class="project-plate plate-winlab" aria-label="Ilustração editorial das etapas documentadas do WinLab Configurator">
             <div class="winlab-grid" aria-hidden="true">
-              <div class="wl-row wl-head"><span>Política</span><span>Estado</span></div>
-              <div class="wl-row"><span>Aplicativos permitidos</span><span class="wl-ok">verificado</span></div>
-              <div class="wl-row"><span>Restrição de sistema</span><span class="wl-ok">aplicado</span></div>
-              <div class="wl-row"><span>Ponto de reversão</span><span class="wl-ok">criado</span></div>
-              <div class="wl-row"><span>Log de auditoria</span><span class="wl-ok">gravado</span></div>
+              <div class="wl-row wl-head"><span>Capacidade documentada</span><span>Foco</span></div>
+              <div class="wl-row"><span>Políticas de uso</span><span class="wl-ok">controle</span></div>
+              <div class="wl-row"><span>Verificações prévias</span><span class="wl-ok">validação</span></div>
+              <div class="wl-row"><span>Ponto de reversão</span><span class="wl-ok">recuperação</span></div>
+              <div class="wl-row"><span>Registro de execução</span><span class="wl-ok">auditoria</span></div>
             </div>
             <div class="plate-caption plate-caption-dark">
               <span>Windows</span>
-              <span>Automação e reversão</span>
+              <span>Ilustração editorial · automação</span>
             </div>
           </div>
           <div class="project-body">

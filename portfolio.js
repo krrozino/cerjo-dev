@@ -7,6 +7,7 @@
   var data = {
     treinador: {
       label: 'Fluxo do treinador',
+      shortLabel: 'Painel',
       tabId: 'tab-treinador',
       bridgeText: 'O que o treinador monta na web fica disponível na ficha do aluno no aplicativo, respeitando regras de acesso no Firestore.',
       bridgeTarget: 'aluno',
@@ -20,9 +21,9 @@
           width: 844,
           height: 883,
           phone: false,
-          alt: 'Editor de templates de treino do AcademiaApp com banco de exercícios à esquerda e área para organizar divisões',
+          alt: 'Editor de templates de treino do AcademiaApp com banco de exercícios e área de montagem por divisão',
           body: 'O treinador pesquisa movimentos no banco de exercícios e monta divisões (Treino A, B, C) por clique ou arraste, antes de vincular a ficha aos alunos.',
-          tech: 'Detalhe técnico: separação entre catálogo de exercícios, templates reutilizáveis e prescrição individual com testes de domínio em Vitest.'
+          tech: 'Detalhe técnico: separação entre catálogo de exercícios, templates reutilizáveis e prescrição individual com testes de domínio e regras de segurança (Security Rules).'
         },
         {
           id: 'painel',
@@ -76,6 +77,7 @@
     },
     aluno: {
       label: 'Fluxo do aluno',
+      shortLabel: 'App',
       tabId: 'tab-aluno',
       bridgeText: 'As cargas, medições e sessões registradas no celular alimentam o acompanhamento do treinador no painel web.',
       bridgeTarget: 'treinador',
@@ -91,7 +93,7 @@
           phone: true,
           alt: 'Tela inicial do aplicativo móvel do aluno com resumo das divisões e botão para acessar a ficha de treinos',
           body: 'Apresenta de forma direta o planejamento ativo, a quantidade de divisões (Treino A, B e C) e um único toque para iniciar a ficha.',
-          tech: 'Detalhe técnico: aplicativo em React Native e Expo pensado para uso contínuo na academia, com fluxo offline-first durante o treino.'
+          tech: 'Detalhe técnico: aplicativo em React Native e Expo voltado ao registro contínuo de cargas e progressão durante o treino.'
         },
         {
           id: 'recordes',
@@ -138,6 +140,8 @@
   var screensContainer = document.getElementById('wb-screens');
   var bridgeText = document.getElementById('wb-bridge-text');
   var bridgeBtn = document.getElementById('wb-bridge-btn');
+  var prevBtn = document.getElementById('wb-prev');
+  var nextBtn = document.getElementById('wb-next');
   var stage = document.getElementById('wb-stage');
   var canvas = document.getElementById('wb-canvas');
   var image = document.getElementById('wb-image');
@@ -148,10 +152,23 @@
 
   var currentRole = 'treinador';
   var currentIndex = 0;
+  var renderSeq = 0;
 
-  function renderScreen(screen, index, total) {
+  // Synchronous, zero-timeout update so image, caption, attributes, and buttons can never drift out of sync.
+  function renderScreen(screen, index, focusButton) {
+    var group = data[currentRole];
+    var total = group.screens.length;
+    renderSeq += 1;
+
     canvas.classList.toggle('wb-canvas--phone', screen.phone);
-    image.src = screen.src;
+    stage.setAttribute('data-role', currentRole);
+    stage.setAttribute('data-screen-id', screen.id);
+    stage.setAttribute('data-render-seq', String(renderSeq));
+
+    image.setAttribute('data-screen-id', screen.id);
+    if (image.getAttribute('src') !== screen.src) {
+      image.setAttribute('src', screen.src);
+    }
     image.width = screen.width;
     image.height = screen.height;
     image.alt = screen.alt;
@@ -163,19 +180,58 @@
       image.classList.add('is-swapping');
     }
 
-    var roleWord = currentRole === 'treinador' ? 'no painel' : 'no app';
-    stepEl.textContent = 'Tela ' + (index + 1) + ' de ' + total + ' ' + roleWord;
+    stepEl.textContent = 'Tela ' + (index + 1) + ' de ' + total + ' · ' + group.shortLabel;
     titleEl.textContent = screen.title;
     bodyEl.textContent = screen.body;
     techEl.textContent = screen.tech;
 
     var buttons = screensContainer.querySelectorAll('.wb-screen-btn');
     for (var i = 0; i < buttons.length; i++) {
-      buttons[i].setAttribute('aria-pressed', i === index ? 'true' : 'false');
+      var isCurrent = i === index;
+      buttons[i].setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+      if (isCurrent && focusButton) {
+        buttons[i].focus();
+      }
     }
   }
 
-  function renderRole(role, focusTab) {
+  function stepBy(delta) {
+    var group = data[currentRole];
+    var total = group.screens.length;
+    currentIndex = (currentIndex + delta + total) % total;
+    renderScreen(group.screens[currentIndex], currentIndex, false);
+  }
+
+  function bindScreenButtons() {
+    var buttons = Array.prototype.slice.call(screensContainer.querySelectorAll('.wb-screen-btn'));
+    var group = data[currentRole];
+    buttons.forEach(function (btn, idx) {
+      btn.addEventListener('click', function () {
+        currentIndex = idx;
+        renderScreen(group.screens[idx], idx, false);
+      });
+      btn.addEventListener('keydown', function (event) {
+        var total = group.screens.length;
+        var nextIdx = idx;
+        if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
+          nextIdx = (idx + 1) % total;
+        } else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
+          nextIdx = (idx - 1 + total) % total;
+        } else if (event.key === 'Home') {
+          nextIdx = 0;
+        } else if (event.key === 'End') {
+          nextIdx = total - 1;
+        } else {
+          return;
+        }
+        event.preventDefault();
+        currentIndex = nextIdx;
+        renderScreen(group.screens[nextIdx], nextIdx, true);
+      });
+    });
+  }
+
+  function renderRole(role, focusTab, reuseExistingButtons) {
     var group = data[role];
     if (!group) return;
     currentRole = role;
@@ -194,36 +250,39 @@
     bridgeBtn.textContent = group.bridgeButton;
     bridgeBtn.setAttribute('data-target', group.bridgeTarget);
 
-    screensContainer.innerHTML = '';
-    group.screens.forEach(function (screen, idx) {
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'wb-screen-btn';
-      btn.setAttribute('aria-pressed', idx === 0 ? 'true' : 'false');
+    var existing = screensContainer.querySelectorAll('.wb-screen-btn');
+    if (reuseExistingButtons && existing.length === group.screens.length) {
+      bindScreenButtons();
+    } else {
+      screensContainer.innerHTML = '';
+      group.screens.forEach(function (screen, idx) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'wb-screen-btn';
+        btn.setAttribute('data-screen-index', String(idx));
+        btn.setAttribute('aria-pressed', idx === 0 ? 'true' : 'false');
 
-      var t = document.createElement('span');
-      t.className = 'wb-screen-title';
-      t.textContent = screen.title;
+        var t = document.createElement('span');
+        t.className = 'wb-screen-title';
+        t.textContent = screen.title;
 
-      var h = document.createElement('span');
-      h.className = 'wb-screen-hint';
-      h.textContent = screen.hint;
+        var h = document.createElement('span');
+        h.className = 'wb-screen-hint';
+        h.textContent = screen.hint;
 
-      btn.appendChild(t);
-      btn.appendChild(h);
-      btn.addEventListener('click', function () {
-        currentIndex = idx;
-        renderScreen(screen, idx, group.screens.length);
+        btn.appendChild(t);
+        btn.appendChild(h);
+        screensContainer.appendChild(btn);
       });
-      screensContainer.appendChild(btn);
-    });
+      bindScreenButtons();
+    }
 
-    renderScreen(group.screens[0], 0, group.screens.length);
+    renderScreen(group.screens[0], 0, false);
   }
 
   tabs.forEach(function (tab, idx) {
     tab.addEventListener('click', function () {
-      renderRole(tab.getAttribute('data-role'), false);
+      renderRole(tab.getAttribute('data-role'), false, false);
     });
     tab.addEventListener('keydown', function (event) {
       var nextIdx = idx;
@@ -239,14 +298,25 @@
         return;
       }
       event.preventDefault();
-      renderRole(tabs[nextIdx].getAttribute('data-role'), true);
+      renderRole(tabs[nextIdx].getAttribute('data-role'), true, false);
     });
   });
 
+  if (prevBtn) {
+    prevBtn.addEventListener('click', function () {
+      stepBy(-1);
+    });
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener('click', function () {
+      stepBy(1);
+    });
+  }
   bridgeBtn.addEventListener('click', function () {
     var target = bridgeBtn.getAttribute('data-target');
-    if (target) renderRole(target, true);
+    if (target) renderRole(target, true, false);
   });
 
-  renderRole('treinador', false);
+  // Hydrate pre-rendered trainer buttons without clearing DOM height (zero CLS).
+  renderRole('treinador', false, true);
 })();
