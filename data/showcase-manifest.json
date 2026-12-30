@@ -9,12 +9,12 @@
     "totalChecked": 50,
     "totalVerified": 50,
     "divergences": [],
-    "approvedCount": 35,
-    "pendingCount": 15,
-    "totalSourceApprovedBytes": 6327893,
-    "totalThumbWebpBytes": 581778,
-    "totalFullWebpBytes": 1662532,
-    "generatedAt": "2026-12-30T18:46:33.437Z"
+    "approvedCount": 43,
+    "pendingCount": 7,
+    "totalSourceApprovedBytes": 7558471,
+    "totalThumbWebpBytes": 733990,
+    "totalFullWebpBytes": 2188942,
+    "generatedAt": "2026-12-30T19:31:01.343Z"
   },
   "projects": [
     {
@@ -74,12 +74,12 @@
       "category": "Projeto pessoal (SiteRPG)",
       "stage": "Repositório privado · campanha fictícia",
       "caseRoute": null,
-      "demoStatus": "upcoming",
+      "demoStatus": "live",
       "summary": "Plataforma de RPG de mesa com ficha interativa, combate, iniciativa e mapa em grade usando campanha sintética.",
       "requiredDisclaimer": null,
-      "privacySummary": "7 capturas aprovadas (campanha fictícia, sem foto pessoal). 4 retidas por curadoria editorial.",
-      "approvedCount": 7,
-      "pendingCount": 4,
+      "privacySummary": "9 capturas aprovadas (campanha fictícia, sem foto pessoal; 03.04 e 03.07 promovidas após revisão individual). 2 retidas por curadoria editorial.",
+      "approvedCount": 9,
+      "pendingCount": 2,
       "devicesAvailable": [
         "desktop",
         "mobile",
@@ -92,7 +92,7 @@
       "category": "Projeto educacional independente",
       "stage": "Biblioteca pública estática",
       "caseRoute": null,
-      "demoStatus": "upcoming",
+      "demoStatus": "live",
       "summary": "Enciclopédia independente com biblioteca navegável, atlas corporal e fichas técnicas de estudo.",
       "requiredDisclaimer": null,
       "privacySummary": "7 capturas aprovadas da biblioteca pública. 1 retida (rascunho do editor de currículo).",
@@ -108,15 +108,18 @@
       "slug": "winlab",
       "name": "WinLab Configurator",
       "category": "Automação Windows",
-      "stage": "Demo web 0.9.4 RC · revisão pendente",
+      "stage": "Demo web 0.9.4 RC · sanitizada",
       "caseRoute": "/projetos/winlab",
-      "demoStatus": "upcoming-review",
-      "summary": "Configurador local-first para estações Windows compartilhadas. Capturas desta coleta aguardam sanitização de marca.",
+      "demoStatus": "live",
+      "summary": "Configurador local-first para estações Windows compartilhadas, recapturado com estação e instituição fictícias (LAB-HORIZONTE-01 / Escola Horizonte).",
       "requiredDisclaimer": null,
-      "privacySummary": "0 capturas aprovadas nesta rodada. 6 retidas preventivamente por exibição do rótulo \"Microlins\".",
-      "approvedCount": 0,
-      "pendingCount": 6,
-      "devicesAvailable": []
+      "privacySummary": "6 capturas aprovadas após recaptura sanitizada local (2026-12-30). Zero menções a marcas de terceiros.",
+      "approvedCount": 6,
+      "pendingCount": 0,
+      "devicesAvailable": [
+        "desktop",
+        "tablet"
+      ]
     }
   ],
   "approved": [
@@ -648,6 +651,37 @@
       "alt": "Livro Vermelho — Ficha de personagem (desktop)"
     },
     {
+      "id": "03.04",
+      "project": "Livro Vermelho",
+      "projectSlug": "livro-vermelho",
+      "feature": "Inventário",
+      "description": "Inventário interativo com rastreamento de carga, equipamentos equipados, moedas e baú compartilhado do grupo.",
+      "device": "desktop",
+      "originalResolution": "1920 × 1080",
+      "version": "4.21.1 · 103c504",
+      "environment": "SiteRPG local com campanha e personagens fictícios em memória",
+      "date": "2026-12-16",
+      "sourceSha256": "6527526a88db9aad49869bfe720fb65784c6e7716fd9b449deb1f70a0f24116b",
+      "sourceBytes": 122083,
+      "privacyReviewed": true,
+      "approvedForPublic": true,
+      "privacyNote": "Campanha e itens totalmente fictícios; revisada individualmente em 2026-12-30 sem dados pessoais.",
+      "requiredDisclaimer": null,
+      "thumb": {
+        "src": "/assets/showcase/livro-vermelho/livro-vermelho-03-04-thumb.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 8198
+      },
+      "full": {
+        "src": "/assets/showcase/livro-vermelho/livro-vermelho-03-04-full.webp",
+        "width": 1440,
+        "height": 810,
+        "bytes": 29856
+      },
+      "alt": "Livro Vermelho — Inventário (desktop)"
+    },
+    {
       "id": "03.05",
       "project": "Livro Vermelho",
       "projectSlug": "livro-vermelho",
@@ -677,6 +711,37 @@
         "bytes": 38384
       },
       "alt": "Livro Vermelho — Painel do mestre (desktop)"
+    },
+    {
+      "id": "03.07",
+      "project": "Livro Vermelho",
+      "projectSlug": "livro-vermelho",
+      "feature": "Escudo do mestre",
+      "description": "Escudo do mestre com consulta rápida de condições e regras de mesa em campanha sintética.",
+      "device": "desktop",
+      "originalResolution": "1920 × 1080",
+      "version": "4.21.1 · 103c504",
+      "environment": "SiteRPG local com campanha e personagens fictícios em memória",
+      "date": "2026-12-16",
+      "sourceSha256": "86cb6a2006e7eeb4c0f108b572b2613e0d59f4fa2f0bfa5c3d8d55ba21bb15ed",
+      "sourceBytes": 175507,
+      "privacyReviewed": true,
+      "approvedForPublic": true,
+      "privacyNote": "Campanha fictícia sem dados pessoais; revisada individualmente em 2026-12-30.",
+      "requiredDisclaimer": null,
+      "thumb": {
+        "src": "/assets/showcase/livro-vermelho/livro-vermelho-03-07-thumb.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 15574
+      },
+      "full": {
+        "src": "/assets/showcase/livro-vermelho/livro-vermelho-03-07-full.webp",
+        "width": 1440,
+        "height": 810,
+        "bytes": 62404
+      },
+      "alt": "Livro Vermelho — Escudo do mestre (desktop)"
     },
     {
       "id": "03.08",
@@ -1204,6 +1269,192 @@
         "bytes": 80072
       },
       "alt": "Taekwondo para Todos — Poomsae e Taegeuk (tablet)"
+    },
+    {
+      "id": "06.01",
+      "project": "WinLab",
+      "projectSlug": "winlab",
+      "feature": "Painel da estação",
+      "description": "Painel central da estação fictícia LAB-HORIZONTE-01 com resumo de máquina, contas, políticas e ações rápidas.",
+      "device": "desktop",
+      "originalResolution": "1920 × 1080",
+      "version": "0.9.4 RC · 918fac8",
+      "environment": "Recaptura sanitizada local (WinLab 0.9.4 RC · LAB-HORIZONTE-01 / Escola Horizonte), sem ponte Windows",
+      "date": "2026-12-30",
+      "sourceSha256": "8b7f90fbaa3c4c3fd2725092ac33b396c28fe780acd9c60e8e3ab9ef835ae853",
+      "sourceBytes": 194965,
+      "privacyReviewed": true,
+      "approvedForPublic": true,
+      "privacyNote": "Recaptura sanitizada local de WinLab 0.9.4 RC (918fac8) em 2026-12-30 com estação e instituição fictícias (LAB-HORIZONTE-01 / Escola Horizonte).",
+      "requiredDisclaimer": null,
+      "thumb": {
+        "src": "/assets/showcase/winlab/winlab-06-01-thumb.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 12312
+      },
+      "full": {
+        "src": "/assets/showcase/winlab/winlab-06-01-full.webp",
+        "width": 1440,
+        "height": 810,
+        "bytes": 57828
+      },
+      "alt": "WinLab — Painel da estação (desktop)"
+    },
+    {
+      "id": "06.02",
+      "project": "WinLab",
+      "projectSlug": "winlab",
+      "feature": "Permissões e restrições",
+      "description": "Central de permissões e restrições de sistema com controles por conta comum e política de máquina.",
+      "device": "desktop",
+      "originalResolution": "1920 × 1080",
+      "version": "0.9.4 RC · 918fac8",
+      "environment": "Recaptura sanitizada local (WinLab 0.9.4 RC · LAB-HORIZONTE-01 / Escola Horizonte), sem ponte Windows",
+      "date": "2026-12-30",
+      "sourceSha256": "80f85fee34e8704b0988be83e127523dcda30f2f86499a00bd4a835674e820aa",
+      "sourceBytes": 161972,
+      "privacyReviewed": true,
+      "approvedForPublic": true,
+      "privacyNote": "Recaptura sanitizada local de WinLab 0.9.4 RC (918fac8) em 2026-12-30; sem vínculo com instituição real.",
+      "requiredDisclaimer": null,
+      "thumb": {
+        "src": "/assets/showcase/winlab/winlab-06-02-thumb.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 15934
+      },
+      "full": {
+        "src": "/assets/showcase/winlab/winlab-06-02-full.webp",
+        "width": 1440,
+        "height": 810,
+        "bytes": 80882
+      },
+      "alt": "WinLab — Permissões e restrições (desktop)"
+    },
+    {
+      "id": "06.03",
+      "project": "WinLab",
+      "projectSlug": "winlab",
+      "feature": "Controles de segurança",
+      "description": "Painel de controles de segurança (integridade, elevação e estado de proteção em modo AuditOnly).",
+      "device": "desktop",
+      "originalResolution": "1920 × 1080",
+      "version": "0.9.4 RC · 918fac8",
+      "environment": "Recaptura sanitizada local (WinLab 0.9.4 RC · LAB-HORIZONTE-01 / Escola Horizonte), sem ponte Windows",
+      "date": "2026-12-30",
+      "sourceSha256": "d43b56d0cde529dec06c01ac1cbc8d4d06dc2fd8ac8428b4bd3329051af73e04",
+      "sourceBytes": 102761,
+      "privacyReviewed": true,
+      "approvedForPublic": true,
+      "privacyNote": "Recaptura sanitizada local de WinLab 0.9.4 RC (918fac8) em 2026-12-30; dados simulados.",
+      "requiredDisclaimer": null,
+      "thumb": {
+        "src": "/assets/showcase/winlab/winlab-06-03-thumb.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 10426
+      },
+      "full": {
+        "src": "/assets/showcase/winlab/winlab-06-03-full.webp",
+        "width": 1440,
+        "height": 810,
+        "bytes": 51998
+      },
+      "alt": "WinLab — Controles de segurança (desktop)"
+    },
+    {
+      "id": "06.04",
+      "project": "WinLab",
+      "projectSlug": "winlab",
+      "feature": "Perfis de laboratório",
+      "description": "Galeria de perfis prontos de laboratório adaptados com rótulos fictícios (Escola Horizonte / Laboratório Base).",
+      "device": "desktop",
+      "originalResolution": "1920 × 1080",
+      "version": "0.9.4 RC · 918fac8",
+      "environment": "Recaptura sanitizada local (WinLab 0.9.4 RC · LAB-HORIZONTE-01 / Escola Horizonte), sem ponte Windows",
+      "date": "2026-12-30",
+      "sourceSha256": "47c89fb99970a51c5f66bf70c55d0e3a4e989cbf6ed51ce75d0256f1b77dce0a",
+      "sourceBytes": 125065,
+      "privacyReviewed": true,
+      "approvedForPublic": true,
+      "privacyNote": "Recaptura sanitizada local de WinLab 0.9.4 RC (918fac8) em 2026-12-30; perfis fictícios.",
+      "requiredDisclaimer": null,
+      "thumb": {
+        "src": "/assets/showcase/winlab/winlab-06-04-thumb.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 12876
+      },
+      "full": {
+        "src": "/assets/showcase/winlab/winlab-06-04-full.webp",
+        "width": 1440,
+        "height": 810,
+        "bytes": 64972
+      },
+      "alt": "WinLab — Perfis de laboratório (desktop)"
+    },
+    {
+      "id": "06.05",
+      "project": "WinLab",
+      "projectSlug": "winlab",
+      "feature": "Contas simuladas",
+      "description": "Gestão de contas simuladas com administradores e conta comum padrão em memória.",
+      "device": "desktop",
+      "originalResolution": "1920 × 1080",
+      "version": "0.9.4 RC · 918fac8",
+      "environment": "Recaptura sanitizada local (WinLab 0.9.4 RC · LAB-HORIZONTE-01 / Escola Horizonte), sem ponte Windows",
+      "date": "2026-12-30",
+      "sourceSha256": "37dc1987bcdc00432c8ef2637ccc01104f17731cc2642df0713912badbf0a3b2",
+      "sourceBytes": 134500,
+      "privacyReviewed": true,
+      "approvedForPublic": true,
+      "privacyNote": "Recaptura sanitizada local de WinLab 0.9.4 RC (918fac8) em 2026-12-30; sem contas reais.",
+      "requiredDisclaimer": null,
+      "thumb": {
+        "src": "/assets/showcase/winlab/winlab-06-05-thumb.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 13624
+      },
+      "full": {
+        "src": "/assets/showcase/winlab/winlab-06-05-full.webp",
+        "width": 1440,
+        "height": 810,
+        "bytes": 66634
+      },
+      "alt": "WinLab — Contas simuladas (desktop)"
+    },
+    {
+      "id": "06.06",
+      "project": "WinLab",
+      "projectSlug": "winlab",
+      "feature": "Configurador web",
+      "description": "Configurador web pós-formatação em tablet (834×1194) com seleção de perfil fictício em 8 etapas.",
+      "device": "tablet",
+      "originalResolution": "834 × 1194",
+      "version": "0.9.4 RC · 918fac8",
+      "environment": "Recaptura sanitizada local (WinLab 0.9.4 RC · LAB-HORIZONTE-01 / Escola Horizonte), sem ponte Windows",
+      "date": "2026-12-30",
+      "sourceSha256": "35702b91b56e39ad13e45a93e0b0391ca61daa9308736cc00bdd851fcc42c4c6",
+      "sourceBytes": 213725,
+      "privacyReviewed": true,
+      "approvedForPublic": true,
+      "privacyNote": "Recaptura sanitizada local de WinLab 0.9.4 RC (918fac8) em 2026-12-30; sem aplicação real no Windows.",
+      "requiredDisclaimer": null,
+      "thumb": {
+        "src": "/assets/showcase/winlab/winlab-06-06-thumb.webp",
+        "width": 640,
+        "height": 916,
+        "bytes": 63268
+      },
+      "full": {
+        "src": "/assets/showcase/winlab/winlab-06-06-full.webp",
+        "width": 834,
+        "height": 1194,
+        "bytes": 111836
+      },
+      "alt": "WinLab — Configurador web (tablet)"
     }
   ],
   "pending": [
@@ -1263,17 +1514,6 @@
       "reason": "Curadoria editorial de repositório privado; fluxo principal já coberto pelas capturas 03.02 e 03.11."
     },
     {
-      "id": "03.04",
-      "project": "Livro Vermelho",
-      "projectSlug": "livro-vermelho",
-      "feature": "Inventário",
-      "device": "desktop",
-      "originalResolution": "1920 × 1080",
-      "sourceSha256": "6527526a88db9aad49869bfe720fb65784c6e7716fd9b449deb1f70a0f24116b",
-      "approvedForPublic": false,
-      "reason": "Curadoria editorial de repositório privado; tela de inventário reservada para estudo de caso dedicado."
-    },
-    {
       "id": "03.06",
       "project": "Livro Vermelho",
       "projectSlug": "livro-vermelho",
@@ -1285,17 +1525,6 @@
       "reason": "Curadoria editorial de repositório privado; gestão de grupo já representada pelo painel do mestre (03.05)."
     },
     {
-      "id": "03.07",
-      "project": "Livro Vermelho",
-      "projectSlug": "livro-vermelho",
-      "feature": "Escudo do mestre",
-      "device": "desktop",
-      "originalResolution": "1920 × 1080",
-      "sourceSha256": "86cb6a2006e7eeb4c0f108b572b2613e0d59f4fa2f0bfa5c3d8d55ba21bb15ed",
-      "approvedForPublic": false,
-      "reason": "Curadoria editorial de repositório privado; escudo do mestre reservado para etapa posterior."
-    },
-    {
       "id": "05.04",
       "project": "Taekwondo para Todos",
       "projectSlug": "taekwondo-para-todos",
@@ -1305,72 +1534,6 @@
       "sourceSha256": "d8ff8cb4b432e6946b470d55a5a7bcc56526aee053259487f3d4279d259d8ff8",
       "approvedForPublic": false,
       "reason": "Formulário de currículo em estado de exemplo com duas graduações de rascunho; retida por acabamento editorial."
-    },
-    {
-      "id": "06.01",
-      "project": "WinLab",
-      "projectSlug": "winlab",
-      "feature": "Painel da estação",
-      "device": "desktop",
-      "originalResolution": "1920 × 1080",
-      "sourceSha256": "3240a151818ebafee7617b808d26da7c38aa93be96ff7929dc5953899bdaa629",
-      "approvedForPublic": false,
-      "reason": "Captura exibe rótulo de cliente/marca (LAB-MICROLINS-01 / Microlins); retida até autorização ou nova captura genérica."
-    },
-    {
-      "id": "06.02",
-      "project": "WinLab",
-      "projectSlug": "winlab",
-      "feature": "Permissões e restrições",
-      "device": "desktop",
-      "originalResolution": "1920 × 1080",
-      "sourceSha256": "92b92a1fa3f2f38c880569234d50fd7e067f4d6c572c30f0d6ecde5ee6778fa6",
-      "approvedForPublic": false,
-      "reason": "Captura exibe rótulo de marca (Microlins) no modo demonstração; retida até autorização ou nova captura genérica."
-    },
-    {
-      "id": "06.03",
-      "project": "WinLab",
-      "projectSlug": "winlab",
-      "feature": "Controles de segurança",
-      "device": "desktop",
-      "originalResolution": "1920 × 1080",
-      "sourceSha256": "20c77d3047bcd35d27837b291a784e5d931268359e4017314a71bacfb74a669a",
-      "approvedForPublic": false,
-      "reason": "Captura exibe rótulo de marca (Microlins) no cabeçalho da estação; retida até autorização ou nova captura genérica."
-    },
-    {
-      "id": "06.04",
-      "project": "WinLab",
-      "projectSlug": "winlab",
-      "feature": "Perfis de laboratório",
-      "device": "desktop",
-      "originalResolution": "1920 × 1080",
-      "sourceSha256": "ebcda0cb100998da7d980c68dac877c5f8b33106fc07274ce417ee45589b4c30",
-      "approvedForPublic": false,
-      "reason": "Captura exibe perfis nomeados com marca de terceiros (Microlins); retida até revisão de marca/privacidade."
-    },
-    {
-      "id": "06.05",
-      "project": "WinLab",
-      "projectSlug": "winlab",
-      "feature": "Contas simuladas",
-      "device": "desktop",
-      "originalResolution": "1920 × 1080",
-      "sourceSha256": "608b04ca8f129cedb879df332a1836c4886cec7d04296bc5bf6bd5a52315fd1c",
-      "approvedForPublic": false,
-      "reason": "Captura exibe contexto de estação vinculada a marca (Microlins); retida até autorização ou nova captura genérica."
-    },
-    {
-      "id": "06.06",
-      "project": "WinLab",
-      "projectSlug": "winlab",
-      "feature": "Configurador web",
-      "device": "tablet",
-      "originalResolution": "834 × 1194",
-      "sourceSha256": "ae81a7c99b5f902421dc568bb62fd1bb6f9518f249b758579a9c6d157a0804ce",
-      "approvedForPublic": false,
-      "reason": "Captura do configurador web lista perfis com marca de terceiros (Microlins); retida até revisão de marca/privacidade."
     }
   ]
 }
