@@ -2,9 +2,30 @@
   'use strict';
 
   var root = document.documentElement;
+  var currentLang = 'pt';
   var reduceMotionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   var finePointerQuery = window.matchMedia ? window.matchMedia('(pointer: fine)') : null;
   var motionPaused = false;
+  var metaDescEl = document.querySelector('meta[name="description"]');
+  var ptMetaDesc = metaDescEl ? metaDescEl.getAttribute('content') : '';
+
+  function setThemeAria() {
+    if (!themeToggle) return;
+    var isDark = root.getAttribute('data-theme') === 'dark';
+    themeToggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+    if (currentLang === 'en') themeToggle.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+    else themeToggle.setAttribute('aria-label', isDark ? 'Ativar tema claro' : 'Ativar tema escuro');
+  }
+  function setMotionAria() {
+    if (!motionToggle) return;
+    if (currentLang === 'en') motionToggle.setAttribute('aria-label', motionPaused ? 'Resume decorative animations' : 'Pause decorative animations');
+    else motionToggle.setAttribute('aria-label', motionPaused ? 'Retomar animações decorativas' : 'Pausar animações decorativas');
+  }
+  function setNavAria(open) {
+    if (!navToggle) return;
+    if (currentLang === 'en') navToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+    else navToggle.setAttribute('aria-label', open ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
+  }
 
   function isMotionAllowed() {
     return !motionPaused && !(reduceMotionQuery && reduceMotionQuery.matches);
@@ -20,10 +41,7 @@
     var next = theme === 'dark' ? 'dark' : 'light';
     root.setAttribute('data-theme', next);
     if (metaTheme) metaTheme.setAttribute('content', next === 'dark' ? '#0a1117' : '#f1f4f6');
-    if (themeToggle) {
-      themeToggle.setAttribute('aria-pressed', next === 'dark' ? 'true' : 'false');
-      themeToggle.setAttribute('aria-label', next === 'dark' ? 'Ativar tema claro' : 'Ativar tema escuro');
-    }
+    setThemeAria();
     try { localStorage.setItem('cerjo-theme', next); } catch (e) {}
     if (typeof window.__cerjoRedrawFields === 'function') window.__cerjoRedrawFields();
   }
@@ -45,7 +63,7 @@
       motionPaused = !motionPaused;
       root.classList.toggle('motion-paused', motionPaused);
       motionToggle.setAttribute('aria-pressed', motionPaused ? 'true' : 'false');
-      motionToggle.setAttribute('aria-label', motionPaused ? 'Retomar animações decorativas' : 'Pausar animações decorativas');
+      setMotionAria();
       if (motionPaused) {
         setKineticOffset(0, 0, 0);
       }
@@ -63,7 +81,7 @@
     if (!navToggle || !siteNav) return;
     siteNav.classList.toggle('is-open', open);
     navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    navToggle.setAttribute('aria-label', open ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
+    setNavAria(open);
   }
 
   if (navToggle && siteNav) {
@@ -405,7 +423,6 @@
   var catalogReset = document.getElementById('catalog-reset');
   var currentArea = 'all';
   var currentStage = 'all';
-  var currentLang = 'pt';
 
   var catalogGrid = document.getElementById('catalog-grid');
   var sortBtns = Array.prototype.slice.call(document.querySelectorAll('[data-sort-mode]'));
@@ -958,11 +975,11 @@
       bridgeText: 'Workouts created by the trainer on the web appear directly on the student app, enforced by Firestore Security Rules.',
       bridgeButton: 'Switch to student view',
       screens: [
-        { title: 'Workout split templates', hint: 'Building A, B, and C splits', body: 'Trainers search movements in the exercise bank and build splits (Workout A, B, C) by click or drag before assigning them to students.', tech: 'Technical note: separation between exercise catalog, reusable templates, and individual prescriptions with domain tests and Security Rules.' },
-        { title: 'Overview dashboard', hint: 'Absence alerts and activity', body: 'Centralizes students without recent check-ins, quick shortcuts to build templates, and recent workouts logged from the mobile app.', tech: 'Technical note: Next.js dashboard connected to Firestore collections, updating as workout sessions are logged.' },
-        { title: 'Exercise catalog', hint: 'Searchable by muscle group', body: 'Search movements by name or muscle group and register custom exercises tailored to the gym methodology.', tech: 'Technical note: direct filtering by muscle category with support for editing or removing custom entries.' },
-        { title: 'Student management', hint: 'Plans, enrollment, and app status', body: 'Shows plan expiration, enrollment status, and confirmation of accounts activated by each student on first login.', tech: 'Technical note: personal identifiers redacted in this capture; access control separates trainer and student permissions via Security Rules.' },
-        { title: 'Administrative actions', hint: 'Assignment, loads, and metrics', body: 'Groups inline shortcuts to assign a ready-made template, adjust individual loads, and open metrics and assessment history.', tech: 'Technical note: contextual actions per student avoid redundant intermediate screens during daily gym operations.' }
+        { title: 'Workout split templates', hint: 'Building A, B, and C splits', alt: 'AcademiaApp workout template editor with exercise bank and split builder area', body: 'Trainers search movements in the exercise bank and build splits (Workout A, B, C) by click or drag before assigning them to students.', tech: 'Technical note: separation between exercise catalog, reusable templates, and individual prescriptions with domain tests and Security Rules.' },
+        { title: 'Overview dashboard', hint: 'Absence alerts and activity', alt: 'AcademiaApp trainer web dashboard showing absent student alerts, catalog summary, and follow-up guide; anonymized data', body: 'Centralizes students without recent check-ins, quick shortcuts to build templates, and recent workouts logged from the mobile app.', tech: 'Technical note: Next.js dashboard connected to Firestore collections, updating as workout sessions are logged.' },
+        { title: 'Exercise catalog', hint: 'Searchable by muscle group', alt: 'Trainer exercise bank with search field, muscle group filters, and descriptive cards', body: 'Search movements by name or muscle group and register custom exercises tailored to the gym methodology.', tech: 'Technical note: direct filtering by muscle category with support for editing or removing custom entries.' },
+        { title: 'Student management', hint: 'Plans, enrollment, and app status', alt: 'Student management table with personal identifiers redacted, displaying plan, expiration, enrollment, and account activation status', body: 'Shows plan expiration, enrollment status, and confirmation of accounts activated by each student on first login.', tech: 'Technical note: personal identifiers redacted in this capture; access control separates trainer and student permissions via Security Rules.' },
+        { title: 'Administrative actions', hint: 'Assignment, loads, and metrics', alt: 'Quick-action row in the student table for assigning templates, adjusting loads, metrics, and assessments', body: 'Groups inline shortcuts to assign a ready-made template, adjust individual loads, and open metrics and assessment history.', tech: 'Technical note: contextual actions per student avoid redundant intermediate screens during daily gym operations.' }
       ]
     },
     aluno: {
@@ -971,10 +988,10 @@
       bridgeText: 'Loads, measurements, and workout sessions logged on mobile feed the trainer dashboard on the web.',
       bridgeButton: 'Back to trainer view',
       screens: [
-        { title: 'Active workout plan', hint: 'Quick access to daily splits', body: 'Directly presents the active plan, split count (Workout A, B, and C), and a single tap to open the routine.', tech: 'Technical note: React Native and Expo app designed for continuous load logging and progression during training.' },
-        { title: 'Personal records board', hint: 'Max loads and repetitions', body: 'Consolidates the highest load and rep count per exercise along with the date each mark was achieved.', tech: 'Technical note: history derived directly from sets logged by the user, with no duplicate manual entry.' },
-        { title: 'Achievements & milestones', hint: 'Progress tied to real usage', body: 'Turns concrete training milestones (such as the first logged set or crossing 50 kg) into clear consistency markers.', tech: 'Technical note: unlock rules computed from workout records and tested in an isolated domain layer.' },
-        { title: 'Physical evolution', hint: 'Weight and measurement history', body: 'Allows logging daily weight and switching between body stats, photos, and load progression in one place.', tech: 'Technical note: empty state handled with clear guidance when no measurements exist yet.' }
+        { title: 'Active workout plan', hint: 'Quick access to daily splits', alt: 'Student mobile app home screen showing workout split summary and button to open the routine', body: 'Directly presents the active plan, split count (Workout A, B, and C), and a single tap to open the routine.', tech: 'Technical note: React Native and Expo app designed for continuous load logging and progression during training.' },
+        { title: 'Personal records board', hint: 'Max loads and repetitions', alt: 'Student personal records screen showing exercises, max loads, repetitions, and dates logged', body: 'Consolidates the highest load and rep count per exercise along with the date each mark was achieved.', tech: 'Technical note: history derived directly from sets logged by the user, with no duplicate manual entry.' },
+        { title: 'Achievements & milestones', hint: 'Progress tied to real usage', alt: 'Student achievements screen with unlocked badges and load milestones in progress', body: 'Turns concrete training milestones (such as the first logged set or crossing 50 kg) into clear consistency markers.', tech: 'Technical note: unlock rules computed from workout records and tested in an isolated domain layer.' },
+        { title: 'Physical evolution', hint: 'Weight and measurement history', alt: 'Physical progress screen with weight log input, body/photos/loads tabs, and measurement history', body: 'Allows logging daily weight and switching between body stats, photos, and load progression in one place.', tech: 'Technical note: empty state handled with clear guidance when no measurements exist yet.' }
       ]
     }
   };
@@ -985,6 +1002,34 @@
     ptSnapshot[el.getAttribute('data-i18n')] = el.innerHTML;
   });
   var ptTitle = document.title;
+  var cardDates = Array.prototype.slice.call(document.querySelectorAll('.card-date'));
+  cardDates.forEach(function (el) { el.setAttribute('data-pt-date', el.textContent); });
+  var MONTH_MAP = [['jan/','Jan '],['fev/','Feb '],['mar/','Mar '],['abr/','Apr '],['mai/','May '],['jun/','Jun '],['jul/','Jul '],['ago/','Aug '],['set/','Sep '],['out/','Oct '],['nov/','Nov '],['dez/','Dec '],['(s/ GitHub)','(no GitHub)']];
+  function translateDateLabel(ptStr, lang) {
+    if (lang !== 'en') return ptStr;
+    var out = ptStr;
+    MONTH_MAP.forEach(function (pair) { out = out.replace(pair[0], pair[1]); });
+    return out;
+  }
+  var heroImgTrainer = document.querySelector('img[src="/assets/academiaapp/treinador-painel.webp"]');
+  var heroImgStudent = document.querySelector('img[src="/assets/academiaapp/aluno-plano-de-treino.webp"]');
+  var maesHeroImg = document.querySelector('img[src*="maes-que-oram-hero"]');
+  var ptAlts = {
+    trainer: heroImgTrainer ? heroImgTrainer.getAttribute('alt') : '',
+    student: heroImgStudent ? heroImgStudent.getAttribute('alt') : '',
+    maes: maesHeroImg ? maesHeroImg.getAttribute('alt') : ''
+  };
+  var ARIA_PAIRS = [
+    ['.brand', 'cerjo.dev — início', 'cerjo.dev — home'],
+    ['#site-nav', 'Navegação principal', 'Primary navigation'],
+    ['.header-prefs', 'Preferências de visualização', 'Display preferences'],
+    ['.lang-switch', 'Idioma', 'Language'],
+    ['#filter-areas', 'Filtrar projetos por área de atuação', 'Filter projects by area'],
+    ['#filter-stages', 'Filtrar projetos por estágio', 'Filter projects by stage'],
+    ['#catalog-sort', 'Ordenar projetos', 'Sort projects'],
+    ['.timeline', 'Experiência profissional', 'Professional experience'],
+    ['.contact-channels', 'Outros canais de contato', 'Other contact channels']
+  ];
   var langBtns = Array.prototype.slice.call(document.querySelectorAll('[data-lang-btn]'));
 
   function applyLang(lang) {
@@ -993,6 +1038,11 @@
     document.title = currentLang === 'en'
       ? 'Sérgio Izaque — Software Engineering & Applied Research | cerjo.dev'
       : ptTitle;
+    if (metaDescEl) {
+      metaDescEl.setAttribute('content', currentLang === 'en'
+        ? 'Portfolio of Sérgio Izaque: web and mobile development, applied research, automation, and tech education. 18 initiatives classified by area and maturity stage, with case studies and Cerjo Showcase.'
+        : ptMetaDesc);
+    }
 
     i18nNodes.forEach(function (el) {
       var key = el.getAttribute('data-i18n');
@@ -1000,6 +1050,22 @@
       if (nextVal !== undefined) el.innerHTML = nextVal;
       if (el.id === 'kt-anchor') el.setAttribute('data-text', el.textContent);
     });
+
+    cardDates.forEach(function (el) {
+      el.textContent = translateDateLabel(el.getAttribute('data-pt-date') || '', currentLang);
+    });
+
+    ARIA_PAIRS.forEach(function (p) {
+      var node = document.querySelector(p[0]);
+      if (node) node.setAttribute('aria-label', currentLang === 'en' ? p[2] : p[1]);
+    });
+    setThemeAria();
+    setMotionAria();
+    setNavAria(siteNav ? siteNav.classList.contains('is-open') : false);
+
+    if (heroImgTrainer) heroImgTrainer.setAttribute('alt', currentLang === 'en' ? 'Real anonymized capture of the AcademiaApp trainer web dashboard showing students and absence alerts' : ptAlts.trainer);
+    if (heroImgStudent) heroImgStudent.setAttribute('alt', currentLang === 'en' ? 'Real capture of the AcademiaApp student mobile app showing the active workout plan with three splits' : ptAlts.student);
+    if (maesHeroImg) maesHeroImg.setAttribute('alt', currentLang === 'en' ? 'Original artwork from the Mães que Oram landing page' : ptAlts.maes);
 
     // Update Workbench data strings for active language
     ['treinador', 'aluno'].forEach(function (role) {
@@ -1013,6 +1079,7 @@
         wbData[role].screens[i].hint = s.hint;
         wbData[role].screens[i].body = s.body;
         wbData[role].screens[i].tech = s.tech;
+        if (s.alt) wbData[role].screens[i].alt = s.alt;
       });
     });
     if (wbApi) wbApi.refreshLang();

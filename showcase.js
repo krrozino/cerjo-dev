@@ -2,16 +2,30 @@
   'use strict';
 
   /* Theme & mobile menu sync with Home */
+  var currentLang = 'pt';
   var themeToggle = document.getElementById('theme-toggle');
   var metaTheme = document.getElementById('meta-theme-color');
+  var scMetaDescEl = document.querySelector('meta[name="description"]');
+  var scPtMetaDesc = scMetaDescEl ? scMetaDescEl.getAttribute('content') : '';
+  function setThemeAria() {
+    if (!themeToggle) return;
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    themeToggle.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    themeToggle.setAttribute('aria-label', currentLang === 'en'
+      ? (dark ? 'Switch to light theme' : 'Switch to dark theme')
+      : (dark ? 'Ativar tema claro' : 'Ativar tema escuro'));
+  }
+  function setNavAria(open) {
+    if (!navToggle) return;
+    navToggle.setAttribute('aria-label', currentLang === 'en'
+      ? (open ? 'Close navigation menu' : 'Open navigation menu')
+      : (open ? 'Fechar menu de navegação' : 'Abrir menu de navegação'));
+  }
   function applyTheme(t) {
     var next = t === 'dark' ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', next);
     if (metaTheme) metaTheme.setAttribute('content', next === 'dark' ? '#0a1117' : '#f1f4f6');
-    if (themeToggle) {
-      themeToggle.setAttribute('aria-pressed', next === 'dark' ? 'true' : 'false');
-      themeToggle.setAttribute('aria-label', next === 'dark' ? 'Ativar tema claro' : 'Ativar tema escuro');
-    }
+    setThemeAria();
     try { localStorage.setItem('cerjo-theme', next); } catch (e) {}
   }
   if (themeToggle) {
@@ -28,16 +42,17 @@
       var open = !siteNav.classList.contains('is-open');
       siteNav.classList.toggle('is-open', open);
       navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      setNavAria(open);
     });
     siteNav.querySelectorAll('a').forEach(function (a) {
       a.addEventListener('click', function () {
         siteNav.classList.remove('is-open');
         navToggle.setAttribute('aria-expanded', 'false');
+        setNavAria(false);
       });
     });
   }
 
-  var currentLang = 'pt';
   var SC_I18N_EN = {
     'skip': 'Skip to content',
     'nav.home': 'Home',
@@ -111,6 +126,21 @@
     document.title = currentLang === 'en'
       ? 'Cerjo Showcase — Gallery & Interactive Demos | cerjo.dev'
       : scPtTitle;
+    if (scMetaDescEl) {
+      scMetaDescEl.setAttribute('content', currentLang === 'en'
+        ? 'Cerjo Showcase: curated desktop, tablet, and mobile captures and six isolated interactive demos running on fictional data.'
+        : scPtMetaDesc);
+    }
+    var scBrand = document.querySelector('.brand');
+    if (scBrand) scBrand.setAttribute('aria-label', currentLang === 'en' ? 'cerjo.dev — back to home' : 'cerjo.dev — voltar à página inicial');
+    if (siteNav) siteNav.setAttribute('aria-label', currentLang === 'en' ? 'Primary navigation' : 'Navegação principal');
+    var prefs = document.querySelector('.header-prefs'); if (prefs) prefs.setAttribute('aria-label', currentLang === 'en' ? 'Display preferences' : 'Preferências de visualização');
+    var lsw = document.querySelector('.lang-switch'); if (lsw) lsw.setAttribute('aria-label', currentLang === 'en' ? 'Language' : 'Idioma');
+    var pEl = document.getElementById('lb-prev'); if (pEl) pEl.setAttribute('aria-label', currentLang === 'en' ? 'Previous capture' : 'Captura anterior');
+    var nEl = document.getElementById('lb-next'); if (nEl) nEl.setAttribute('aria-label', currentLang === 'en' ? 'Next capture' : 'Próxima captura');
+    var cEl = document.getElementById('lb-close'); if (cEl) cEl.setAttribute('aria-label', currentLang === 'en' ? 'Close capture viewer' : 'Fechar visualização');
+    setThemeAria();
+    setNavAria(siteNav ? siteNav.classList.contains('is-open') : false);
     scI18nNodes.forEach(function (el) {
       var k = el.getAttribute('data-i18n');
       var val = currentLang === 'en' ? (SC_I18N_EN[k] || scPtSnap[k]) : scPtSnap[k];
@@ -1235,7 +1265,9 @@
     lbImage.height = item.full.height;
     lbImage.alt = item.alt;
     lbDesc.textContent = item.description;
-    lbTech.textContent = 'Versão: ' + item.version + ' · Ambiente: ' + item.environment + ' · Privacidade: ' + item.privacyNote;
+    lbTech.textContent = currentLang === 'en'
+      ? 'Version: ' + item.version + ' · Environment: ' + item.environment + ' · Privacy: ' + item.privacyNote
+      : 'Versão: ' + item.version + ' · Ambiente: ' + item.environment + ' · Privacidade: ' + item.privacyNote;
 
     if (item.requiredDisclaimer) {
       lbDisclaimer.hidden = false;
@@ -1250,7 +1282,7 @@
     galleryState.lightboxIndex = idx;
     lbCanvas.classList.remove('is-zoomed');
     lbZoom.setAttribute('aria-pressed', 'false');
-    lbZoom.textContent = 'Ampliar (1:1)';
+    lbZoom.textContent = currentLang === 'en' ? 'Zoom (1:1)' : 'Ampliar (1:1)';
     renderLightboxItem();
     if (typeof lightbox.showModal === 'function') lightbox.showModal();
     else lightbox.setAttribute('open', '');
@@ -1270,7 +1302,9 @@
     lbZoom.addEventListener('click', function () {
       var zoomed = lbCanvas.classList.toggle('is-zoomed');
       lbZoom.setAttribute('aria-pressed', zoomed ? 'true' : 'false');
-      lbZoom.textContent = zoomed ? 'Ajustar à tela' : 'Ampliar (1:1)';
+      lbZoom.textContent = currentLang === 'en'
+        ? (zoomed ? 'Fit to screen' : 'Zoom (1:1)')
+        : (zoomed ? 'Ajustar à tela' : 'Ampliar (1:1)');
     });
     lbClose.addEventListener('click', function () { lightbox.close(); });
     lightbox.addEventListener('close', function () {
@@ -1322,6 +1356,8 @@
       renderGallery();
     })
     .catch(function (err) {
-      countEl.textContent = 'Não foi possível carregar o manifesto da galeria (' + err.message + ').';
+      countEl.textContent = currentLang === 'en'
+        ? 'Could not load gallery manifest (' + err.message + ').'
+        : 'Não foi possível carregar o manifesto da galeria (' + err.message + ').';
     });
 })();

@@ -2,17 +2,32 @@
   'use strict';
 
   var root = document.documentElement;
+  var currentLang = 'pt';
   var themeToggle = document.getElementById('theme-toggle');
   var metaTheme = document.getElementById('meta-theme-color');
+  var metaDescEl = document.querySelector('meta[name="description"]');
+  var ptMetaDesc = metaDescEl ? metaDescEl.getAttribute('content') : '';
+
+  function setThemeAria() {
+    if (!themeToggle) return;
+    var dark = root.getAttribute('data-theme') === 'dark';
+    themeToggle.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    themeToggle.setAttribute('aria-label', currentLang === 'en'
+      ? (dark ? 'Switch to light theme' : 'Switch to dark theme')
+      : (dark ? 'Ativar tema claro' : 'Ativar tema escuro'));
+  }
+  function setNavAria(open) {
+    if (!navToggle) return;
+    navToggle.setAttribute('aria-label', currentLang === 'en'
+      ? (open ? 'Close navigation menu' : 'Open navigation menu')
+      : (open ? 'Fechar menu de navegação' : 'Abrir menu de navegação'));
+  }
 
   function applyTheme(t) {
     var next = t === 'dark' ? 'dark' : 'light';
     root.setAttribute('data-theme', next);
     if (metaTheme) metaTheme.setAttribute('content', next === 'dark' ? '#0a1117' : '#f1f4f6');
-    if (themeToggle) {
-      themeToggle.setAttribute('aria-pressed', next === 'dark' ? 'true' : 'false');
-      themeToggle.setAttribute('aria-label', next === 'dark' ? 'Ativar tema claro' : 'Ativar tema escuro');
-    }
+    setThemeAria();
     try { localStorage.setItem('cerjo-theme', next); } catch (e) {}
   }
 
@@ -30,11 +45,13 @@
       var open = !siteNav.classList.contains('is-open');
       siteNav.classList.toggle('is-open', open);
       navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      setNavAria(open);
     });
     siteNav.querySelectorAll('a').forEach(function (a) {
       a.addEventListener('click', function () {
         siteNav.classList.remove('is-open');
         navToggle.setAttribute('aria-expanded', 'false');
+        setNavAria(false);
       });
     });
   }
@@ -43,7 +60,6 @@
   var tlBtns = Array.prototype.slice.call(document.querySelectorAll('[data-tl-filter]'));
   var tlItems = Array.prototype.slice.call(document.querySelectorAll('#tl-list .tl-entry'));
   var tlCount = document.getElementById('tl-count');
-  var currentLang = 'pt';
   var currentTl = 'all';
 
   function updateTimeline() {
@@ -210,6 +226,18 @@
   var ptSnap = {};
   nodes.forEach(function (el) { ptSnap[el.getAttribute('data-i18n')] = el.innerHTML; });
   var ptTitle = document.title;
+  var tlDates = Array.prototype.slice.call(document.querySelectorAll('.tl-date'));
+  tlDates.forEach(function (el) { el.setAttribute('data-pt-date', el.textContent); });
+  var TL_DATE_EN = { 'Abr/2023': 'Apr 2023', 'Set–Dez/2025': 'Sep–Dec 2025', 'Fev/2026': 'Feb 2026', 'Mai/2026': 'May 2026', 'Ago/2026': 'Aug 2026', 'Set–Nov/2026': 'Sep–Nov 2026', 'Dez/2026': 'Dec 2026' };
+  var SOBRE_ARIA = [
+    ['.brand', 'cerjo.dev — voltar à página inicial', 'cerjo.dev — back to home'],
+    ['#site-nav', 'Navegação principal', 'Primary navigation'],
+    ['.header-prefs', 'Preferências de visualização', 'Display preferences'],
+    ['.lang-switch', 'Idioma', 'Language'],
+    ['.about-card', 'Ficha profissional pública', 'Public professional profile'],
+    ['.tl-controls .filter-bar', 'Filtrar linha do tempo', 'Filter trajectory timeline'],
+    ['[aria-label="Ordenar cronologia dos projetos"]', 'Ordenar cronologia dos projetos', 'Sort project chronology']
+  ];
   var langBtns = Array.prototype.slice.call(document.querySelectorAll('[data-lang-btn]'));
 
   function applyLang(lang) {
@@ -218,10 +246,25 @@
     document.title = currentLang === 'en'
       ? 'About Sérgio Izaque Pinheiro Carrozino — Trajectory & Resume | cerjo.dev'
       : ptTitle;
+    if (metaDescEl) {
+      metaDescEl.setAttribute('content', currentLang === 'en'
+        ? 'About Sérgio Izaque Pinheiro Carrozino (cerjo.dev): technology background, Microlins and independent experience, UFF/FAETEC education, awards, project chronology, and PDF resumes.'
+        : ptMetaDesc);
+    }
     nodes.forEach(function (el) {
       var k = el.getAttribute('data-i18n');
       el.innerHTML = currentLang === 'en' && EN[k] ? EN[k] : ptSnap[k];
     });
+    tlDates.forEach(function (el) {
+      var raw = el.getAttribute('data-pt-date') || '';
+      el.textContent = currentLang === 'en' && TL_DATE_EN[raw] ? TL_DATE_EN[raw] : raw;
+    });
+    SOBRE_ARIA.forEach(function (p) {
+      var el = document.querySelector(p[0]);
+      if (el) el.setAttribute('aria-label', currentLang === 'en' ? p[2] : p[1]);
+    });
+    setThemeAria();
+    setNavAria(siteNav ? siteNav.classList.contains('is-open') : false);
     langBtns.forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-lang-btn') === currentLang ? 'true' : 'false');
     });

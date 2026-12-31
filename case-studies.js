@@ -3,17 +3,32 @@
   'use strict';
 
   var root = document.documentElement;
+  var currentLang = 'pt';
   var themeToggle = document.getElementById('theme-toggle');
   var metaTheme = document.getElementById('meta-theme-color');
+  var metaDescEl = document.querySelector('meta[name="description"]');
+  var ptMetaDesc = metaDescEl ? metaDescEl.getAttribute('content') : '';
+
+  function setThemeAria() {
+    if (!themeToggle) return;
+    var dark = root.getAttribute('data-theme') === 'dark';
+    themeToggle.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    themeToggle.setAttribute('aria-label', currentLang === 'en'
+      ? (dark ? 'Switch to light theme' : 'Switch to dark theme')
+      : (dark ? 'Ativar tema claro' : 'Ativar tema escuro'));
+  }
+  function setNavAria(open) {
+    if (!navToggle) return;
+    navToggle.setAttribute('aria-label', currentLang === 'en'
+      ? (open ? 'Close navigation menu' : 'Open navigation menu')
+      : (open ? 'Fechar menu de navegação' : 'Abrir menu de navegação'));
+  }
 
   function applyTheme(t) {
     var next = t === 'dark' ? 'dark' : 'light';
     root.setAttribute('data-theme', next);
     if (metaTheme) metaTheme.setAttribute('content', next === 'dark' ? '#0a1117' : '#f1f4f6');
-    if (themeToggle) {
-      themeToggle.setAttribute('aria-pressed', next === 'dark' ? 'true' : 'false');
-      themeToggle.setAttribute('aria-label', next === 'dark' ? 'Ativar tema claro' : 'Ativar tema escuro');
-    }
+    setThemeAria();
     try { localStorage.setItem('cerjo-theme', next); } catch (e) {}
   }
 
@@ -31,11 +46,13 @@
       var open = !siteNav.classList.contains('is-open');
       siteNav.classList.toggle('is-open', open);
       navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      setNavAria(open);
     });
     siteNav.querySelectorAll('a').forEach(function (a) {
       a.addEventListener('click', function () {
         siteNav.classList.remove('is-open');
         navToggle.setAttribute('aria-expanded', 'false');
+        setNavAria(false);
       });
     });
   }
@@ -95,6 +112,7 @@
   var CASE_EN = {
     academia: {
       title: 'Gym Management Platform | Case Study | cerjo.dev',
+      desc: 'Case study of AcademiaApp: web trainer dashboard (Next.js) and student mobile app (React Native/Expo) connected via Firestore with domain tests and Security Rules.',
       eyebrow: 'Real product · Web and mobile app',
       h1: 'Gym Management Platform',
       lead: 'Two connected workflows: trainers organize prescriptions and periodization while students run workouts and log training loads.',
@@ -105,6 +123,7 @@
     },
     'padua-floodsim': {
       title: 'Pádua FloodSim | Case Study | cerjo.dev',
+      desc: 'Case study of Pádua FloodSim: experimental academic visualization of official SGB flood extents along the Pomba River, with traceability and explicit scientific limits.',
       eyebrow: 'Academic research · Geotechnology',
       h1: 'Pádua FloodSim',
       lead: 'Geospatial visualization of Pomba River flood scenarios with official references, traceability, and explicit scientific limits.',
@@ -116,6 +135,7 @@
     },
     winlab: {
       title: 'WinLab Configurator | Case Study | cerjo.dev',
+      desc: 'Case study of WinLab Configurator: local-first PowerShell package generator for shared Windows labs with preflight checks, SHA-256 manifest, and rollback.',
       eyebrow: 'Engineering tool · Windows automation',
       h1: 'WinLab Configurator',
       lead: 'Configuration of shared Windows workstations with auditable PowerShell packages, lab controls, and safe rollback paths.',
@@ -126,6 +146,7 @@
     },
     'maes-que-oram': {
       title: 'Mães que Oram — Landing Page | Case Study | cerjo.dev',
+      desc: 'Case study of Mães que Oram: responsive client landing page built with HTML, CSS, and JavaScript uniting overview, digital materials, and social channels.',
       eyebrow: 'Client project · Digital presence',
       h1: 'Mães que Oram — Landing Page',
       lead: 'A lean digital presence to introduce the initiative, guide navigation, and bring together digital materials and social channels.',
@@ -145,9 +166,16 @@
 
   function applyLang(lang) {
     var next = lang === 'en' ? 'en' : 'pt';
+    currentLang = next;
     root.setAttribute('lang', next === 'en' ? 'en' : 'pt-BR');
     var caseMap = CASE_EN[slug] || {};
     document.title = next === 'en' && caseMap.title ? caseMap.title : ptTitle;
+    if (metaDescEl) metaDescEl.setAttribute('content', next === 'en' && caseMap.desc ? caseMap.desc : ptMetaDesc);
+    if (siteNav) siteNav.setAttribute('aria-label', next === 'en' ? 'Portfolio navigation' : 'Navegação do portfólio');
+    var prefs = document.querySelector('.header-prefs'); if (prefs) prefs.setAttribute('aria-label', next === 'en' ? 'Display preferences' : 'Preferências de visualização');
+    var lsw = document.querySelector('.lang-switch'); if (lsw) lsw.setAttribute('aria-label', next === 'en' ? 'Language' : 'Idioma');
+    setThemeAria();
+    setNavAria(siteNav ? siteNav.classList.contains('is-open') : false);
     i18nNodes.forEach(function (el) {
       var k = el.getAttribute('data-i18n');
       var enVal = k.indexOf('case.') === 0 ? caseMap[k.slice(5)] : SHARED_EN[k];
