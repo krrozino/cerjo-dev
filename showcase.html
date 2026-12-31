@@ -259,194 +259,134 @@
                 </div>
               </div>
 
-              <!-- PILOTO 3: Livro Vermelho (SiteRPG) -->
-              <div class="demo-panel demo-rpg" id="demo-panel-rpg" role="tabpanel" aria-labelledby="demo-tab-rpg" hidden>
+              <!-- PILOTO 3: Livro Vermelho (SiteRPG — App Original Isolado) -->
+              <div class="demo-panel demo-academia demo-academia--authentic" id="demo-panel-rpg" role="tabpanel" aria-labelledby="demo-tab-rpg" hidden>
                 <div class="acad-topbar">
                   <div class="acad-brand">
-                    <strong>Livro Vermelho Demo</strong>
-                    <span>Campanha fictícia "As Brumas de Eldora" · em memória</span>
+                    <strong>O Livro Vermelho · Demo Autêntica</strong>
+                    <span data-i18n="rpg.authSub">React 19 + Vite + PixiJS 8 originais · build isolado sem Firebase/IA</span>
                   </div>
-                  <nav class="acad-nav" aria-label="Navegação da demonstração Livro Vermelho">
-                    <button type="button" class="acad-nav-btn" data-rpg-view="sheet" aria-pressed="true">Ficha de personagem</button>
-                    <button type="button" class="acad-nav-btn" data-rpg-view="map" aria-pressed="false">Mapa tático</button>
-                  </nav>
+                  <span class="acad-auth-pill" data-i18n="auth.pill">0 chamadas externas · sessão reiniciável</span>
                 </div>
-
-                <div class="rpg-view" id="rpg-view-sheet">
-                  <div class="rpg-sheet-head">
-                    <div>
-                      <h3>Lyra do Vale</h3>
-                      <p>Patrulheira · Nível 3 · Personagem fictício sem foto pessoal</p>
-                    </div>
-                    <div class="rpg-hp-box">
-                      <span>Vida (PV): <strong id="rpg-hp-value">37 / 44</strong></span>
-                      <div class="rpg-hp-actions">
-                        <button type="button" class="acad-chip" id="rpg-hp-dmg">-5 dano</button>
-                        <button type="button" class="acad-chip" id="rpg-hp-heal">+5 cura</button>
-                        <button type="button" class="acad-chip" id="rpg-hp-rest">Descanso curto</button>
-                      </div>
+                <div class="acad-route-bar">
+                  <div class="acad-route-group" role="group" aria-label="Atalhos do Livro Vermelho">
+                    <button type="button" class="acad-chip" data-host-demo="rpg" data-host-src="/demos/livro-vermelho/#/" aria-pressed="true">Painel</button>
+                    <button type="button" class="acad-chip" data-host-demo="rpg" data-host-src="/demos/livro-vermelho/#/character/sheet-lyra" aria-pressed="false">Ficha Lyra Voss</button>
+                    <button type="button" class="acad-chip" data-host-demo="rpg" data-host-src="/demos/livro-vermelho/#/campaign/camp-valen" aria-pressed="false">Campanha &amp; Mapa Tático</button>
+                  </div>
+                  <span class="acad-auth-pill">HashRouter · localStorage isolado</span>
+                </div>
+                <div class="acad-launch-stage" id="launch-stage-rpg">
+                  <div class="acad-launch-copy">
+                    <span class="acad-launch-kicker" data-i18n="auth.kicker">Build estático real · sem simulação genérica</span>
+                    <h3 data-i18n="rpg.launchTitle">Execute a interface original de O Livro Vermelho</h3>
+                    <p data-i18n="rpg.launchDesc">Carrega sob demanda a versão 4.20.1 com fichas D&amp;D 5e fictícias (<strong>Lyra Voss</strong>, <strong>Bram Ferro</strong>, <strong>Vesper</strong>), inventário, rolagem de dados, iniciativa e mapa tático da campanha <em>Crônicas de Valen</em>. Firebase, RTDB, Sentry e Gemini foram substituídos em build-time por adapters em memória.</p>
+                    <div class="acad-launch-actions">
+                      <button type="button" class="btn-acad-primary" data-host-launch="rpg" data-host-src="/demos/livro-vermelho/#/" data-i18n="rpg.launchBtn">Iniciar O Livro Vermelho</button>
+                      <button type="button" class="acad-nav-btn" data-host-launch="rpg" data-host-src="/demos/livro-vermelho/#/character/sheet-lyra">Abrir Ficha Lyra Voss</button>
                     </div>
                   </div>
-                  <div class="rpg-stats" id="rpg-stats">
-                    <div class="rpg-stat"><span>FOR</span><strong>+1</strong><small>12</small></div>
-                    <div class="rpg-stat"><span>DES</span><strong>+3</strong><small>16</small></div>
-                    <div class="rpg-stat"><span>CON</span><strong>+2</strong><small>14</small></div>
-                    <div class="rpg-stat"><span>INT</span><strong>+0</strong><small>10</small></div>
-                    <div class="rpg-stat"><span>SAB</span><strong>+2</strong><small>15</small></div>
-                    <div class="rpg-stat"><span>CAR</span><strong>+1</strong><small>13</small></div>
-                  </div>
-                  <div class="rpg-rolls-grid">
-                    <div class="acad-card">
-                      <h3>Testes de perícia simulados (1d20 + bônus)</h3>
-                      <div class="rpg-skill-btns">
-                        <button type="button" class="btn-acad-primary" data-rpg-roll="Furtividade" data-bonus="5">Furtividade (+5)</button>
-                        <button type="button" class="btn-acad-primary" data-rpg-roll="Percepção" data-bonus="4">Percepção (+4)</button>
-                        <button type="button" class="btn-acad-primary" data-rpg-roll="Atletismo" data-bonus="3">Atletismo (+3)</button>
-                        <button type="button" class="btn-acad-primary" data-rpg-roll="Sobrevivência" data-bonus="4">Sobrevivência (+4)</button>
-                      </div>
-                    </div>
-                    <div class="acad-card">
-                      <h3>Registro de rolagens desta visita</h3>
-                      <ul class="acad-history-list" id="rpg-roll-log"></ul>
-                    </div>
+                  <div class="acad-launch-preview">
+                    <img src="/assets/showcase/livro-vermelho/livro-vermelho-03-01.f1a80e91-full.webp" alt="Prévia da interface original de O Livro Vermelho com dados fictícios" width="1440" height="810" loading="lazy" decoding="async">
                   </div>
                 </div>
-
-                <div class="rpg-view" id="rpg-view-map" hidden>
-                  <div class="rpg-map-layout">
-                    <div>
-                      <p class="rpg-map-hint" id="rpg-map-hint">Clique em um token para selecionar e depois em uma célula livre para mover (1 célula = 1,5 m).</p>
-                      <div class="rpg-grid" id="rpg-grid" role="grid" aria-label="Grade tática 6 por 5 demonstrativa"></div>
-                    </div>
-                    <aside class="acad-card rpg-init-panel">
-                      <div class="rpg-init-head">
-                        <h3>Ordem de iniciativa</h3>
-                        <span class="acad-badge" id="rpg-round">Rodada 1</span>
-                      </div>
-                      <ul class="rpg-init-list" id="rpg-init-list"></ul>
-                      <button type="button" class="btn-acad-primary rpg-next-turn" id="rpg-next-turn">Próximo turno</button>
-                    </aside>
-                  </div>
+                <div class="acad-iframe-wrap" id="iframe-wrap-rpg" hidden>
+                  <div class="acad-iframe-slot" id="iframe-slot-rpg"></div>
                 </div>
               </div>
 
-              <!-- PILOTO 4: Pádua FloodSim -->
-              <div class="demo-panel demo-flood" id="demo-panel-floodsim" role="tabpanel" aria-labelledby="demo-tab-floodsim" hidden>
+              <!-- PILOTO 4: Pádua FloodSim (App Original Isolado + Aviso Científico) -->
+              <div class="demo-panel demo-academia demo-academia--authentic" id="demo-panel-floodsim" role="tabpanel" aria-labelledby="demo-tab-floodsim" hidden>
                 <div class="flood-demo-banner" role="alert">
-                  <strong>Aviso científico obrigatório:</strong> Projeto experimental em desenvolvimento. Simulação com dados fictícios, sem valor de previsão oficial.
+                  <strong data-i18n="flood.bannerStrong">Aviso científico obrigatório:</strong> <span data-i18n="flood.bannerBody">Projeto experimental em desenvolvimento. Polígonos e séries sintéticas offline, sem valor de previsão oficial e sem substituir alertas da Defesa Civil, INEA ou SGB.</span>
                 </div>
-                <div class="flood-controls">
-                  <label>Cenário A (cota sintética)
-                    <select id="flood-scen-a" class="acad-student-select">
-                      <option value="2.80">2,80 m · Atenção</option>
-                      <option value="3.40" selected>3,40 m · Cheia moderada</option>
-                      <option value="4.25">4,25 m · Cheia severa</option>
-                      <option value="5.10">5,10 m · Extremo sintético</option>
-                    </select>
-                  </label>
-                  <label>Cenário B (cota sintética)
-                    <select id="flood-scen-b" class="acad-student-select">
-                      <option value="3.40">3,40 m · Cheia moderada</option>
-                      <option value="4.25" selected>4,25 m · Cheia severa</option>
-                      <option value="5.10">5,10 m · Extremo sintético</option>
-                      <option value="5.80">5,80 m · Teste de limite</option>
-                    </select>
-                  </label>
-                  <label class="flood-slider-label">Replay sintético: <strong id="flood-hour-label">12:00</strong>
-                    <input type="range" id="flood-replay" min="0" max="24" step="1" value="12">
-                  </label>
-                </div>
-                <div class="flood-grid">
-                  <div class="flood-map-box">
-                    <svg id="flood-svg" viewBox="0 0 480 240" width="100%" height="220" role="img" aria-label="Comparação esquemática de polígonos sintéticos offline"></svg>
-                    <p class="flood-map-note">Geometria sintética offline · não representa cartografia oficial nem risco real de imóveis.</p>
-                  </div>
-                  <div class="flood-metrics-box">
-                    <table class="flood-table">
-                      <thead><tr><th>Indicador sintético</th><th>Cenário A</th><th>Cenário B</th></tr></thead>
-                      <tbody>
-                        <tr><td>Cota selecionada</td><td id="flood-cota-a">3,40 m</td><td id="flood-cota-b">4,25 m</td></tr>
-                        <tr><td>Área fictícia (ha)</td><td id="flood-area-a">418 ha</td><td id="flood-area-b">717 ha</td></tr>
-                        <tr><td>Cota no replay (<span id="flood-replay-hr">12:00</span>)</td><td id="flood-rep-a">3,40 m</td><td id="flood-rep-b">4,25 m</td></tr>
-                      </tbody>
-                    </table>
-                    <p class="flood-delta" id="flood-delta">Diferença sintética (B − A): +299 ha (+71,5%)</p>
-                    <div id="flood-curve" class="flood-curve" aria-label="Curva sintética de 24 horas"></div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- PILOTO 5: Taekwondo para Todos -->
-              <div class="demo-panel demo-tkd" id="demo-panel-tkd" role="tabpanel" aria-labelledby="demo-tab-tkd" hidden>
-                <div class="tkd-topbar">
-                  <div>
-                    <strong>Taekwondo para Todos Demo</strong>
-                    <span>Biblioteca pública estática · iniciativa independente</span>
-                  </div>
-                  <nav class="acad-nav" aria-label="Navegação da demonstração Taekwondo">
-                    <button type="button" class="acad-chip" data-tkd-view="library" aria-pressed="true">Biblioteca de técnicas</button>
-                    <button type="button" class="acad-chip" data-tkd-view="atlas" aria-pressed="false">Atlas da mão</button>
-                  </nav>
-                </div>
-
-                <div class="tkd-view" id="tkd-view-library">
-                  <div class="tkd-search-bar">
-                    <input type="search" id="tkd-search" placeholder="Buscar técnica ou termo (ex.: Sonnal, palma, chute)…" aria-label="Buscar técnica na biblioteca">
-                    <div class="tkd-cats" role="group" aria-label="Filtrar categoria">
-                      <button type="button" class="acad-chip" data-tkd-cat="all" aria-pressed="true">Todas</button>
-                      <button type="button" class="acad-chip" data-tkd-cat="maos" aria-pressed="false">Mãos e punhos</button>
-                      <button type="button" class="acad-chip" data-tkd-cat="chutes" aria-pressed="false">Chutes</button>
-                      <button type="button" class="acad-chip" data-tkd-cat="poomsae" aria-pressed="false">Poomsae</button>
-                    </div>
-                  </div>
-                  <div class="tkd-layout">
-                    <div class="tkd-list" id="tkd-list"></div>
-                    <article class="tkd-detail" id="tkd-detail"></article>
-                  </div>
-                </div>
-
-                <div class="tkd-view" id="tkd-view-atlas" hidden>
-                  <div class="tkd-atlas-layout">
-                    <div class="tkd-hand-regions" role="group" aria-label="Selecionar região da mão">
-                      <button type="button" class="tkd-region-btn" data-hand-region="faca" aria-pressed="true">Faca da mão (Sonnal)</button>
-                      <button type="button" class="tkd-region-btn" data-hand-region="palma" aria-pressed="false">Base da palma (Batangson)</button>
-                      <button type="button" class="tkd-region-btn" data-hand-region="dorso" aria-pressed="false">Borda interna (Sonnaldeung)</button>
-                      <button type="button" class="tkd-region-btn" data-hand-region="punho" aria-pressed="false">Punho fechado (Jumeok)</button>
-                    </div>
-                    <article class="tkd-detail" id="tkd-atlas-detail"></article>
-                  </div>
-                </div>
-              </div>
-
-              <!-- PILOTO 6: WinLab Configurator -->
-              <div class="demo-panel demo-winlab" id="demo-panel-winlab" role="tabpanel" aria-labelledby="demo-tab-winlab" hidden>
                 <div class="acad-topbar">
                   <div class="acad-brand">
-                    <strong>WinLab Configurator Demo</strong>
-                    <span>Estação fictícia LAB-HORIZONTE-01 · simulação web sem ponte Windows</span>
+                    <strong>Pádua FloodSim · Demo Autêntica</strong>
+                    <span data-i18n="flood.authSub">Next.js 16 + MapLibre GL 6.7 originais · modo offline sintético</span>
                   </div>
-                  <span class="acad-badge">AuditOnly · sem escrita real</span>
+                  <span class="acad-auth-pill" data-i18n="auth.pill">0 chamadas externas · sessão reiniciável</span>
                 </div>
-                <div class="wl-demo-presets" role="group" aria-label="Selecionar perfil fictício">
-                  <button type="button" class="acad-chip" data-wl-preset="iniciante" aria-pressed="true">Escola Horizonte — Iniciante</button>
-                  <button type="button" class="acad-chip" data-wl-preset="intermediario" aria-pressed="false">Escola Horizonte — Intermediário</button>
-                  <button type="button" class="acad-chip" data-wl-preset="base" aria-pressed="false">Laboratório Base</button>
-                  <button type="button" class="acad-chip" data-wl-preset="totem" aria-pressed="false">Totem Público</button>
-                </div>
-                <div class="wl-demo-grid">
-                  <div class="acad-card">
-                    <h3>Políticas simuladas</h3>
-                    <div class="wl-policy-list" id="wl-policy-list"></div>
-                    <div class="wl-summary-row">
-                      <span>Estação: <strong>LAB-HORIZONTE-01</strong></span>
-                      <span>Contas fictícias: <strong>LabAdmin / Aluno</strong></span>
-                      <span>Ativas: <strong id="wl-active-count">0</strong></span>
+                <div class="acad-launch-stage" id="launch-stage-floodsim">
+                  <div class="acad-launch-copy">
+                    <span class="acad-launch-kicker" data-i18n="auth.kicker">Build estático real · sem simulação genérica</span>
+                    <h3 data-i18n="flood.launchTitle">Execute o mapa e comparador original do Pádua FloodSim</h3>
+                    <p data-i18n="flood.launchDesc">Reutiliza <strong>FloodDashboard</strong>, <strong>FloodMap (MapLibre GL)</strong>, <strong>ScenarioAreaChart</strong>, <strong>ScenarioComparisonCard</strong> e controles de camada reais. Os dados de mapa e hidrometria foram isolados em build-time com geometrias e séries <strong>sintéticas</strong> locais (zero tiles externos).</p>
+                    <div class="acad-launch-actions">
+                      <button type="button" class="btn-acad-primary" data-host-launch="floodsim" data-host-src="/demos/padua-floodsim/" data-i18n="flood.launchBtn">Iniciar Pádua FloodSim</button>
                     </div>
                   </div>
-                  <div class="acad-card">
-                    <h3>Prévia JSON em memória</h3>
-                    <pre class="wl-json-preview" id="wl-json-preview"></pre>
+                  <div class="acad-launch-preview">
+                    <img src="/assets/showcase/padua-floodsim/padua-floodsim-04-01.b3a6854c-full.webp" alt="Prévia da interface original do Pádua FloodSim com aviso científico" width="1440" height="810" loading="lazy" decoding="async">
                   </div>
+                </div>
+                <div class="acad-iframe-wrap" id="iframe-wrap-floodsim" hidden>
+                  <div class="acad-iframe-slot" id="iframe-slot-floodsim"></div>
+                </div>
+              </div>
+
+              <!-- PILOTO 5: Taekwondo para Todos (Biblioteca Pública Original) -->
+              <div class="demo-panel demo-academia demo-academia--authentic" id="demo-panel-tkd" role="tabpanel" aria-labelledby="demo-tab-tkd" hidden>
+                <div class="acad-topbar">
+                  <div class="acad-brand">
+                    <strong>Taekwondo para Todos · Demo Autêntica</strong>
+                    <span data-i18n="tkd.authSub">Astro 7 + React 19 originais · catálogo público offline sem Supabase</span>
+                  </div>
+                  <span class="acad-auth-pill" data-i18n="auth.pill">0 chamadas externas · sessão reiniciável</span>
+                </div>
+                <div class="acad-route-bar">
+                  <div class="acad-route-group" role="group" aria-label="Atalhos da biblioteca Taekwondo para Todos">
+                    <button type="button" class="acad-chip" data-host-demo="tkd" data-host-src="/demos/taekwondo/" aria-pressed="true">Início</button>
+                    <button type="button" class="acad-chip" data-host-demo="tkd" data-host-src="/demos/taekwondo/catalogo/" aria-pressed="false">Catálogo</button>
+                    <button type="button" class="acad-chip" data-host-demo="tkd" data-host-src="/demos/taekwondo/atlas/" aria-pressed="false">Atlas Corporal</button>
+                    <button type="button" class="acad-chip" data-host-demo="tkd" data-host-src="/demos/taekwondo/poomsae/" aria-pressed="false">Poomsae</button>
+                    <button type="button" class="acad-chip" data-host-demo="tkd" data-host-src="/demos/taekwondo/kyorugi/" aria-pressed="false">Kyorugi</button>
+                  </div>
+                  <span class="acad-auth-pill">Somente conteúdo público autorizado</span>
+                </div>
+                <div class="acad-launch-stage" id="launch-stage-tkd">
+                  <div class="acad-launch-copy">
+                    <span class="acad-launch-kicker" data-i18n="auth.kicker">Build estático real · sem simulação genérica</span>
+                    <h3 data-i18n="tkd.launchTitle">Navegue pela biblioteca original Taekwondo para Todos</h3>
+                    <p data-i18n="tkd.launchDesc">Compilada a partir das páginas e componentes React originais (<strong>Catalogo</strong>, <strong>Atlas</strong>, <strong>Poomsae</strong>, <strong>Kyorugi</strong>, <strong>Fundamentos</strong> e <strong>Fontes</strong>). Rotas internas de pesquisa e conexão Supabase foram excluídas no build demonstrativo.</p>
+                    <div class="acad-launch-actions">
+                      <button type="button" class="btn-acad-primary" data-host-launch="tkd" data-host-src="/demos/taekwondo/catalogo/" data-i18n="tkd.launchBtn">Abrir Catálogo</button>
+                      <button type="button" class="acad-nav-btn" data-host-launch="tkd" data-host-src="/demos/taekwondo/atlas/">Abrir Atlas Corporal</button>
+                    </div>
+                  </div>
+                  <div class="acad-launch-preview">
+                    <img src="/assets/showcase/taekwondo-para-todos/taekwondo-para-todos-05-01.542c3bd9-full.webp" alt="Prévia da biblioteca pública original Taekwondo para Todos" width="1440" height="810" loading="lazy" decoding="async">
+                  </div>
+                </div>
+                <div class="acad-iframe-wrap" id="iframe-wrap-tkd" hidden>
+                  <div class="acad-iframe-slot" id="iframe-slot-tkd"></div>
+                </div>
+              </div>
+
+              <!-- PILOTO 6: WinLab Configurator (App Original Isolado) -->
+              <div class="demo-panel demo-academia demo-academia--authentic" id="demo-panel-winlab" role="tabpanel" aria-labelledby="demo-tab-winlab" hidden>
+                <div class="acad-topbar">
+                  <div class="acad-brand">
+                    <strong>WinLab Configurator · Demo Autêntica</strong>
+                    <span data-i18n="winlab.authSub">Next.js 16 original · estação fictícia LAB-HORIZONTE-01</span>
+                  </div>
+                  <span class="acad-auth-pill">AuditOnly · sem execução local</span>
+                </div>
+                <div class="acad-launch-stage" id="launch-stage-winlab">
+                  <div class="acad-launch-copy">
+                    <span class="acad-launch-kicker" data-i18n="auth.kicker">Build estático real · sem simulação genérica</span>
+                    <h3 data-i18n="winlab.launchTitle">Configure o laboratório fictício na interface original do WinLab</h3>
+                    <p data-i18n="winlab.launchDesc">Executa o configurador original (<strong>MVP 0.9</strong>) com presets, políticas de segurança, validação em tempo real, lista de aplicativos e revisão. Downloads de scripts PowerShell/ZIP são interceptados em memória — nada é gravado ou executado no seu computador.</p>
+                    <div class="acad-launch-actions">
+                      <button type="button" class="btn-acad-primary" data-host-launch="winlab" data-host-src="/demos/winlab/" data-i18n="winlab.launchBtn">Iniciar WinLab Configurator</button>
+                    </div>
+                  </div>
+                  <div class="acad-launch-preview">
+                    <img src="/assets/showcase/winlab/winlab-06-01.d8f165dc-full.webp" alt="Prévia da interface original do WinLab Configurator (LAB-HORIZONTE-01)" width="1440" height="810" loading="lazy" decoding="async">
+                  </div>
+                </div>
+                <div class="acad-iframe-wrap" id="iframe-wrap-winlab" hidden>
+                  <div class="acad-iframe-slot" id="iframe-slot-winlab"></div>
                 </div>
               </div>
 

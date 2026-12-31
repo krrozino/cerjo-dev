@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Demonstração estática da biblioteca educacional independente Taekwondo para Todos."><title>Taekwondo para Todos — Aprenda, explore e compartilhe</title><script>
+    (() => {
+      const KEY = 'cerjo_tkd_demo_theme';
+      let selected = null;
+      try {
+        const saved = sessionStorage.getItem(KEY);
+        if (saved === 'dark' || saved === 'light') selected = saved;
+      } catch {}
+      const apply = () => {
+        const dark = (selected || 'light') === 'dark';
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+        document.querySelectorAll('[data-theme-toggle]').forEach(btn => {
+          btn.textContent = dark ? '☀ Tema claro' : '☾ Tema escuro';
+          btn.setAttribute('aria-pressed', String(dark));
+        });
+      };
+      apply();
+      document.addEventListener('DOMContentLoaded', () => {
+        apply();
+        document.querySelectorAll('[data-theme-toggle]').forEach(btn =>
+          btn.addEventListener('click', () => {
+            selected = (selected || 'light') === 'dark' ? 'light' : 'dark';
+            try { sessionStorage.setItem(KEY, selected); } catch {}
+            apply();
+          })
+        );
+      });
+      window.addEventListener('message', (ev) => {
+        if (ev.origin !== window.location.origin) return;
+        if (ev.data && ev.data.type === 'CERJO_DEMO_RESET') {
+          try { sessionStorage.removeItem(KEY); } catch {}
+          window.location.href = '/demos/taekwondo/';
+        }
+      });
+    })();
+  </script><link rel="stylesheet" href="/demos/taekwondo/_astro/Base.lbDnCj5C.css"></head><body><aside style="background:#0f172a;color:#e2e8f0;font-size:12px;padding:7px 16px;text-align:center;border-bottom:1px solid #334155;"><strong>Modo Demo Estático</strong> · Conteúdos públicos autorizados em memória (sem Supabase nem registros internos em revisão)</aside><header class="site-header"><nav class="shell site-navigation" aria-label="Menu principal"><a class="logo" href="/demos/taekwondo/" aria-label="Taekwondo para Todos — página inicial"><span class="logo-mark" aria-hidden="true">태</span><span class="logo-name">Taekwondo <b>para Todos</b><small>Biblioteca educacional independente</small></span></a><div class="site-links"><a href="/demos/taekwondo/" class="active">Início</a><a href="/demos/taekwondo/catalogo/" class>Catálogo</a><a href="/demos/taekwondo/atlas/" class>Atlas corporal</a><a href="/demos/taekwondo/fundamentos/alturas-e-direcoes/" class>Fundamentos</a><a href="/demos/taekwondo/poomsae/" class>Poomsae</a><a href="/demos/taekwondo/kyorugi/" class>Kyorugi</a><a href="/demos/taekwondo/aprender/" class>Aprender</a><a href="/demos/taekwondo/fontes/" class>Fontes</a></div><button type="button" class="theme-toggle" data-theme-toggle aria-label="Alternar tema" aria-pressed="false">☾ Tema escuro</button></nav></header><main><section class="shell hero community-hero"><p class="tag">Conhecimento e ensino de Taekwondo</p><h1>Seu Taekwondo, mais perto do aprendizado.</h1><p>Explore o corpo humano, organize seus estudos e acompanhe os conteúdos da sua escola em qualquer dispositivo. Um espaço independente para alunos e professores.</p><div class="hero-actions"><a class="button" href="/demos/taekwondo/atlas/">Explorar atlas corporal</a><a class="button button-outline" href="/demos/taekwondo/catalogo/">Acessar currículos</a></div></section><section class="shell section"><p class="tag">Para aprender e ensinar</p><h2>Conhecimento que acompanha você</h2><div class="grid community-features"><a class="card link-card" href="/demos/taekwondo/atlas/"><span class="feature-index" aria-hidden="true">01</span><h3>Atlas interativo</h3><p>Explore mãos, pés e outras áreas do corpo por meio de regiões visuais selecionáveis.</p><span class="inline-link">Explorar regiões →</span></a><a class="card link-card" href="/demos/taekwondo/catalogo/"><span class="feature-index" aria-hidden="true">02</span><h3>Aprender e revisar</h3><p>Organize pastas, salve favoritos, registre anotações e acompanhe seus conteúdos.</p><span class="inline-link">Organizar estudos →</span></a><a class="card link-card" href="/demos/taekwondo/catalogo/"><span class="feature-index" aria-hidden="true">03</span><h3>Fundamentos e direções</h3><p>Abra no celular o plano de aprendizado compartilhado pelo professor, com orientações e mídias.</p><span class="inline-link">Consultar currículos →</span></a><a class="card link-card" href="/demos/taekwondo/poomsae/"><span class="feature-index" aria-hidden="true">04</span><h3>Conheça os Taegeuk</h3><p>Explore os oito Taegeuk e seus temas de referência, com acesso à fonte institucional.</p><span class="inline-link">Conhecer as formas →</span></a><a class="card link-card" href="/demos/taekwondo/catalogo/"><span class="feature-index" aria-hidden="true">05</span><h3>Catálogo de técnicas</h3><p>Consulte técnicas, bases e superfícies com fontes individuais, traduções provisórias e pendências visíveis.</p><span class="inline-link">Consultar o acervo →</span></a><a class="card link-card" href="/demos/taekwondo/kyorugi/"><span class="feature-index" aria-hidden="true">06</span><h3>Kyorugi e combate combinado</h3><p>Consulte famílias técnicas, regiões corporais relacionadas e fontes separadas para prática marcial e competição.</p><span class="inline-link">Explorar Kyorugi →</span></a></div></section><section class="shell section community-schools"><div><p class="tag">Para professores</p><h2>Explore a terminologia técnica</h2><p>Monte graduações, reúna técnicas e demonstrações autorizadas e compartilhe materiais com os alunos por link.</p><a class="button" href="/demos/taekwondo/catalogo/">Abrir catálogo técnico</a></div><div class="community-aside"><strong>Terminologia com referência</strong><p>O acervo em revisão permite consultar os registros provisórios e suas fontes. O catálogo técnico identifica o conteúdo com revisão concluída.</p><a href="/demos/taekwondo/catalogo/" class="inline-link">Conhecer a biblioteca técnica →</a></div></section></main><footer class="shell"><p>Iniciativa educacional independente. Não afiliada nem homologada pela Kukkiwon. Demonstração pública offline com terminologia geral de referência.</p></footer></body></html>

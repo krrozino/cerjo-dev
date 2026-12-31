@@ -888,6 +888,7 @@
     'note.privateRepo': 'Private repository',
     'note.internalPrivate': 'Internal use · private repo',
     'note.internalExp': 'Internal / local research',
+    'note.archivedPreview': 'Archived preview · concept study',
     'proj.maes.desc': 'Landing page built to present a client initiative and gather digital products, materials, and social links in one fast, responsive address.',
     'proj.openCase': 'Open case study',
     'proj.flood.plate': 'Experimental geoinformation',
