@@ -130,8 +130,8 @@ export { auth, firebaseApp, isUsingFirebaseEmulators } from './firebaseAuth';
   );
   fs.writeFileSync(idxPath, idx, 'utf8');
 
-  // Remove service worker & manifest from staged public/ so demo iframe never registers a SW
-  for (const f of ['sw.js', 'manifest.json']) {
+  // Remove service worker & manifest from staged public/ so demo iframe never registers or ships a SW
+  for (const f of ['sw.js', '_service-worker.js', 'manifest.json']) {
     const pf = path.join(STAGE, 'public', f);
     if (fs.existsSync(pf)) fs.unlinkSync(pf);
   }
@@ -231,6 +231,9 @@ function stripMapsAndScan(dir) {
       if (e.isDirectory()) walk(p);
       else {
         if (e.name.endsWith('.map')) { fs.unlinkSync(p); maps++; continue; }
+        if (/service-worker|sw\.js/i.test(e.name)) {
+          hits.push({ file: path.relative(dir, p), rule: 'service-worker-file' });
+        }
         const st = fs.statSync(p);
         files++; bytes += st.size;
         if (/\.(js|html|css|json|svg)$/i.test(e.name)) {

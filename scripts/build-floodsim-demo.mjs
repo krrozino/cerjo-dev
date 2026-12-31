@@ -138,17 +138,40 @@ export function useHydroMonitoring(enabled: boolean): HydroMonitoringState {
     'maplibregl.setWorkerUrl("/maplibre/maplibre-gl-worker.mjs");',
     'maplibregl.setWorkerUrl("/demos/padua-floodsim/maplibre/maplibre-gl-worker.mjs");'
   );
+  const fmBeforeStyle = fm;
   fm = fm.replace(
-    /const MAP_STYLE: maplibregl\.StyleSpecification = \{[\s\S]*?\n\};/,
+    /const MAP_STYLE: maplibregl\.StyleSpecification = \{[\s\S]*?\r?\n\};/,
     'const MAP_STYLE: maplibregl.StyleSpecification = buildSyntheticBaseMapStyle();'
   );
+  if (fm === fmBeforeStyle) {
+    throw new Error('Failed to patch MAP_STYLE in FloodMap.tsx (check line endings / signature).');
+  }
   // Remove symbol layers that request remote glyph PBFs (demotiles.maplibre.org)
-  fm = fm.replace(/type:\s*"symbol"/g, 'type: "symbol" /*no-glyph*/');
-  // Replace symbol layer addition inside ensureStationLayers / helpers safely by stripping text-field/text-font usage in a helper wrap
+  const fmBeforeLabels = fm;
   fm = fm.replace(
-    /if \(!map\.getLayer\("hydro-stations-label"\)\) \{[\s\S]*?\n  \}/,
+    /if \(!map\.getLayer\("hydro-stations-label"\)\) \{[\s\S]*?\r?\n  \}/,
     '/* hydro-stations-label skipped in offline demo to avoid external glyph PBF requests */'
   );
+  if (fm === fmBeforeLabels) {
+    throw new Error('Failed to remove hydro-stations-label in FloodMap.tsx (check line endings / signature).');
+  }
+  const fmBeforeToggle = fm;
+  fm = fm.replace(
+    '["hydro-stations-circle", "hydro-stations-label"]',
+    '["hydro-stations-circle"]'
+  );
+  if (fm === fmBeforeToggle) {
+    throw new Error('Failed to remove hydro-stations-label from visibility controller in FloodMap.tsx.');
+  }
+  // Improve offline resource notice text for the synthetic demo
+  const fmBeforeErr = fm;
+  fm = fm.replace(
+    'Um recurso do mapa falhou. A base ou os rótulos podem estar incompletos; a consulta SGB é independente.',
+    'Modo demonstrativo offline: base cartográfica simplificada sem tiles externos; os polígonos sintéticos e o aviso científico operam localmente.'
+  );
+  if (fm === fmBeforeErr) {
+    throw new Error('Failed to update offline map error message in FloodMap.tsx.');
+  }
   // Guard any remaining text-font symbol layers
   fm = fm.replaceAll('https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf', '');
   fm = fm.replaceAll('https://tile.openstreetmap.org/{z}/{x}/{y}.png', '');
