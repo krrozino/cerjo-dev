@@ -505,8 +505,8 @@
           title: 'Fichas padrão por divisão',
           hint: 'Montagem de rotinas A, B e C',
           src: '/assets/academiaapp/treinador-fichas.webp',
-          width: 844,
-          height: 883,
+          width: 1280,
+          height: 860,
           phone: false,
           alt: 'Editor de templates de treino do AcademiaApp com banco de exercícios e área de montagem por divisão',
           body: 'O treinador pesquisa movimentos no banco de exercícios e monta divisões (Treino A, B, C) por clique ou arraste, antes de vincular a ficha aos alunos.',
@@ -517,10 +517,10 @@
           title: 'Painel geral',
           hint: 'Alertas de ausência e atividade',
           src: '/assets/academiaapp/treinador-painel.webp',
-          width: 1279,
-          height: 975,
+          width: 1280,
+          height: 960,
           phone: false,
-          alt: 'Painel web do treinador no AcademiaApp exibindo alertas de alunos ausentes, resumo do catálogo e guia de acompanhamento; dados anonimizados',
+          alt: 'Painel web do treinador no AcademiaApp (demo autêntica Academia Horizonte) exibindo resumo de 12 alunos, 12 exercícios, 6 templates e treinos recentes fictícios',
           body: 'Centraliza alunos sem registro recente, atalhos para criar fichas e o acompanhamento dos treinos concluídos pelo aplicativo móvel.',
           tech: 'Detalhe técnico: painel em Next.js integrado às coleções do Firestore com atualização conforme os treinos registrados.'
         },
@@ -529,8 +529,8 @@
           title: 'Banco de exercícios',
           hint: 'Catálogo pesquisável por grupo',
           src: '/assets/academiaapp/treinador-exercicios.webp',
-          width: 901,
-          height: 800,
+          width: 1280,
+          height: 860,
           phone: false,
           alt: 'Banco de exercícios do treinador com campo de busca, filtros por grupo muscular e cartões descritivos',
           body: 'Permite buscar movimentos por nome ou grupo muscular e cadastrar exercícios personalizados com descrições próprias da metodologia da academia.',
@@ -541,22 +541,22 @@
           title: 'Gestão de alunos',
           hint: 'Planos, matrícula e status no app',
           src: '/assets/academiaapp/treinador-alunos.webp',
-          width: 901,
-          height: 307,
+          width: 1280,
+          height: 800,
           phone: false,
-          alt: 'Tabela de gestão de alunos com identificadores pessoais ocultados, exibindo plano, validade, matrícula e status de conta criada',
+          alt: 'Tabela de gestão de alunos com dados fictícios, exibindo plano, validade, matrícula e status de conta criada',
           body: 'Mostra validade do plano, situação da matrícula e confirmação de conta criada pelo próprio aluno no primeiro acesso.',
-          tech: 'Detalhe técnico: dados pessoais ocultados nesta captura; o controle de acesso separa permissões de treinador e aluno via Security Rules.'
+          tech: 'Detalhe técnico: dados 100% fictícios no build demonstrativo; em produção, o controle de acesso separa permissões de treinador e aluno via Security Rules.'
         },
         {
           id: 'acoes',
           title: 'Ações administrativas',
           hint: 'Atribuição, cargas e métricas',
           src: '/assets/academiaapp/treinador-acoes.webp',
-          width: 901,
-          height: 307,
+          width: 1280,
+          height: 800,
           phone: false,
-          alt: 'Faixa de ações rápidas da tabela de alunos com botões de atribuir ficha, ajustar cargas, métricas e avaliação',
+          alt: 'Modal de atribuição de ficha aberto sobre a tabela de alunos no painel original do treinador (dados fictícios)',
           body: 'Reúne em linha os atalhos para vincular uma ficha pronta, ajustar cargas individuais e abrir o histórico de métricas e avaliações.',
           tech: 'Detalhe técnico: ações contextualizadas por aluno evitam telas intermediárias redundantes no uso diário da academia.'
         }
@@ -575,8 +575,8 @@
           title: 'Plano de treino ativo',
           hint: 'Acesso rápido às divisões do dia',
           src: '/assets/academiaapp/aluno-plano-de-treino.webp',
-          width: 650,
-          height: 1204,
+          width: 430,
+          height: 900,
           phone: true,
           alt: 'Tela inicial do aplicativo móvel do aluno com resumo das divisões e botão para acessar a ficha de treinos',
           body: 'Apresenta de forma direta o planejamento ativo, a quantidade de divisões (Treino A, B e C) e um único toque para iniciar a ficha.',
@@ -587,8 +587,8 @@
           title: 'Mural de recordes pessoais',
           hint: 'Cargas máximas e repetições',
           src: '/assets/academiaapp/aluno-recordes.webp',
-          width: 650,
-          height: 1332,
+          width: 430,
+          height: 900,
           phone: true,
           alt: 'Mural de recordes pessoais do aluno exibindo exercícios, cargas máximas, repetições e datas registradas',
           body: 'Consolida a maior carga levantada e o número de repetições por exercício, mostrando a data em que cada marca foi alcançada.',
@@ -599,8 +599,8 @@
           title: 'Conquistas e marcos',
           hint: 'Progresso ligado ao uso real',
           src: '/assets/academiaapp/aluno-conquistas.webp',
-          width: 650,
-          height: 1332,
+          width: 430,
+          height: 900,
           phone: true,
           alt: 'Tela de conquistas do aluno com medalhas desbloqueadas e metas de carga em andamento',
           body: 'Transforma marcos concretos de treino (como o primeiro registro de carga ou superar 50 kg) em indicadores claros de consistência.',
@@ -611,12 +611,12 @@
           title: 'Evolução física',
           hint: 'Peso e histórico de medições',
           src: '/assets/academiaapp/aluno-evolucao.webp',
-          width: 650,
-          height: 1332,
+          width: 430,
+          height: 900,
           phone: true,
-          alt: 'Tela de evolução física com campo de registro de peso, abas de físico, fotos e cargas, e histórico de medições',
+          alt: 'Tela de evolução física com campo de registro de peso, gráfico interativo react-native-gifted-charts e histórico de medições fictícias',
           body: 'Permite registrar o peso do dia e alternar entre acompanhamento físico, fotos e evolução de cargas no mesmo lugar.',
-          tech: 'Detalhe técnico: estado vazio tratado com orientação objetiva quando ainda não há registros cadastrados.'
+          tech: 'Detalhe técnico: gráfico real renderizado via react-native-gifted-charts a partir de avaliações fictícias em memória.'
         }
       ]
     }
@@ -814,7 +814,7 @@
     'hero.scopeAreasLabel': 'Focus areas',
     'hero.scopeAreasVal': 'Commercial, research, automation, creative & education',
     'hero.deviceLabel': 'Trainer web dashboard',
-    'hero.evidenceCaption': '<strong>AcademiaApp in evolution.</strong> Anonymized real captures: Next.js trainer dashboard and React Native / Expo mobile app.',
+    'hero.evidenceCaption': '<strong>AcademiaApp in evolution.</strong> Captures of the original interfaces (Next.js and React Native / Expo) running in an isolated demo build with 100% fictional data.',
     'wb.kicker': 'Featured interactive sample',
     'wb.title': 'AcademiaApp: two workflows connected by one product',
     'wb.intro': 'Trainers organize exercises, workout templates, and attendance on the web. On mobile, students run workouts, log loads, and track personal records. Switch views below to inspect real captures with zero external calls.',
@@ -827,7 +827,7 @@
     'wb.bridgeLabel': 'How both sides connect',
     'wb.prev': 'Previous',
     'wb.next': 'Next',
-    'wb.disclaimer': 'Captures provided by the developer from a real environment and own account. Visible names and emails are redacted; counts illustrate the interface, not public usage metrics.',
+    'wb.disclaimer': 'Captures from the authentic demo environment (static builds of the original web-trainer and mobile-student UIs) running on 100% fictional in-memory data — no real clients, no redaction blocks, no production services.',
     'proj.kicker': 'Portfolio architecture · 18 initiatives',
     'proj.title': 'Projects by audience and real maturity stage',
     'proj.desc': 'Every project appears once, classified by the audience it serves and its verifiable stage — never mixing production, experimental research, and future proposals.',
@@ -976,10 +976,10 @@
       bridgeButton: 'Switch to student view',
       screens: [
         { title: 'Workout split templates', hint: 'Building A, B, and C splits', alt: 'AcademiaApp workout template editor with exercise bank and split builder area', body: 'Trainers search movements in the exercise bank and build splits (Workout A, B, C) by click or drag before assigning them to students.', tech: 'Technical note: separation between exercise catalog, reusable templates, and individual prescriptions with domain tests and Security Rules.' },
-        { title: 'Overview dashboard', hint: 'Absence alerts and activity', alt: 'AcademiaApp trainer web dashboard showing absent student alerts, catalog summary, and follow-up guide; anonymized data', body: 'Centralizes students without recent check-ins, quick shortcuts to build templates, and recent workouts logged from the mobile app.', tech: 'Technical note: Next.js dashboard connected to Firestore collections, updating as workout sessions are logged.' },
+        { title: 'Overview dashboard', hint: 'Absence alerts and activity', alt: 'AcademiaApp trainer web dashboard (authentic demo Academia Horizonte) showing 12 students, 12 exercises, 6 templates, and fictional recent logs', body: 'Centralizes students without recent check-ins, quick shortcuts to build templates, and recent workouts logged from the mobile app.', tech: 'Technical note: Next.js dashboard connected to an isolated in-memory Firestore adapter in demo mode.' },
         { title: 'Exercise catalog', hint: 'Searchable by muscle group', alt: 'Trainer exercise bank with search field, muscle group filters, and descriptive cards', body: 'Search movements by name or muscle group and register custom exercises tailored to the gym methodology.', tech: 'Technical note: direct filtering by muscle category with support for editing or removing custom entries.' },
-        { title: 'Student management', hint: 'Plans, enrollment, and app status', alt: 'Student management table with personal identifiers redacted, displaying plan, expiration, enrollment, and account activation status', body: 'Shows plan expiration, enrollment status, and confirmation of accounts activated by each student on first login.', tech: 'Technical note: personal identifiers redacted in this capture; access control separates trainer and student permissions via Security Rules.' },
-        { title: 'Administrative actions', hint: 'Assignment, loads, and metrics', alt: 'Quick-action row in the student table for assigning templates, adjusting loads, metrics, and assessments', body: 'Groups inline shortcuts to assign a ready-made template, adjust individual loads, and open metrics and assessment history.', tech: 'Technical note: contextual actions per student avoid redundant intermediate screens during daily gym operations.' }
+        { title: 'Student management', hint: 'Plans, enrollment, and app status', alt: 'Student management table with fictional data showing plan, expiration, enrollment, and account activation status', body: 'Shows plan expiration, enrollment status, and confirmation of accounts activated by each student on first login.', tech: 'Technical note: 100% fictional data in the demo build; in production, access control separates trainer and student permissions via Security Rules.' },
+        { title: 'Administrative actions', hint: 'Assignment, loads, and metrics', alt: 'Assign Workout modal open over the student table in the original trainer dashboard (fictional data)', body: 'Groups inline shortcuts to assign a ready-made template, adjust individual loads, and open metrics and assessment history.', tech: 'Technical note: contextual actions per student avoid redundant intermediate screens during daily gym operations.' }
       ]
     },
     aluno: {
@@ -991,7 +991,7 @@
         { title: 'Active workout plan', hint: 'Quick access to daily splits', alt: 'Student mobile app home screen showing workout split summary and button to open the routine', body: 'Directly presents the active plan, split count (Workout A, B, and C), and a single tap to open the routine.', tech: 'Technical note: React Native and Expo app designed for continuous load logging and progression during training.' },
         { title: 'Personal records board', hint: 'Max loads and repetitions', alt: 'Student personal records screen showing exercises, max loads, repetitions, and dates logged', body: 'Consolidates the highest load and rep count per exercise along with the date each mark was achieved.', tech: 'Technical note: history derived directly from sets logged by the user, with no duplicate manual entry.' },
         { title: 'Achievements & milestones', hint: 'Progress tied to real usage', alt: 'Student achievements screen with unlocked badges and load milestones in progress', body: 'Turns concrete training milestones (such as the first logged set or crossing 50 kg) into clear consistency markers.', tech: 'Technical note: unlock rules computed from workout records and tested in an isolated domain layer.' },
-        { title: 'Physical evolution', hint: 'Weight and measurement history', alt: 'Physical progress screen with weight log input, body/photos/loads tabs, and measurement history', body: 'Allows logging daily weight and switching between body stats, photos, and load progression in one place.', tech: 'Technical note: empty state handled with clear guidance when no measurements exist yet.' }
+        { title: 'Physical evolution', hint: 'Weight and measurement history', alt: 'Physical progress screen with weight log input, interactive react-native-gifted-charts graph, and fictional measurement history', body: 'Allows logging daily weight and switching between body stats, photos, and load progression in one place.', tech: 'Technical note: real chart rendered with react-native-gifted-charts from fictional in-memory evaluations.' }
       ]
     }
   };
@@ -1063,8 +1063,8 @@
     setMotionAria();
     setNavAria(siteNav ? siteNav.classList.contains('is-open') : false);
 
-    if (heroImgTrainer) heroImgTrainer.setAttribute('alt', currentLang === 'en' ? 'Real anonymized capture of the AcademiaApp trainer web dashboard showing students and absence alerts' : ptAlts.trainer);
-    if (heroImgStudent) heroImgStudent.setAttribute('alt', currentLang === 'en' ? 'Real capture of the AcademiaApp student mobile app showing the active workout plan with three splits' : ptAlts.student);
+    if (heroImgTrainer) heroImgTrainer.setAttribute('alt', currentLang === 'en' ? 'Authentic demo capture of the AcademiaApp trainer web dashboard running on fictional data (Academia Horizonte)' : ptAlts.trainer);
+    if (heroImgStudent) heroImgStudent.setAttribute('alt', currentLang === 'en' ? 'Authentic demo capture of the AcademiaApp student mobile app showing the active workout plan with fictional data' : ptAlts.student);
     if (maesHeroImg) maesHeroImg.setAttribute('alt', currentLang === 'en' ? 'Original artwork from the Mães que Oram landing page' : ptAlts.maes);
 
     // Update Workbench data strings for active language

@@ -104,7 +104,16 @@
     'lb.next': 'Next',
     'lb.zoom': 'Zoom (1:1)',
     'lb.close': 'Close',
-    'angel.openOrig': 'Open original'
+    'angel.openOrig': 'Open original',
+    'acad.authSub': 'Original Next.js 16 + Expo 54 (RNW) · isolated build without Firebase',
+    'acad.roleTrainer': 'Trainer (Next.js)',
+    'acad.roleStudent': 'Student (Expo Web)',
+    'acad.pill': '0 external calls · resettable session',
+    'acad.launchKicker': 'Real static build · no generic simulation',
+    'acad.launchTitle': 'Run the original AcademiaApp interfaces in your browser',
+    'acad.launchDesc': 'These on-demand previews load the original components from <strong>web-trainer</strong> (Next.js 16 + Tailwind 4 + Lucide) and <strong>mobile-student</strong> (Expo 54 + React Native Web + Gifted Charts). At build time, Firebase and Sentry were replaced with in-memory adapters using 100% fictional data.',
+    'acad.launchTrainer': 'Launch Trainer (Next.js)',
+    'acad.launchStudent': 'Launch Student (Expo Web)'
   };
   var scI18nNodes = Array.prototype.slice.call(document.querySelectorAll('[data-i18n]'));
   var scPtSnap = {};
@@ -281,238 +290,84 @@
   }
 
   /* =========================================================================
-   * 2. Pilot 1 — AcademiaApp Interactive Sandbox (100% Fictional In-Memory)
+   * 2. Pilot 1 — Authentic AcademiaApp Embedded App Host (Build-Time Isolated)
+   *    Loads original compiled web-trainer (Next.js 16) & mobile-student (Expo 54)
+   *    strictly on demand — ZERO iframes or demo bundles loaded on page open.
    * ========================================================================= */
-  var PLANS = ['Treino A · Pernas', 'Treino B · Peito e ombros', 'Treino C · Costas e braços'];
+  var acadState = {
+    role: 'trainer',
+    launched: false,
+    src: '/demos/academia-trainer/',
+  };
+  var acadRoleBtns = Array.prototype.slice.call(document.querySelectorAll('[data-acad-role]'));
+  var acadSrcBtns = Array.prototype.slice.call(document.querySelectorAll('[data-acad-src]'));
+  var acadRoutesTrainer = document.getElementById('acad-routes-trainer');
+  var acadRoutesStudent = document.getElementById('acad-routes-student');
+  var acadLaunchStage = document.getElementById('acad-launch-stage');
+  var acadLaunchImg = document.getElementById('acad-launch-img');
+  var acadIframeWrap = document.getElementById('acad-iframe-wrap');
+  var acadIframeSlot = document.getElementById('acad-iframe-slot');
+  var acadLaunchTrainerBtn = document.getElementById('acad-launch-trainer');
+  var acadLaunchStudentBtn = document.getElementById('acad-launch-student');
 
-  function createInitialAcadState() {
-    return {
-      view: 'trainer',
-      studentFilter: 'all',
-      division: 'A',
-      students: [
-        { id: 's1', name: 'Clara Vale', last: 'hoje', status: 'active', plan: 'Treino A · Pernas' },
-        { id: 's2', name: 'Lucas Vidal', last: 'ontem', status: 'active', plan: 'Treino B · Peito e ombros' },
-        { id: 's3', name: 'Ana Luz', last: 'há 5 dias', status: 'absent', plan: 'Treino A · Pernas' },
-        { id: 's4', name: 'Matheus Lira', last: 'há 7 dias', status: 'absent', plan: 'Treino C · Costas e braços' }
-      ],
-      exercises: {
-        A: [
-          { id: 'agachamento', name: 'Agachamento livre', prescription: '4 × 8 · descanso 90s', defaultLoad: 60, defaultReps: 8 },
-          { id: 'legpress', name: 'Leg press 45°', prescription: '3 × 12 · descanso 60s', defaultLoad: 120, defaultReps: 12 },
-          { id: 'elevacao', name: 'Elevação pélvica', prescription: '3 × 10 · descanso 60s', defaultLoad: 50, defaultReps: 10 }
-        ],
-        B: [
-          { id: 'supino', name: 'Supino reto', prescription: '4 × 8 · descanso 90s', defaultLoad: 44, defaultReps: 8 },
-          { id: 'inclinado', name: 'Crucifixo inclinado', prescription: '3 × 12 · descanso 60s', defaultLoad: 14, defaultReps: 12 },
-          { id: 'desenvolvimento', name: 'Desenvolvimento halteres', prescription: '3 × 10 · descanso 60s', defaultLoad: 16, defaultReps: 10 }
-        ]
-      },
-      prs: {
-        'Agachamento livre': 58,
-        'Leg press 45°': 112,
-        'Supino reto': 42
-      },
-      sets: [],
-      weights: [
-        { date: '08/12', kg: 73.2 },
-        { date: '15/12', kg: 72.8 },
-        { date: '22/12', kg: 72.6 }
-      ]
-    };
-  }
-
-  var acadState = createInitialAcadState();
-  var acadNavBtns = Array.prototype.slice.call(document.querySelectorAll('[data-acad-view]'));
-  var acadFilterBtns = Array.prototype.slice.call(document.querySelectorAll('[data-student-filter]'));
-  var acadDivisionBtns = Array.prototype.slice.call(document.querySelectorAll('[data-division]'));
-
-  function renderAcadView(view) {
-    acadState.view = view;
-    acadNavBtns.forEach(function (b) {
-      b.setAttribute('aria-pressed', b.getAttribute('data-acad-view') === view ? 'true' : 'false');
+  function updateAcadRouteButtons() {
+    acadRoleBtns.forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-acad-role') === acadState.role ? 'true' : 'false');
     });
-    document.getElementById('acad-view-trainer').hidden = view !== 'trainer';
-    document.getElementById('acad-view-workout').hidden = view !== 'workout';
-    document.getElementById('acad-view-progress').hidden = view !== 'progress';
-    if (view === 'trainer') renderStudents();
-    if (view === 'workout') renderExercises();
-    if (view === 'progress') renderProgress();
-  }
-
-  function renderStudents() {
-    var activeCount = acadState.students.filter(function (s) { return s.status === 'active'; }).length;
-    var absentCount = acadState.students.filter(function (s) { return s.status === 'absent'; }).length;
-    document.getElementById('acad-kpi-total').textContent = String(acadState.students.length);
-    document.getElementById('acad-kpi-active').textContent = String(activeCount);
-    document.getElementById('acad-kpi-absent').textContent = String(absentCount);
-
-    acadFilterBtns.forEach(function (b) {
-      b.setAttribute('aria-pressed', b.getAttribute('data-student-filter') === acadState.studentFilter ? 'true' : 'false');
+    if (acadRoutesTrainer) acadRoutesTrainer.hidden = acadState.role !== 'trainer';
+    if (acadRoutesStudent) acadRoutesStudent.hidden = acadState.role !== 'student';
+    acadSrcBtns.forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-acad-src') === acadState.src ? 'true' : 'false');
     });
-
-    var list = document.getElementById('acad-student-list');
-    list.innerHTML = '';
-    var rows = acadState.students.filter(function (s) {
-      return acadState.studentFilter === 'all' || s.status === acadState.studentFilter;
-    });
-
-    rows.forEach(function (st) {
-      var row = document.createElement('div');
-      row.className = 'acad-student-row';
-
-      var info = document.createElement('div');
-      var nm = document.createElement('strong');
-      nm.textContent = st.name;
-      var sm = document.createElement('small');
-      sm.textContent = 'Último treino: ' + st.last + (st.status === 'active' ? ' · Ativo(a)' : ' · Ausente');
-      info.appendChild(nm);
-      info.appendChild(sm);
-
-      var actions = document.createElement('div');
-      actions.className = 'acad-student-actions';
-
-      var select = document.createElement('select');
-      select.className = 'acad-student-select';
-      select.setAttribute('aria-label', 'Alterar ficha fictícia de ' + st.name);
-      PLANS.forEach(function (pl) {
-        var opt = document.createElement('option');
-        opt.value = pl;
-        opt.textContent = pl;
-        if (pl === st.plan) opt.selected = true;
-        select.appendChild(opt);
-      });
-      select.addEventListener('change', function () {
-        st.plan = select.value;
-        announce('Ficha de ' + st.name + ' atualizada localmente para ' + st.plan + '.');
-        renderStudents();
-      });
-
-      var badge = document.createElement('span');
-      badge.className = 'acad-badge' + (st.status === 'absent' ? ' is-warn' : '');
-      badge.textContent = st.status === 'absent' ? 'Atenção' : 'Em dia';
-
-      actions.appendChild(select);
-      actions.appendChild(badge);
-      row.appendChild(info);
-      row.appendChild(actions);
-      list.appendChild(row);
-    });
-  }
-
-  function renderExercises() {
-    acadDivisionBtns.forEach(function (b) {
-      b.setAttribute('aria-pressed', b.getAttribute('data-division') === acadState.division ? 'true' : 'false');
-    });
-    var list = document.getElementById('acad-exercise-list');
-    list.innerHTML = '';
-    var items = acadState.exercises[acadState.division];
-    items.forEach(function (ex) {
-      var card = document.createElement('div');
-      card.className = 'acad-ex-card';
-
-      var info = document.createElement('div');
-      info.className = 'acad-ex-info';
-      var title = document.createElement('strong');
-      title.textContent = ex.name;
-      var sub = document.createElement('span');
-      var prVal = acadState.prs[ex.name];
-      sub.textContent = ex.prescription + (prVal ? ' · PR fictício: ' + prVal + ' kg' : '');
-      info.appendChild(title);
-      info.appendChild(sub);
-
-      var form = document.createElement('form');
-      form.className = 'acad-ex-form';
-      form.innerHTML =
-        '<label>Carga <input type="number" name="load" min="1" max="500" step="1" value="' + ex.defaultLoad + '" aria-label="Carga em kg para ' + ex.name + '" required> kg</label>' +
-        '<label>Reps <input type="number" name="reps" min="1" max="100" step="1" value="' + ex.defaultReps + '" aria-label="Repetições para ' + ex.name + '" required></label>' +
-        '<button type="submit" class="btn-acad-primary">Registrar série</button>';
-
-      form.addEventListener('submit', function (ev) {
-        ev.preventDefault();
-        var load = Number(form.elements.load.value);
-        var reps = Number(form.elements.reps.value);
-        var isNewPr = !acadState.prs[ex.name] || load > acadState.prs[ex.name];
-        if (isNewPr) acadState.prs[ex.name] = load;
-        acadState.sets.unshift({
-          exercise: ex.name,
-          division: acadState.division,
-          load: load,
-          reps: reps,
-          isPr: isNewPr
-        });
-        updateWorkoutProgress();
-        renderExercises();
-        var msg = 'Série simulada registrada: ' + ex.name + ' — ' + load + ' kg × ' + reps + (isNewPr ? ' (novo recorde fictício!)' : '');
-        document.getElementById('acad-workout-feedback').textContent = msg;
-        announce(msg);
-      });
-
-      card.appendChild(info);
-      card.appendChild(form);
-      list.appendChild(card);
-    });
-    updateWorkoutProgress();
-  }
-
-  function updateWorkoutProgress() {
-    var count = acadState.sets.length;
-    var pct = Math.min(100, Math.round((count / 6) * 100));
-    document.getElementById('acad-progress-label').textContent =
-      count === 1 ? '1 série registrada nesta sessão (simulação)' : count + ' séries registradas nesta sessão (simulação)';
-    document.getElementById('acad-progress-fill').style.width = pct + '%';
-  }
-
-  function renderProgress() {
-    var prList = document.getElementById('acad-pr-list');
-    prList.innerHTML = '';
-    Object.keys(acadState.prs).forEach(function (name) {
-      var li = document.createElement('li');
-      li.innerHTML = '<span></span><strong></strong>';
-      li.querySelector('span').textContent = name;
-      li.querySelector('strong').textContent = acadState.prs[name] + ' kg';
-      prList.appendChild(li);
-    });
-
-    var hist = document.getElementById('acad-history-list');
-    hist.innerHTML = '';
-    if (!acadState.sets.length) {
-      var empty = document.createElement('li');
-      empty.textContent = 'Nenhuma série registrada nesta visita ainda. Vá em "Aluno · Treino" para simular.';
-      hist.appendChild(empty);
-    } else {
-      acadState.sets.forEach(function (s) {
-        var li = document.createElement('li');
-        var left = document.createElement('span');
-        left.textContent = 'Treino ' + s.division + ' · ' + s.exercise + (s.isPr ? ' (PR)' : '');
-        var right = document.createElement('strong');
-        right.textContent = s.load + ' kg × ' + s.reps;
-        li.appendChild(left);
-        li.appendChild(right);
-        hist.appendChild(li);
-      });
+    if (acadLaunchImg && !acadState.launched) {
+      acadLaunchImg.src = acadState.role === 'student'
+        ? '/assets/academiaapp/aluno-plano-de-treino.webp'
+        : '/assets/academiaapp/treinador-painel.webp';
     }
+  }
 
-    // Inline SVG chart for fictional body weight
-    var chart = document.getElementById('acad-chart');
-    var pts = acadState.weights;
-    var minW = Math.min.apply(null, pts.map(function (p) { return p.kg; })) - 0.5;
-    var maxW = Math.max.apply(null, pts.map(function (p) { return p.kg; })) + 0.5;
-    var w = 320, h = 92, pad = 16;
-    var coords = pts.map(function (p, i) {
-      var x = pts.length === 1 ? w / 2 : pad + (i / (pts.length - 1)) * (w - pad * 2);
-      var y = h - pad - ((p.kg - minW) / (maxW - minW || 1)) * (h - pad * 2);
-      return { x: x.toFixed(1), y: y.toFixed(1), label: p.kg + ' kg (' + p.date + ')' };
-    });
-    var poly = coords.map(function (c) { return c.x + ',' + c.y; }).join(' ');
-    var circles = coords.map(function (c) {
-      return '<circle cx="' + c.x + '" cy="' + c.y + '" r="3.5" fill="#6fc3f7"><title>' + c.label + '</title></circle>';
-    }).join('');
-    chart.innerHTML =
-      '<svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" height="92" role="img" aria-label="Evolução de peso fictício">' +
-      '<polyline fill="none" stroke="#6fc3f7" stroke-width="2" points="' + poly + '" />' +
-      circles +
-      '</svg>';
+  function mountAcadIframe(src, role) {
+    acadState.role = role || (src.indexOf('academia-student') !== -1 ? 'student' : 'trainer');
+    acadState.src = src;
+    acadState.launched = true;
+    updateAcadRouteButtons();
+    if (acadLaunchStage) acadLaunchStage.hidden = true;
+    if (acadIframeWrap) acadIframeWrap.hidden = false;
+    if (acadIframeSlot) {
+      acadIframeSlot.innerHTML = '';
+      var fr = document.createElement('iframe');
+      fr.src = src;
+      fr.title = acadState.role === 'student'
+        ? (currentLang === 'en' ? 'AcademiaApp Student App (Expo Web isolated demo)' : 'App do Aluno AcademiaApp (demo isolada Expo Web)')
+        : (currentLang === 'en' ? 'AcademiaApp Trainer Dashboard (Next.js isolated demo)' : 'Painel do Treinador AcademiaApp (demo isolada Next.js)');
+      fr.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-modals');
+      fr.setAttribute('referrerpolicy', 'same-origin');
+      fr.setAttribute('loading', 'eager');
+      acadIframeSlot.appendChild(fr);
+    }
+    announce(currentLang === 'en'
+      ? 'Loaded authentic ' + acadState.role + ' demo (isolated fictional data).'
+      : 'Demo autêntica (' + (acadState.role === 'student' ? 'Aluno' : 'Treinador') + ') carregada com dados fictícios isolados.');
+  }
+
+  function resetAcadDemo() {
+    try {
+      window.sessionStorage.removeItem('cerjo_academia_demo_v1');
+    } catch (e) {}
+    var activeFrame = acadIframeSlot ? acadIframeSlot.querySelector('iframe') : null;
+    if (activeFrame && activeFrame.contentWindow) {
+      try {
+        activeFrame.contentWindow.postMessage({ type: 'CERJO_DEMO_RESET' }, window.location.origin);
+      } catch (e) {}
+    }
+    acadState.role = 'trainer';
+    acadState.src = '/demos/academia-trainer/';
+    if (acadState.launched) {
+      setViewport('desktop');
+      mountAcadIframe('/demos/academia-trainer/', 'trainer');
+    } else {
+      updateAcadRouteButtons();
+    }
   }
 
   /* =========================================================================
@@ -1026,9 +881,7 @@
 
     demoResetBtn.addEventListener('click', function () {
       if (activeDemo === 'academia') {
-        acadState = createInitialAcadState();
-        document.getElementById('acad-workout-feedback').textContent = '';
-        renderAcadView('trainer');
+        resetAcadDemo();
       } else if (activeDemo === 'angel') {
         unmountAngelLive('');
         setViewport('desktop');
@@ -1057,31 +910,39 @@
       announce(angelCopy().resetMsg);
     });
 
-    acadNavBtns.forEach(function (btn) {
-      btn.addEventListener('click', function () { renderAcadView(btn.getAttribute('data-acad-view')); });
-    });
-    acadFilterBtns.forEach(function (btn) {
+    acadRoleBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
-        acadState.studentFilter = btn.getAttribute('data-student-filter');
-        renderStudents();
+        var role = btn.getAttribute('data-acad-role');
+        var nextSrc = role === 'student' ? '/demos/academia-student/' : '/demos/academia-trainer/';
+        acadState.role = role;
+        acadState.src = nextSrc;
+        if (role === 'student') setViewport('mobile');
+        else setViewport('desktop');
+        if (acadState.launched) mountAcadIframe(nextSrc, role);
+        else updateAcadRouteButtons();
       });
     });
-    acadDivisionBtns.forEach(function (btn) {
+    acadSrcBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
-        acadState.division = btn.getAttribute('data-division');
-        renderExercises();
+        var nextSrc = btn.getAttribute('data-acad-src');
+        var role = nextSrc.indexOf('academia-student') !== -1 ? 'student' : 'trainer';
+        if (role === 'student') setViewport('mobile');
+        else setViewport('desktop');
+        mountAcadIframe(nextSrc, role);
       });
     });
-
-    document.getElementById('acad-weight-form').addEventListener('submit', function (ev) {
-      ev.preventDefault();
-      var input = document.getElementById('acad-weight-input');
-      var kg = Number(input.value);
-      if (!kg) return;
-      acadState.weights.push({ date: 'Hoje', kg: kg });
-      renderProgress();
-      announce('Peso fictício registrado na simulação: ' + kg + ' kg.');
-    });
+    if (acadLaunchTrainerBtn) {
+      acadLaunchTrainerBtn.addEventListener('click', function () {
+        setViewport('desktop');
+        mountAcadIframe('/demos/academia-trainer/', 'trainer');
+      });
+    }
+    if (acadLaunchStudentBtn) {
+      acadLaunchStudentBtn.addEventListener('click', function () {
+        setViewport('mobile');
+        mountAcadIframe('/demos/academia-student/', 'student');
+      });
+    }
 
     angelSectionBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -1095,10 +956,8 @@
       else unmountAngelLive(angelCopy().localBack, 'idle');
     });
 
-    // Hydrate initial AcademiaApp state
-    renderStudents();
-    renderExercises();
-    renderProgress();
+    // Sync initial AcademiaApp role buttons (0 iframes loaded on page open)
+    updateAcadRouteButtons();
 
     // Bind & hydrate Pilot 3 (Livro Vermelho)
     rpgNavBtns.forEach(function (b) {

@@ -58,7 +58,7 @@
       "category": "Pesquisa acadêmica experimental",
       "stage": "Experimental · offline sintético",
       "caseRoute": "/projetos/padua-floodsim",
-      "demoStatus": "upcoming",
+      "demoStatus": "live",
       "summary": "Estudo acadêmico de visualização hidrológica do Rio Pomba com geometrias e séries sintéticas offline.",
       "requiredDisclaimer": "Projeto experimental em desenvolvimento. Simulação com dados fictícios, sem valor de previsão oficial.",
       "privacySummary": "6 capturas aprovadas com aviso científico obrigatório em todas as visualizações.",

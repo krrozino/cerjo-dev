@@ -1,0 +1,38 @@
+1:"$Sreact.fragment"
+2:"static/chunks/422-320d9bb6da0f4e8c.js"
+3:"static/chunks/130-d6f2696a9490da65.js"
+4:"static/chunks/293-d91a05b7c070c180.js"
+5:"static/chunks/app/layout-22c039f65db95118.js"
+6:I[7293,["422","$2","130","$3","293","$4","177","$5"],"AuthProvider"]
+7:"TrainerSwrProvider"
+8:I[1674,["422","$2","130","$3","293","$4","177","$5"],"$7"]
+9:I[5620,[],""]
+a:"static/chunks/app/error-b259818510a27264.js"
+b:I[477,["39","$a"],"default"]
+c:I[7746,[],""]
+10:I[993,[],"ClientPageRoot"]
+11:"static/chunks/159-28b3e85e8128cd28.js"
+12:"static/chunks/60-ae280b8c24152aa0.js"
+13:"static/chunks/356-0afcc5a6e9c49b77.js"
+14:"static/chunks/app/exercises/page-6cc28dd56f6898c8.js"
+15:I[7776,["422","$2","159","$11","60","$12","356","$13","293","$4","142","$14"],"default"]
+18:I[638,[],"OutletBoundary"]
+19:"$Sreact.suspense"
+1b:"ViewportBoundary"
+1c:I[638,[],"$1b"]
+1e:"MetadataBoundary"
+1f:I[638,[],"$1e"]
+21:"static/chunks/app/global-error-3c1a023b7b2d210a.js"
+22:I[257,["219","$21"],"default"]
+:HL["/demos/academia-trainer/_next/static/css/b4587969be1dfa31.css","style"]
+e:X
+f:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","$L10",null,{"Component":"$15","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@16","$@17"]}}],null,["$","$L18",null,{"children":["$","$19",null,{"name":"Next.MetadataOutlet","children":"$@1a"}]}]]}],"p":false,"v":null}}]]
+d:[["children",{"s":"exercises","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L9",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$Lc",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$e"},"c":"$Qf"}]]
+0:{"P":null,"c":["","exercises",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/demos/academia-trainer/_next/static/css/b4587969be1dfa31.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"pt-BR","className":"__variable_f7bf4f __variable_de938d h-full antialiased","children":["$","body",null,{"className":"min-h-full flex flex-col","children":[null,["$","$L6",null,{"children":["$","$L8",null,{"children":["$","$L9",null,{"parallelRouterKey":"children","error":"$b","errorStyles":[],"errorScripts":null,"template":["$","$Lc",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}],["$","div",null,{"style":{"position":"fixed","bottom":10,"right":10,"zIndex":9999,"padding":"4px 10px","borderRadius":999,"background":"rgba(18,18,18,0.88)","border":"1px solid rgba(255,255,255,0.16)","color":"#e5e7eb","fontSize":11,"fontWeight":600,"pointerEvents":"none"},"children":"Modo Demo · Dados Fictícios"}]]}]}]]}],"p":false,"v":null},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1c",null,{"children":"$L1d"}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$19",null,{"name":"Next.Metadata","children":"$L20"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$22",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"Nz8jxqxHNZHmsX55AJt2s"}
+e:C
+16:{}
+17:"$f:0:1:d:r:props:children:0:props:serverProvidedParams:params"
+1d:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+23:I[3524,[],"IconMark"]
+1a:null
+20:[["$","title","0",{"children":"Academia Horizonte (Demo) — Treinador"}],["$","meta","1",{"name":"description","content":"Plataforma de gestão de treinos personalizados"}],["$","link","2",{"rel":"icon","href":"/demos/academia-trainer/logo_demo.svg"}],["$","link","3",{"rel":"apple-touch-icon","href":"/demos/academia-trainer/logo_demo.svg"}],["$","$L23","4",{}]]

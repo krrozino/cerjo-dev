@@ -166,95 +166,53 @@
           <div class="demo-stage-bg">
             <div class="demo-viewport-frame" id="demo-viewport-frame" data-viewport="desktop">
 
-              <!-- PILOTO 1: AcademiaApp -->
-              <div class="demo-panel demo-academia" id="demo-panel-academia" role="tabpanel" aria-labelledby="demo-tab-academia">
+              <!-- PILOTO 1: AcademiaApp (Aplicativos Originais Isolados) -->
+              <div class="demo-panel demo-academia demo-academia--authentic" id="demo-panel-academia" role="tabpanel" aria-labelledby="demo-tab-academia">
                 <div class="acad-topbar">
                   <div class="acad-brand">
-                    <strong>AcademiaApp Demo</strong>
-                    <span>Simulação local · sem Firebase</span>
+                    <strong>AcademiaApp · Demo Autêntica</strong>
+                    <span data-i18n="acad.authSub">Next.js 16 + Expo 54 (RNW) originais · build isolado sem Firebase</span>
                   </div>
-                  <nav class="acad-nav" aria-label="Navegação da demonstração do AcademiaApp">
-                    <button type="button" class="acad-nav-btn" data-acad-view="trainer" aria-pressed="true">Treinador · Painel</button>
-                    <button type="button" class="acad-nav-btn" data-acad-view="workout" aria-pressed="false">Aluno · Treino</button>
-                    <button type="button" class="acad-nav-btn" data-acad-view="progress" aria-pressed="false">Aluno · Evolução</button>
-                  </nav>
-                </div>
-
-                <!-- View: Treinador -->
-                <div class="acad-view" id="acad-view-trainer">
-                  <div class="acad-kpis">
-                    <div class="acad-kpi"><span>Alunos fictícios</span><strong id="acad-kpi-total">4</strong></div>
-                    <div class="acad-kpi"><span>Ativos esta semana</span><strong id="acad-kpi-active">2</strong></div>
-                    <div class="acad-kpi"><span>Ausentes (+4 dias)</span><strong id="acad-kpi-absent">2</strong></div>
-                  </div>
-                  <div class="acad-filter-bar" role="group" aria-label="Filtrar alunos fictícios">
-                    <button type="button" class="acad-chip" data-student-filter="all" aria-pressed="true">Todos</button>
-                    <button type="button" class="acad-chip" data-student-filter="active" aria-pressed="false">Ativos</button>
-                    <button type="button" class="acad-chip" data-student-filter="absent" aria-pressed="false">Ausentes (+4 dias)</button>
-                  </div>
-                  <div class="acad-student-list" id="acad-student-list">
-                    <div class="acad-student-row">
-                      <div><strong>Clara Vale</strong><small>Último treino: hoje · Ativa</small></div>
-                      <span class="acad-badge">Treino A · Pernas</span>
-                    </div>
-                    <div class="acad-student-row">
-                      <div><strong>Lucas Vidal</strong><small>Último treino: ontem · Ativo</small></div>
-                      <span class="acad-badge">Treino B · Peito e ombros</span>
-                    </div>
-                    <div class="acad-student-row">
-                      <div><strong>Ana Luz</strong><small>Último treino: há 5 dias · Ausente</small></div>
-                      <span class="acad-badge is-warn">Treino A · Pernas</span>
-                    </div>
-                    <div class="acad-student-row">
-                      <div><strong>Matheus Lira</strong><small>Último treino: há 7 dias · Ausente</small></div>
-                      <span class="acad-badge is-warn">Treino C · Costas e braços</span>
-                    </div>
+                  <div class="acad-auth-controls" role="group" aria-label="Escolher aplicativo e rota do AcademiaApp">
+                    <button type="button" class="acad-nav-btn" data-acad-role="trainer" aria-pressed="true" data-i18n="acad.roleTrainer">Treinador (Next.js)</button>
+                    <button type="button" class="acad-nav-btn" data-acad-role="student" aria-pressed="false" data-i18n="acad.roleStudent">Aluno (Expo Web)</button>
                   </div>
                 </div>
 
-                <!-- View: Aluno · Treino -->
-                <div class="acad-view" id="acad-view-workout" hidden>
-                  <div class="acad-workout-head">
-                    <div>
-                      <h3>Sessão simulada</h3>
-                      <p>Ajuste carga e repetições para registrar uma série em memória.</p>
-                    </div>
-                    <div class="acad-divisions" role="group" aria-label="Escolher divisão de treino">
-                      <button type="button" class="acad-chip" data-division="A" aria-pressed="true">Treino A · Pernas</button>
-                      <button type="button" class="acad-chip" data-division="B" aria-pressed="false">Treino B · Peito e ombros</button>
-                    </div>
+                <div class="acad-route-bar" id="acad-route-bar">
+                  <div class="acad-route-group" id="acad-routes-trainer" role="group" aria-label="Atalhos do painel do treinador">
+                    <button type="button" class="acad-chip" data-acad-src="/demos/academia-trainer/" aria-pressed="true">Painel</button>
+                    <button type="button" class="acad-chip" data-acad-src="/demos/academia-trainer/students/" aria-pressed="false">Alunos</button>
+                    <button type="button" class="acad-chip" data-acad-src="/demos/academia-trainer/exercises/" aria-pressed="false">Exercícios</button>
+                    <button type="button" class="acad-chip" data-acad-src="/demos/academia-trainer/templates/" aria-pressed="false">Templates</button>
                   </div>
-                  <div class="acad-progress-wrap">
-                    <span id="acad-progress-label">0 séries registradas nesta sessão</span>
-                    <div class="acad-progress-track"><div class="acad-progress-fill" id="acad-progress-fill" style="width:0%"></div></div>
+                  <div class="acad-route-group" id="acad-routes-student" role="group" aria-label="Atalhos do app do aluno" hidden>
+                    <button type="button" class="acad-chip" data-acad-src="/demos/academia-student/" aria-pressed="true">Início / Ficha</button>
+                    <button type="button" class="acad-chip" data-acad-src="/demos/academia-student/explore" aria-pressed="false">Recordes (PR)</button>
+                    <button type="button" class="acad-chip" data-acad-src="/demos/academia-student/progress" aria-pressed="false">Evolução</button>
                   </div>
-                  <div class="acad-exercise-list" id="acad-exercise-list"></div>
-                  <p class="acad-feedback" id="acad-workout-feedback" aria-live="polite"></p>
+                  <span class="acad-auth-pill" id="acad-auth-status" data-i18n="acad.pill">0 chamadas externas · sessão reiniciável</span>
                 </div>
 
-                <!-- View: Aluno · Evolução -->
-                <div class="acad-view" id="acad-view-progress" hidden>
-                  <div class="acad-progress-grid">
-                    <div class="acad-card">
-                      <h3>Recordes pessoais (sessão)</h3>
-                      <ul class="acad-pr-list" id="acad-pr-list"></ul>
-                    </div>
-                    <div class="acad-card">
-                      <h3>Registro de peso fictício</h3>
-                      <form class="acad-weight-form" id="acad-weight-form">
-                        <label for="acad-weight-input">Peso (kg)</label>
-                        <div class="acad-weight-row">
-                          <input id="acad-weight-input" type="number" step="0.1" min="30" max="250" value="72.4" required>
-                          <button type="submit" class="btn-acad-primary">Registrar peso</button>
-                        </div>
-                      </form>
-                      <div class="acad-chart" id="acad-chart" aria-label="Gráfico simples de evolução de peso fictício"></div>
+                <!-- Stage inicial sob demanda (0 iframes e 0 bundles JS na abertura da página) -->
+                <div class="acad-launch-stage" id="acad-launch-stage">
+                  <div class="acad-launch-copy">
+                    <span class="acad-launch-kicker" data-i18n="acad.launchKicker">Build estático real · sem simulação genérica</span>
+                    <h3 data-i18n="acad.launchTitle">Execute as interfaces originais do AcademiaApp no navegador</h3>
+                    <p data-i18n="acad.launchDesc">Estes previews carregam sob demanda os componentes originais de <strong>web-trainer</strong> (Next.js 16 + Tailwind 4 + Lucide) e <strong>mobile-student</strong> (Expo 54 + React Native Web + Gifted Charts). Em tempo de build, Firebase e Sentry foram substituídos por adapters em memória com dados 100% fictícios.</p>
+                    <div class="acad-launch-actions">
+                      <button type="button" class="btn-acad-primary" id="acad-launch-trainer" data-i18n="acad.launchTrainer">Iniciar Treinador (Next.js)</button>
+                      <button type="button" class="acad-nav-btn" id="acad-launch-student" data-i18n="acad.launchStudent">Iniciar Aluno (Expo Web)</button>
                     </div>
                   </div>
-                  <div class="acad-card">
-                    <h3>Histórico registrado nesta visita</h3>
-                    <ul class="acad-history-list" id="acad-history-list"></ul>
+                  <div class="acad-launch-preview">
+                    <img id="acad-launch-img" src="/assets/academiaapp/treinador-painel.webp" alt="Prévia do painel original do treinador no AcademiaApp com dados fictícios" width="1280" height="960" loading="lazy" decoding="async">
                   </div>
+                </div>
+
+                <!-- Frame real responsivo (montado apenas ao clicar em iniciar) -->
+                <div class="acad-iframe-wrap" id="acad-iframe-wrap" hidden>
+                  <div class="acad-iframe-slot" id="acad-iframe-slot"></div>
                 </div>
               </div>
 

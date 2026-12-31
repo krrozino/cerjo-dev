@@ -1,0 +1,3 @@
+:HL["/demos/academia-trainer/_next/static/css/b4587969be1dfa31.css","style"]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"Nz8jxqxHNZHmsX55AJt2s","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
