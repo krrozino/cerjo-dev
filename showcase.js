@@ -43,6 +43,7 @@
     'nav.home': 'Home',
     'nav.demos': 'Demos',
     'nav.gallery': 'Gallery',
+    'nav.about': 'About',
     'nav.curation': 'Curation',
     'nav.contact': 'Contact',
     'hero.kicker': 'Cerjo Showcase · curated archive & pilot demos',

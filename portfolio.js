@@ -407,7 +407,19 @@
   var currentStage = 'all';
   var currentLang = 'pt';
 
+  var catalogGrid = document.getElementById('catalog-grid');
+  var sortBtns = Array.prototype.slice.call(document.querySelectorAll('[data-sort-mode]'));
+  var currentSort = 'area';
+
   function updateCatalog() {
+    var sorted = catalogCards.slice().sort(function (a, b) {
+      if (currentSort === 'desc') return (b.getAttribute('data-date') || '').localeCompare(a.getAttribute('data-date') || '');
+      if (currentSort === 'asc') return (a.getAttribute('data-date') || '').localeCompare(b.getAttribute('data-date') || '');
+      return Number(a.getAttribute('data-order') || 0) - Number(b.getAttribute('data-order') || 0);
+    });
+    if (catalogGrid) {
+      sorted.forEach(function (card) { catalogGrid.appendChild(card); });
+    }
     var shown = 0;
     catalogCards.forEach(function (card) {
       var areaOk = currentArea === 'all' || card.getAttribute('data-area') === currentArea;
@@ -423,6 +435,14 @@
     }
     if (catalogEmpty) catalogEmpty.hidden = shown > 0;
   }
+
+  sortBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      currentSort = btn.getAttribute('data-sort-mode');
+      sortBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      updateCatalog();
+    });
+  });
 
   areaBtns.forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -762,11 +782,11 @@
     'skip': 'Skip to content',
     'nav.projects': 'Projects',
     'nav.showcase': 'Showcase',
+    'nav.about': 'About',
     'nav.experience': 'Experience',
-    'nav.education': 'Education',
     'nav.articles': 'Articles',
     'nav.contact': 'Contact',
-    'hero.identity': 'Sérgio Izaque, software developer',
+    'hero.identity': 'Sérgio Izaque · Santo Antônio de Pádua — RJ',
     'hero.titleLead': 'Software built to solve',
     'hero.titleAnchor': 'real routines.',
     'hero.lead': 'I build web systems, mobile apps, and automation tools grounded in real problems — from daily gym operations to flood research along the Pomba River.',
@@ -810,6 +830,10 @@
     'stage.experimental': 'Experimental (2)',
     'stage.desenvolvimento': 'In development (5)',
     'stage.futuro': 'Future proposals (2)',
+    'sort.label': 'Order:',
+    'sort.area': 'By area',
+    'sort.newest': 'Newest first',
+    'sort.oldest': 'Oldest first',
     'stage.badge.producao': 'In production',
     'stage.badge.experimental': 'Experimental',
     'stage.badge.desenvolvimento': 'In development',
@@ -875,29 +899,22 @@
     'arch.fut.desc': 'Concept studies or collaborative Sprint 0 initiatives not yet delivered as operational software.',
     'arch.fut.count': '2 initiatives',
     'arch.note': 'The former <strong>DevBoard</strong> evolved into the private internal product <strong>Cerjo Control Center</strong> (v1.0.1). Private repositories are listed without internal metrics or credentials. Other public contributions are on <a href="https://github.com/krrozino" target="_blank" rel="noopener noreferrer">GitHub</a>.',
-    'exp.kicker': 'Verifiable track record',
-    'exp.title': 'Professional experience and engineering tracks',
-    'exp.desc': 'Timeline composed strictly from verifiable deliveries, research, and repositories. Undisclosed private affiliations are not listed.',
-    'exp.t1.date': 'Current',
+    'exp.kicker': 'Experience & credibility',
+    'exp.title': 'Professional experience',
+    'exp.desc': 'Formal work in technology education and independent software development. Explore the full timeline, education, awards, and skills at /sobre.',
+    'exp.mPeriod': 'Feb 2026 — present',
+    'exp.cPeriod': 'Aug 2026 — present',
     'exp.t1.tag': 'Independent',
-    'exp.t1.title': 'Independent Software Development — cerjo.dev',
-    'exp.t1.desc': 'Design, implementation, and maintenance of web/mobile products (AcademiaApp, Alquimia Clube v1.0.2, NutriApp, EloDo), internal product (Cerjo Control Center v1.0.1, evolved from DevBoard), personal PWA (STEEL v1.0.0), client landing pages (Mães que Oram, Make Me Angel), and Windows automation (WinLab).',
-    'exp.tMicro.date': 'Dates TBD',
+    'exp.t1.title': 'Software / Web Developer — cerjo.dev',
+    'exp.t1.desc': 'Web and mobile applications, commercial solutions, requirements gathering, authentication, databases, integrations, automation, testing, version control, deployment, and maintenance.',
     'exp.tMicro.tag': 'Education',
-    'exp.tMicro.title': 'Educator & Intern — Microlins',
-    'exp.tMicro.desc': 'Confirmed role in technology teaching and educational support in a lab environment. Exact dates, location, and detailed scope will be added upon final confirmation.',
-    'exp.tMicro.stack': 'Technology teaching · Educational & lab support',
-    'exp.t2.tag': 'Research',
-    'exp.t2.title': 'Applied Geoinformation Research — Pádua FloodSim',
-    'exp.t2.desc': 'Academic V1 visualizing official Brazilian Geological Survey (SGB) flood extents along the Pomba River, methodology documentation, validation protocol, and Zenodo DOI release.',
-    'exp.t3.date': 'Ongoing',
-    'exp.t3.tag': 'Academic',
-    'exp.t3.title': 'Academic and Collaborative Projects — UFF / PaduaDevs',
-    'exp.t3.desc': 'Building StageTrack for supervised internship records and contributing to the Sprint 0 architecture of EduGrid for school schedule optimization.',
-    'exp.t4.date': 'Continuous',
-    'exp.t4.tag': 'Independent',
-    'exp.t4.title': 'Engineering, Education & Personal Initiatives',
-    'exp.t4.desc': 'Ongoing evolution of the internal Cerjo Media Studio tool (v0.1.0), Sports Motion Analyzer (experimental CV), Taekwondo para Todos (public encyclopedia), Injorn Web, and O Livro Vermelho.',
+    'exp.tMicro.title': 'Technology Educator & IT Intern — Microlins',
+    'exp.tMicro.desc': 'First formal role in Santo Antônio de Pádua/RJ (started Feb 23, 2026): hands-on IT teaching, workshops, lab support, pedagogical routines, Excel/Google Sheets, and programming/AI support.',
+    'bridge.kicker': 'Education & honors',
+    'bridge.text': '<strong>UFF — INFES</strong> (B.Ed. in Computing, 2023 — in progress) · <strong>FAETEC</strong> (IT Technician, 2022–2023) · <strong>OBA</strong> (4 medals), <strong>MOBFOG</strong> (2 medals), <strong>ONLENT</strong> (1st place), and <strong>Youth Councilor</strong>.',
+    'bridge.ctaAbout': 'Full trajectory (/sobre)',
+    'bridge.ctaCv': 'Resume PT (PDF)',
+    'bridge.ctaEn': 'Resume EN (PDF)',
     'edu.kicker': 'Academic background',
     'edu.title': 'Grounded in computing, education, and applied engineering',
     'edu.status': 'In progress',

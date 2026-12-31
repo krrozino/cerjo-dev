@@ -1390,6 +1390,67 @@ html[data-theme="dark"] .plate-caption:not(.plate-caption-dark) {
   border-color: var(--signal);
 }
 
+.filter-bar--sort {
+  align-items: center;
+}
+
+.sort-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-right: 4px;
+}
+
+.filter-btn.is-sort[aria-pressed="true"] {
+  background: var(--river);
+  color: #ffffff;
+  border-color: var(--river);
+}
+
+html[data-theme="dark"] .filter-btn.is-sort[aria-pressed="true"] {
+  color: #0a1117;
+}
+
+.card-date {
+  display: block;
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.about-bridge {
+  margin-top: 32px;
+  padding: 24px 28px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 28px;
+}
+
+.about-bridge-text {
+  margin: 4px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-muted);
+  max-width: 62ch;
+}
+
+.about-bridge-text strong {
+  color: var(--ink);
+}
+
+.about-bridge-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 html[data-theme="dark"] .filter-btn.is-stage[aria-pressed="true"] {
   color: #0a1117;
 }

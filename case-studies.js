@@ -60,6 +60,7 @@
     'nav.home': 'Home',
     'nav.projects': 'Projects',
     'nav.showcase': 'Showcase',
+    'nav.about': 'About',
     'nav.contact': 'Contact',
     'bc.home': 'Home',
     'bc.projects': 'Projects',
