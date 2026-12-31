@@ -103,7 +103,8 @@
     'lb.prev': 'Previous',
     'lb.next': 'Next',
     'lb.zoom': 'Zoom (1:1)',
-    'lb.close': 'Close'
+    'lb.close': 'Close',
+    'angel.openOrig': 'Open original'
   };
   var scI18nNodes = Array.prototype.slice.call(document.querySelectorAll('[data-i18n]'));
   var scPtSnap = {};
@@ -153,6 +154,21 @@
       demoBadge.textContent = currentLang === 'en'
         ? DEMO_BADGES_EN[activeDemo]
         : DEMO_CATALOG[activeDemo].badge;
+    }
+    if (typeof demoExpandBtn !== 'undefined' && demoExpandBtn && typeof demoShell !== 'undefined' && demoShell) {
+      var isExp = demoShell.classList.contains('is-expanded');
+      demoExpandBtn.textContent = currentLang === 'en' ? (isExp ? 'Collapse' : 'Expand') : (isExp ? 'Recolher' : 'Expandir');
+    }
+    if (typeof angelToggleLive !== 'undefined' && angelToggleLive && typeof angelState !== 'undefined') {
+      var ac = angelCopy();
+      angelToggleLive.textContent = angelState.mode === 'live' ? ac.backBtn : ac.loadBtn;
+      if (angelState.mode === 'live') {
+        angelLiveStatus.textContent = angelState.statusKey === 'requested' ? ac.requested : ac.loading;
+        var liveFrame = angelIframeSlot ? angelIframeSlot.querySelector('iframe') : null;
+        if (liveFrame) liveFrame.title = ac.iframeTitle;
+      } else if (angelState.statusKey === 'blocked' || angelState.statusKey === 'error' || angelState.statusKey === 'timeout') {
+        angelCaption.textContent = ac[angelState.statusKey];
+      }
     }
     if (typeof galleryState !== 'undefined' && galleryState.manifest) {
       renderGallery();
@@ -224,7 +240,7 @@
   function setExpanded(expand) {
     demoShell.classList.toggle('is-expanded', expand);
     demoExpandBtn.setAttribute('aria-expanded', expand ? 'true' : 'false');
-    demoExpandBtn.textContent = expand ? 'Recolher' : 'Expandir';
+    demoExpandBtn.textContent = currentLang === 'en' ? (expand ? 'Collapse' : 'Expand') : (expand ? 'Recolher' : 'Expandir');
     document.body.style.overflow = expand ? 'hidden' : '';
     if (expand) {
       lastExpandedFocus = document.activeElement;
@@ -503,7 +519,36 @@
    * 3. Pilot 2 — Make Me Angel Local Preview + On-Demand Live Iframe Fallback
    * ========================================================================= */
   var ANGEL_URL = 'https://landing-page-angelica-preview.vercel.app/';
-  var angelState = { section: 'inicio', mode: 'local', embedTimer: null };
+  var angelState = { section: 'inicio', mode: 'local', embedTimer: null, cspHandler: null, statusKey: 'idle', blocked: false };
+
+  function angelCopy() {
+    if (currentLang === 'en') {
+      return {
+        loadBtn: 'Load live preview',
+        backBtn: 'Back to local preview',
+        loading: 'Loading external live preview (' + ANGEL_URL + ')…',
+        requested: 'External preview requested on demand. If the page does not appear below (due to browser or origin restrictions), use "Back to local preview" or "Open original".',
+        blocked: 'External embedding was blocked by security policy or origin restrictions. Returned to local fallback; use "Open original" if needed.',
+        error: 'Could not embed the external preview. Returned to local fallback.',
+        timeout: 'Timed out loading the external preview. Returned to the navigable local preview.',
+        localBack: 'Local preview restored.',
+        resetMsg: 'Demo reset to initial state.',
+        iframeTitle: 'Live preview of the Make Me Angel landing page'
+      };
+    }
+    return {
+      loadBtn: 'Carregar preview ao vivo',
+      backBtn: 'Voltar ao preview local',
+      loading: 'Carregando preview ao vivo externo (' + ANGEL_URL + ')…',
+      requested: 'Preview externo solicitado sob demanda. Se a página não aparecer abaixo (por bloqueio do navegador ou da origem), use "Voltar ao preview local" ou "Abrir original".',
+      blocked: 'Incorporação externa bloqueada pela política de segurança ou pela origem. Retornado ao fallback local; use "Abrir original" se desejar.',
+      error: 'Não foi possível incorporar o preview externo. Retornado ao fallback local.',
+      timeout: 'Tempo limite ao carregar o preview externo. Retornado ao preview local navegável.',
+      localBack: 'Preview local reativado.',
+      resetMsg: 'Demonstração reiniciada para o estado inicial.',
+      iframeTitle: 'Preview ao vivo da landing page Make Me Angel'
+    };
+  }
   var angelImg = document.getElementById('angel-preview-img');
   var angelStage = document.getElementById('angel-image-stage');
   var angelFaq = document.getElementById('angel-faq-box');
@@ -561,53 +606,94 @@
     angelCaption.textContent = entry.caption;
   }
 
-  function unmountAngelLive(message) {
+  function unmountAngelLive(message, statusKey) {
     if (angelState.embedTimer) {
       clearTimeout(angelState.embedTimer);
       angelState.embedTimer = null;
     }
+    if (angelState.cspHandler) {
+      document.removeEventListener('securitypolicyviolation', angelState.cspHandler);
+      angelState.cspHandler = null;
+    }
+    var ac = angelCopy();
     angelState.mode = 'local';
+    angelState.statusKey = statusKey || 'idle';
     angelIframeSlot.innerHTML = '';
     angelLiveWrap.hidden = true;
     angelLocalView.hidden = false;
     angelToggleLive.setAttribute('data-mode', 'local');
-    angelToggleLive.textContent = 'Carregar preview ao vivo';
+    angelToggleLive.textContent = ac.loadBtn;
+    if (message && (statusKey === 'blocked' || statusKey === 'error' || statusKey === 'timeout')) {
+      angelCaption.textContent = message;
+    }
     if (message) announce(message);
   }
 
   function mountAngelLive() {
+    if (angelState.embedTimer) {
+      clearTimeout(angelState.embedTimer);
+      angelState.embedTimer = null;
+    }
+    if (angelState.cspHandler) {
+      document.removeEventListener('securitypolicyviolation', angelState.cspHandler);
+      angelState.cspHandler = null;
+    }
+    var ac = angelCopy();
+    angelState.blocked = false;
     angelState.mode = 'live';
+    angelState.statusKey = 'loading';
     angelLocalView.hidden = true;
     angelLiveWrap.hidden = false;
     angelToggleLive.setAttribute('data-mode', 'live');
-    angelToggleLive.textContent = 'Voltar ao preview local';
-    angelLiveStatus.textContent = 'Carregando preview ao vivo externo (' + ANGEL_URL + ')…';
+    angelToggleLive.textContent = ac.backBtn;
+    angelLiveStatus.textContent = ac.loading;
+
+    angelState.cspHandler = function (ev) {
+      var eff = ev.effectiveDirective || '';
+      var viol = ev.violatedDirective || '';
+      if ((eff === 'frame-src' || viol.indexOf('frame-src') === 0) && angelState.mode === 'live') {
+        angelState.blocked = true;
+        unmountAngelLive(angelCopy().blocked, 'blocked');
+      }
+    };
+    document.addEventListener('securitypolicyviolation', angelState.cspHandler);
 
     var iframe = document.createElement('iframe');
     iframe.src = ANGEL_URL;
-    iframe.title = 'Preview ao vivo da landing page Make Me Angel';
+    iframe.title = ac.iframeTitle;
     iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin');
-    iframe.setAttribute('loading', 'lazy');
+    iframe.setAttribute('loading', 'eager');
     iframe.setAttribute('referrerpolicy', 'no-referrer');
 
-    var loaded = false;
+    var settled = false;
     iframe.addEventListener('load', function () {
-      loaded = true;
-      if (angelState.embedTimer) clearTimeout(angelState.embedTimer);
-      angelLiveStatus.textContent = 'Preview ao vivo carregado (incorporação externa sob demanda). Se preferir, use "Voltar ao preview local".';
+      if (angelState.blocked || angelState.mode !== 'live') return;
+      try {
+        if (iframe.contentDocument && iframe.contentDocument.URL === 'about:blank') return;
+      } catch (e) {}
+      settled = true;
+      if (angelState.embedTimer) {
+        clearTimeout(angelState.embedTimer);
+        angelState.embedTimer = null;
+      }
+      angelState.statusKey = 'requested';
+      angelLiveStatus.textContent = angelCopy().requested;
     });
     iframe.addEventListener('error', function () {
-      unmountAngelLive('Não foi possível incorporar o preview externo. Retornado ao fallback local.');
+      if (angelState.mode !== 'live') return;
+      angelState.blocked = true;
+      unmountAngelLive(angelCopy().error, 'error');
     });
 
     angelIframeSlot.innerHTML = '';
     angelIframeSlot.appendChild(iframe);
 
+    var timeoutMs = Number(angelToggleLive.getAttribute('data-embed-timeout')) || 8000;
     angelState.embedTimer = setTimeout(function () {
-      if (!loaded) {
-        unmountAngelLive('Tempo limite ao carregar o preview externo. Retornado ao preview local navegável.');
+      if (!settled && angelState.mode === 'live') {
+        unmountAngelLive(angelCopy().timeout, 'timeout');
       }
-    }, 8000);
+    }, timeoutMs);
   }
 
   /* =========================================================================
@@ -968,7 +1054,7 @@
         wlState = { preset: 'iniciante', policies: Object.assign({}, WL_PRESETS.iniciante) };
         renderWinLab();
       }
-      announce('Demonstração reiniciada para o estado inicial.');
+      announce(angelCopy().resetMsg);
     });
 
     acadNavBtns.forEach(function (btn) {
@@ -1006,7 +1092,7 @@
 
     angelToggleLive.addEventListener('click', function () {
       if (angelState.mode === 'local') mountAngelLive();
-      else unmountAngelLive('Preview local reativado.');
+      else unmountAngelLive(angelCopy().localBack, 'idle');
     });
 
     // Hydrate initial AcademiaApp state
