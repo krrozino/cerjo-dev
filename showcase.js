@@ -237,7 +237,7 @@
   function switchDemo(id, focusTab) {
     if (!DEMO_CATALOG[id]) return;
     activeDemo = id;
-    demoBadge.textContent = DEMO_CATALOG[id].badge;
+    demoBadge.textContent = currentLang === 'en' ? DEMO_BADGES_EN[id] : DEMO_CATALOG[id].badge;
     demoTabs.forEach(function (t) {
       var sel = t.getAttribute('data-demo') === id;
       t.setAttribute('aria-selected', sel ? 'true' : 'false');
