@@ -1,0 +1,27 @@
+# Licenças das Fontes Self-Hosted (`assets/fonts/`)
+
+Ambas as famílias tipográficas hospedadas localmente neste repositório são distribuídas sob a **SIL Open Font License, Version 1.1 (OFL-1.1)**, que permite uso comercial e não comercial, cópia e redistribuição (inclusive self-hosting em sites estáticos) sem custos nem dependência de CDN externa.
+
+---
+
+## 1. Bricolage Grotesque (`bricolage-grotesque-latin.woff2`)
+- **Autoria:** Atelier Anchor / Mathieu Triay
+- **Origem:** Google Fonts (`Bricolage Grotesque` v10, subset `latin`, pesos variáveis 700–800)
+- **Licença:** SIL Open Font License 1.1 — https://github.com/ateliertriay/bricolage/blob/main/OFL.txt
+
+## 2. Source Sans 3 (`source-sans-3-latin.woff2`)
+- **Autoria:** Adobe / Paul D. Hunt
+- **Origem:** Google Fonts (`Source Sans 3` v20, subset `latin`, pesos variáveis 400–700)
+- **Licença:** SIL Open Font License 1.1 — https://github.com/adobe-fonts/source-sans/blob/release/LICENSE.md
+
+---
+
+## Resumo da SIL Open Font License 1.1
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of the Font Software, to use, study, copy, merge, embed, modify, redistribute, and sell modified and unmodified copies of the Font Software, subject to the following conditions:
+1. Neither the Font Software nor any of its individual components, in Original or Modified Versions, may be sold by itself.
+2. Original or Modified Versions of the Font Software may be bundled, redistributed and/or sold with any software, provided that each copy contains the above copyright notice and this license.
+3. No Modified Version of the Font Software may use the Reserved Font Name(s) unless explicit written permission is granted by the corresponding Copyright Holder.
+4. The Font Software is provided "AS IS", without warranty of any kind, express or implied.
+
+Texto integral oficial: https://openfontlicense.org/open-font-license-official-text/

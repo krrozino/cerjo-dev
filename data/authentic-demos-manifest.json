@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "mission": "02.10",
+  "generatedAt": "2026-12-31",
+  "branch": "preview/cerjo-authentic-showcase-rc4",
+  "baseCommit": "627a8185bf36753303e38bf042d19d93863cd9b7",
+  "policy": {
+    "onDemandOnly": true,
+    "zeroExternalCallsInsideEmbeddedDemos": true,
+    "noSourceMaps": true,
+    "noProductionCredentials": true,
+    "noServiceWorkersInsideDemos": true,
+    "iframeCsp": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; child-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+  },
+  "totals": {
+    "authenticStaticBundles": 6,
+    "hybridLiveEmbeds": 1,
+    "fileCount": 287,
+    "totalBytes": 14925913,
+    "totalMB": 14.23,
+    "onShowcaseOpenDemoBytes": 0
+  },
+  "products": [
+    {
+      "slug": "academia-app",
+      "name": "AcademiaApp (Treinador + Aluno)",
+      "mode": "authentic-static-build",
+      "status": "approved-pilot",
+      "sourceVersion": "1.3.5",
+      "sourceBranch": "main",
+      "sourceCommit": "local-unmodified-academia",
+      "framework": "Next.js 16.4.6 + Expo ~54.0.0 (React Native Web + Gifted Charts)",
+      "outputs": [
+        { "role": "trainer", "path": "/demos/academia-trainer/", "files": 86, "bytes": 1811044, "entrySha256": "f0247382d2512f9a923dc543d590afd8e3f1b54336fb18af385e316dced34808", "bundleSha256": "67ca04ed0f8d7a06e7acb8a50e1b80d5276daa51a0d35ee2bae36c0fe7f8355e" },
+        { "role": "student", "path": "/demos/academia-student/", "files": 12, "bytes": 3253373, "entrySha256": "585a6983d38f0e07b0a6ceab03ded05e517408bdcbe67cb6c7698ace610c48d5", "bundleSha256": "a94be05d06020a68e56ea74f0baf5e3a645f89bd2e7e0010fcbec70a71f68010" }
+      ],
+      "buildCommand": "node scripts/build-authentic-demos.mjs academia",
+      "storageKey": "cerjo_academia_demo_v1",
+      "sourceMapsPresent": false,
+      "externalNetworkCalls": 0,
+      "assetOrigin": "Compiled directly from web-trainer & mobile-student with build-time in-memory Firebase/Sentry adapters and fictional Academia Horizonte / Clara Vale data."
+    },
+    {
+      "slug": "livro-vermelho",
+      "name": "O Livro Vermelho (SiteRPG)",
+      "mode": "authentic-static-build",
+      "status": "expanded-authentic",
+      "sourceVersion": "4.20.1",
+      "sourceBranch": "archive/20261230/main-release-4-20-1",
+      "sourceCommit": "a8bcb8a",
+      "framework": "Vite 6 + React 19.2.7 + PixiJS 8.17.1 + Framer Motion + Recharts",
+      "outputs": [
+        { "role": "app", "path": "/demos/livro-vermelho/#/", "files": 85, "bytes": 5295738, "entrySha256": "9b00f57348b3917351482ce039e1abf4c1d5dfbb10c9fee41d7fd903d9f3ef1f", "bundleSha256": "e9e1e69dc416e54792dd1d3d8643df28fbab4af3503f7d92287083a29f2a9bf7" }
+      ],
+      "buildCommand": "node scripts/build-authentic-demos.mjs livro",
+      "storageKey": "cerjo_livro_demo_v1",
+      "sourceMapsPresent": false,
+      "externalNetworkCalls": 0,
+      "assetOrigin": "Compiled from o-livro-vermelho v4.20.1 (a8bcb8a) using build-time HashRouter + in-memory Firestore/RTDB/Auth/Functions/Gemini/Sentry/PostHog adapters and 100% fictional campaign Crônicas de Valen."
+    },
+    {
+      "slug": "padua-floodsim",
+      "name": "Pádua FloodSim",
+      "mode": "authentic-static-build",
+      "status": "expanded-authentic",
+      "sourceVersion": "0.2.0-academic",
+      "sourceBranch": "feat/hydro-live-platform",
+      "sourceCommit": "0f2b4a9",
+      "framework": "Next.js 16.3.4 + React 19.2.8 + MapLibre GL 6.7.0",
+      "outputs": [
+        { "role": "app", "path": "/demos/padua-floodsim/", "files": 42, "bytes": 2939468, "entrySha256": "fe1f50f9e2d55c20db85fe2e1d9213c0548b371b1547272f62f24cd1cbfd7d3b", "bundleSha256": "6b6e294f89b6bf4f0348abe42834668d799065b794559c0c8497ebde5778aa3d" }
+      ],
+      "buildCommand": "node scripts/build-authentic-demos.mjs floodsim",
+      "storageKey": "cerjo_floodsim_demo_v1",
+      "sourceMapsPresent": false,
+      "externalNetworkCalls": 0,
+      "scientificDisclaimerRequired": true,
+      "assetOrigin": "Compiled from padua-floodsim v0.2.0-academic (0f2b4a9) with self-contained offline MapLibre GL style, local worker, and 11 synthetic demonstrativo polygons (300–550 cm). Zero official forecast claims."
+    },
+    {
+      "slug": "winlab",
+      "name": "WinLab Configurator",
+      "mode": "authentic-static-build",
+      "status": "expanded-authentic",
+      "sourceVersion": "0.9.0",
+      "sourceBranch": "main",
+      "sourceCommit": "5114108",
+      "framework": "Next.js 16.3.3 + React 19.2.0",
+      "outputs": [
+        { "role": "app", "path": "/demos/winlab/", "files": 34, "bytes": 1143718, "entrySha256": "1c9066a0965d26e2e033c4a4fe8b83ec97c79c9cab2b9a9cb15c23da706ab06f", "bundleSha256": "a6a68ff6c5d8f7a1eeae94d461b082631254a1eec9467dd3ec348d04bf1cc78c" }
+      ],
+      "buildCommand": "node scripts/build-authentic-demos.mjs winlab",
+      "storageKey": "cerjo_winlab_demo_v1",
+      "sourceMapsPresent": false,
+      "externalNetworkCalls": 0,
+      "assetOrigin": "Compiled from winlab-configurator v0.9.0 (5114108), sanitized to fictional Escola Horizonte / LAB-HORIZONTE-01 with in-memory download interception (no PowerShell written or executed)."
+    },
+    {
+      "slug": "taekwondo-para-todos",
+      "name": "Taekwondo para Todos",
+      "mode": "authentic-static-build",
+      "status": "expanded-authentic",
+      "sourceVersion": "0.2.0",
+      "sourceBranch": "feat/atlas-a3-documentation-lab",
+      "sourceCommit": "66fe80d",
+      "framework": "Astro 7.4.5 + React 19.3.1",
+      "outputs": [
+        { "role": "library", "path": "/demos/taekwondo/", "files": 28, "bytes": 482572, "entrySha256": "24b77e49164e2664a74c9c28265ca44c63826d8853ce603deedd5bb42ae9e17b", "bundleSha256": "01b4c7d0ca65b9b206d64454011c945b5b393929745cd97a81fc957cac1362bd" }
+      ],
+      "buildCommand": "node scripts/build-authentic-demos.mjs taekwondo",
+      "storageKey": "cerjo_tkd_demo_theme",
+      "sourceMapsPresent": false,
+      "externalNetworkCalls": 0,
+      "assetOrigin": "Compiled from kukkiwon-ptbr-tkd v0.2.0 (66fe80d) with 10 authorized public pages only, static reference catalog adapter, and internal research/Supabase routes removed."
+    },
+    {
+      "slug": "make-me-angel",
+      "name": "Make Me Angel",
+      "mode": "hybrid-live-embed",
+      "status": "preserved-hotfix-e7aad02",
+      "sourceVersion": "preview-84f9136",
+      "sourceBranch": "external-preview",
+      "sourceCommit": "84f9136",
+      "framework": "Static HTML/CSS/JS (authorized external preview + curated local WebP fallback)",
+      "outputs": [
+        { "role": "local-fallback", "path": "/assets/showcase/make-me-angel/", "files": 5, "bytes": 0 },
+        { "role": "live-embed", "path": "https://landing-page-angelica-preview.vercel.app/", "files": 0, "bytes": 0 }
+      ],
+      "buildCommand": "n/a (curated WebP fallback + CSP frame-src allowlist)",
+      "storageKey": null,
+      "sourceMapsPresent": false,
+      "externalNetworkCalls": 0,
+      "note": "Zero external calls until explicit user click on 'Carregar preview ao vivo'. Exact origin allowlisted in vercel.json frame-src."
+    }
+  ]
+}

@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f1f4f6" id="meta-theme-color">
+<meta name="description" content="Cerjo Showcase: galeria curada de capturas desktop, tablet e mobile e demonstrações interativas isoladas com dados fictícios dos projetos de Sérgio Izaque.">
+<title>Cerjo Showcase — Galeria e Demos Interativas | cerjo.dev</title>
+<link rel="canonical" href="https://cerjo.dev/showcase">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="cerjo.dev">
+<meta property="og:title" content="Cerjo Showcase — Galeria e Demos Interativas | cerjo.dev">
+<meta property="og:description" content="Explore capturas otimizadas e demonstrações interativas isoladas com dados fictícios.">
+<meta property="og:url" content="https://cerjo.dev/showcase">
+<meta property="og:image" content="https://cerjo.dev/og-image.jpg">
+<meta property="og:image:alt" content="cerjo.dev — Cerjo Showcase">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cerjo Showcase — Galeria e Demos Interativas | cerjo.dev">
+<meta name="twitter:description" content="Galeria curada por dispositivo e demonstrações piloto interativas com dados fictícios.">
+<meta name="twitter:image" content="https://cerjo.dev/og-image.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.183c5d98.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/source-sans-3-latin.19143dca.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+(function(){
+  var r=document.documentElement;
+  r.classList.add('has-js');
+  try{
+    var t=localStorage.getItem('cerjo-theme');
+    if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+    r.setAttribute('data-theme',t==='dark'?'dark':'light');
+    var m=document.getElementById('meta-theme-color');
+    if(m)m.setAttribute('content',t==='dark'?'#0a1117':'#f1f4f6');
+  }catch(e){r.setAttribute('data-theme','light');}
+})();
+</script>
+<link rel="stylesheet" href="/portfolio.css">
+<link rel="stylesheet" href="/showcase.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Cerjo Showcase","url":"https://cerjo.dev/showcase","about":{"@type":"Person","name":"Sérgio Izaque","url":"https://cerjo.dev/"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#conteudo" data-i18n="skip">Ir para o conteúdo</a>
+
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="cerjo.dev — voltar à página inicial">
+      <span class="brand-mark" aria-hidden="true">cj</span>
+      <span class="brand-name">cerjo.dev</span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Navegação principal">
+      <a href="/" data-i18n="nav.home">Início</a>
+      <a href="#demos" data-i18n="nav.demos">Demos</a>
+      <a href="#galeria" data-i18n="nav.gallery">Galeria</a>
+      <a href="/sobre" data-i18n="nav.about">Sobre</a>
+      <a href="#curadoria-acervo" data-i18n="nav.curation">Curadoria</a>
+      <a class="nav-cta" href="/#contato" data-i18n="nav.contact">Contato</a>
+    </nav>
+    <div class="header-utils" aria-label="Preferências de visualização">
+      <div class="lang-switch" role="group" aria-label="Idioma">
+        <button type="button" class="util-btn is-lang" data-lang-btn="pt" aria-pressed="true" title="Português">PT</button>
+        <button type="button" class="util-btn is-lang" data-lang-btn="en" aria-pressed="false" title="English">EN</button>
+      </div>
+      <button type="button" class="util-btn icon-btn" id="theme-toggle" aria-pressed="false" aria-label="Alternar tema claro e escuro" title="Alternar tema">
+        <svg class="icon-moon" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M16.5 12.1A7 7 0 0 1 7.9 3.5a7.5 7.5 0 1 0 8.6 8.6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <svg class="icon-sun" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 2.2v2.1M10 15.7v2.1M2.2 10h2.1M15.7 10h2.1M4.5 4.5 6 6M14 14l1.5 1.5M15.5 4.5 14 6M6 14l-1.5 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <button type="button" class="util-btn icon-btn nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu de navegação">
+        <svg class="icon-menu" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg class="icon-close" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="m4.5 4.5 11 11m0-11-11 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="sc-hero" id="inicio" aria-labelledby="sc-hero-title">
+    <div class="container sc-hero-inner">
+      <div class="sc-hero-copy">
+        <p class="hero-identity" data-i18n="hero.kicker">Cerjo Showcase · acervo curado e demos piloto</p>
+        <h1 id="sc-hero-title" data-i18n="hero.title">Produtos em uso, revisados tela por tela.</h1>
+        <p class="hero-lead" data-i18n="hero.lead">Reuni capturas verificadas por integridade SHA-256 e um ambiente reutilizável de demonstrações interativas. Tudo roda localmente no navegador com dados fictícios, sem contas reais nem acesso a ambientes de produção.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#demos" data-i18n="hero.ctaDemos">Testar demos interativas</a>
+          <a class="btn btn-ghost" href="#galeria" data-i18n="hero.ctaGallery">Explorar galeria</a>
+        </div>
+      </div>
+      <dl class="sc-facts" aria-label="Resumo da curadoria do Showcase">
+        <div>
+          <dt data-i18n="facts.archiveLabel">Acervo verificado</dt>
+          <dd data-i18n="facts.archiveVal">43 capturas aprovadas · 7 retidas em revisão</dd>
+        </div>
+        <div>
+          <dt data-i18n="facts.demosLabel">Demonstrações interativas</dt>
+          <dd data-i18n="facts.demosVal">6 módulos isolados (AcademiaApp, Make Me Angel, Livro Vermelho, FloodSim, Taekwondo e WinLab)</dd>
+        </div>
+        <div>
+          <dt data-i18n="facts.isoLabel">Isolamento</dt>
+          <dd data-i18n="facts.isoVal">Dados fictícios em memória · zero backend ou produção</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- Seção 2: Infraestrutura Reutilizável de Demos Interativas -->
+  <section class="sc-demos" id="demos" aria-labelledby="sc-demos-title">
+    <div class="container">
+      <div class="workbench-head">
+        <div>
+          <p class="kicker kicker-light" data-i18n="demos.kicker">Ambiente demonstrativo reutilizável</p>
+          <h2 id="sc-demos-title" data-i18n="demos.title">Demonstrações interativas dentro do portfólio</h2>
+          <p class="workbench-intro" data-i18n="demos.intro">Alterne entre os seis módulos demonstrativos abaixo, ajuste a visualização entre desktop, tablet e mobile, expanda a área de inspeção ou reinicie o estado em memória a qualquer momento.</p>
+        </div>
+        <div class="workbench-meta">
+          <span class="status-note" data-i18n="demos.badge">Sem contas reais nem produção</span>
+        </div>
+      </div>
+
+      <div class="demo-host" id="demo-host">
+        <!-- Seletor de pilotos -->
+        <div class="demo-tabs" role="tablist" aria-label="Escolher demonstração interativa">
+          <button type="button" class="wb-role" role="tab" id="demo-tab-academia" aria-selected="true" aria-controls="demo-panel-academia" data-demo="academia">
+            <span class="wb-role-name">AcademiaApp</span>
+            <span class="wb-role-sub" data-i18n="tab.academia">App interativo · dados fictícios</span>
+          </button>
+          <button type="button" class="wb-role" role="tab" id="demo-tab-angel" aria-selected="false" aria-controls="demo-panel-angel" tabindex="-1" data-demo="angel">
+            <span class="wb-role-name">Make Me Angel</span>
+            <span class="wb-role-sub" data-i18n="tab.angel">Preview navegável da landing</span>
+          </button>
+          <button type="button" class="wb-role" role="tab" id="demo-tab-rpg" aria-selected="false" aria-controls="demo-panel-rpg" tabindex="-1" data-demo="rpg">
+            <span class="wb-role-name">Livro Vermelho</span>
+            <span class="wb-role-sub" data-i18n="tab.rpg">Ficha e mapa tático · fictício</span>
+          </button>
+          <button type="button" class="wb-role" role="tab" id="demo-tab-floodsim" aria-selected="false" aria-controls="demo-panel-floodsim" tabindex="-1" data-demo="floodsim">
+            <span class="wb-role-name">Pádua FloodSim</span>
+            <span class="wb-role-sub" data-i18n="tab.flood">Cenários sintéticos · experimental</span>
+          </button>
+          <button type="button" class="wb-role" role="tab" id="demo-tab-tkd" aria-selected="false" aria-controls="demo-panel-tkd" tabindex="-1" data-demo="tkd">
+            <span class="wb-role-name">Taekwondo</span>
+            <span class="wb-role-sub" data-i18n="tab.tkd">Biblioteca pública e atlas</span>
+          </button>
+          <button type="button" class="wb-role" role="tab" id="demo-tab-winlab" aria-selected="false" aria-controls="demo-panel-winlab" tabindex="-1" data-demo="winlab">
+            <span class="wb-role-name">WinLab</span>
+            <span class="wb-role-sub" data-i18n="tab.winlab">Configurador web · fictício</span>
+          </button>
+        </div>
+
+        <!-- Barra compartilhada de controles -->
+        <div class="demo-shell" id="demo-shell" data-viewport="desktop">
+          <div class="demo-toolbar">
+            <span class="demo-env-badge" id="demo-env-badge">Ambiente demonstrativo · dados fictícios em memória · isolado de produção</span>
+            <div class="demo-controls">
+              <div class="demo-vp-group" role="group" aria-label="Tamanho da visualização da demonstração">
+                <button type="button" class="demo-tool-btn" data-vp="desktop" aria-pressed="true">Desktop</button>
+                <button type="button" class="demo-tool-btn" data-vp="tablet" aria-pressed="false">Tablet</button>
+                <button type="button" class="demo-tool-btn" data-vp="mobile" aria-pressed="false">Mobile</button>
+              </div>
+              <button type="button" class="demo-tool-btn" id="demo-expand" aria-expanded="false" data-i18n="ctrl.expand">Expandir</button>
+              <button type="button" class="demo-tool-btn" id="demo-reset" data-i18n="ctrl.reset">Reiniciar demo</button>
+            </div>
+          </div>
+          <p class="demo-live-status" id="demo-live-status" aria-live="polite"></p>
+
+          <!-- Área responsiva (viewport frame) -->
+          <div class="demo-stage-bg">
+            <div class="demo-viewport-frame" id="demo-viewport-frame" data-viewport="desktop">
+
+              <!-- PILOTO 1: AcademiaApp (Aplicativos Originais Isolados) -->
+              <div class="demo-panel demo-academia demo-academia--authentic" id="demo-panel-academia" role="tabpanel" aria-labelledby="demo-tab-academia">
+                <div class="acad-topbar">
+                  <div class="acad-brand">
+                    <strong>AcademiaApp · Demo Autêntica</strong>
+                    <span data-i18n="acad.authSub">Next.js 16 + Expo 54 (RNW) originais · build isolado sem Firebase</span>
+                  </div>
+                  <div class="acad-auth-controls" role="group" aria-label="Escolher aplicativo e rota do AcademiaApp">
+                    <button type="button" class="acad-nav-btn" data-acad-role="trainer" aria-pressed="true" data-i18n="acad.roleTrainer">Treinador (Next.js)</button>
+                    <button type="button" class="acad-nav-btn" data-acad-role="student" aria-pressed="false" data-i18n="acad.roleStudent">Aluno (Expo Web)</button>
+                  </div>
+                </div>
+
+                <div class="acad-route-bar" id="acad-route-bar">
+                  <div class="acad-route-group" id="acad-routes-trainer" role="group" aria-label="Atalhos do painel do treinador">
+                    <button type="button" class="acad-chip" data-acad-src="/demos/academia-trainer/" aria-pressed="true">Painel</button>
+                    <button type="button" class="acad-chip" data-acad-src="/demos/academia-trainer/students/" aria-pressed="false">Alunos</button>
+                    <button type="button" class="acad-chip" data-acad-src="/demos/academia-trainer/exercises/" aria-pressed="false">Exercícios</button>
+                    <button type="button" class="acad-chip" data-acad-src="/demos/academia-trainer/templates/" aria-pressed="false">Templates</button>
+                  </div>
+                  <div class="acad-route-group" id="acad-routes-student" role="group" aria-label="Atalhos do app do aluno" hidden>
+                    <button type="button" class="acad-chip" data-acad-src="/demos/academia-student/" aria-pressed="true">Início / Ficha</button>
+                    <button type="button" class="acad-chip" data-acad-src="/demos/academia-student/explore" aria-pressed="false">Recordes (PR)</button>
+                    <button type="button" class="acad-chip" data-acad-src="/demos/academia-student/progress" aria-pressed="false">Evolução</button>
+                  </div>
+                  <span class="acad-auth-pill" id="acad-auth-status" data-i18n="acad.pill">0 chamadas externas · sessão reiniciável</span>
+                </div>
+
+                <!-- Stage inicial sob demanda (0 iframes e 0 bundles JS na abertura da página) -->
+                <div class="acad-launch-stage" id="acad-launch-stage">
+                  <div class="acad-launch-copy">
+                    <span class="acad-launch-kicker" data-i18n="acad.launchKicker">Build estático real · sem simulação genérica</span>
+                    <h3 data-i18n="acad.launchTitle">Execute as interfaces originais do AcademiaApp no navegador</h3>
+                    <p data-i18n="acad.launchDesc">Estes previews carregam sob demanda os componentes originais de <strong>web-trainer</strong> (Next.js 16 + Tailwind 4 + Lucide) e <strong>mobile-student</strong> (Expo 54 + React Native Web + Gifted Charts). Em tempo de build, Firebase e Sentry foram substituídos por adapters em memória com dados 100% fictícios.</p>
+                    <div class="acad-launch-actions">
+                      <button type="button" class="btn-acad-primary" id="acad-launch-trainer" data-i18n="acad.launchTrainer">Iniciar Treinador (Next.js)</button>
+                      <button type="button" class="acad-nav-btn" id="acad-launch-student" data-i18n="acad.launchStudent">Iniciar Aluno (Expo Web)</button>
+                    </div>
+                  </div>
+                  <div class="acad-launch-preview">
+                    <img id="acad-launch-img" src="/assets/academiaapp/treinador-painel.webp" alt="Prévia do painel original do treinador no AcademiaApp com dados fictícios" width="1280" height="960" loading="lazy" decoding="async">
+                  </div>
+                </div>
+
+                <!-- Frame real responsivo (montado apenas ao clicar em iniciar) -->
+                <div class="acad-iframe-wrap" id="acad-iframe-wrap" hidden>
+                  <div class="acad-iframe-slot" id="acad-iframe-slot"></div>
+                </div>
+              </div>
+
+              <!-- PILOTO 2: Make Me Angel -->
+              <div class="demo-panel demo-angel" id="demo-panel-angel" role="tabpanel" aria-labelledby="demo-tab-angel" hidden>
+                <div class="angel-topbar">
+                  <div class="angel-mode-nav" role="group" aria-label="Seções do preview local Make Me Angel">
+                    <button type="button" class="acad-chip" data-angel-section="inicio" aria-pressed="true">Início</button>
+                    <button type="button" class="acad-chip" data-angel-section="metodo" aria-pressed="false">Método</button>
+                    <button type="button" class="acad-chip" data-angel-section="materiais" aria-pressed="false">Materiais (mobile)</button>
+                    <button type="button" class="acad-chip" data-angel-section="faq" aria-pressed="false">Dúvidas frequentes</button>
+                  </div>
+                  <div class="angel-embed-actions">
+                    <button type="button" class="demo-tool-btn is-accent" id="angel-toggle-live" data-mode="local">Carregar preview ao vivo</button>
+                    <a class="angel-ext-link" href="https://landing-page-angelica-preview.vercel.app/" target="_blank" rel="noopener noreferrer" data-i18n="angel.openOrig">Abrir original</a>
+                  </div>
+                </div>
+
+                <div class="angel-local-view" id="angel-local-view">
+                  <div class="angel-image-stage" id="angel-image-stage">
+                    <img id="angel-preview-img" src="/assets/showcase/make-me-angel/make-me-angel-01-01.5980842b-full.webp" alt="Make Me Angel — página inicial desktop com preços ocultados" width="1440" height="810" loading="lazy" decoding="async">
+                  </div>
+                  <div class="angel-faq-box" id="angel-faq-box" hidden>
+                    <h3>Dúvidas frequentes (interação simulada local)</h3>
+                    <details class="angel-faq-item">
+                      <summary>O que é o método apresentado na landing page?</summary>
+                      <p>Protocolo de pré-atendimento, atendimento e pós-atendimento voltado a profissionais autônomas de estética e saúde.</p>
+                    </details>
+                    <details class="angel-faq-item">
+                      <summary>Esta demonstração inclui checkout ou valores?</summary>
+                      <p>Não. Na coleta aprovada os valores foram ocultados e nenhum fluxo de compra ou cookie opcional é acionado.</p>
+                    </details>
+                    <details class="angel-faq-item">
+                      <summary>Por que há um preview local além da incorporação ao vivo?</summary>
+                      <p>Para garantir carregamento leve na abertura da página e manter navegação funcional mesmo offline ou caso o navegador bloqueie iframes externos.</p>
+                    </details>
+                  </div>
+                  <p class="angel-caption" id="angel-caption">Preview local com captura otimizada em WebP (revisão 84f9136 · preços ocultados · sem checkout). Use o botão acima para carregar a página real sob demanda.</p>
+                </div>
+
+                <div class="angel-live-wrap" id="angel-live-wrap" hidden>
+                  <p class="angel-live-note" id="angel-live-status">Preparando preview externo…</p>
+                  <div class="angel-iframe-slot" id="angel-iframe-slot"></div>
+                </div>
+              </div>
+
+              <!-- PILOTO 3: Livro Vermelho (SiteRPG — App Original Isolado) -->
+              <div class="demo-panel demo-academia demo-academia--authentic" id="demo-panel-rpg" role="tabpanel" aria-labelledby="demo-tab-rpg" hidden>
+                <div class="acad-topbar">
+                  <div class="acad-brand">
+                    <strong>O Livro Vermelho · Demo Autêntica</strong>
+                    <span data-i18n="rpg.authSub">React 19 + Vite + PixiJS 8 originais · build isolado sem Firebase/IA</span>
+                  </div>
+                  <span class="acad-auth-pill" data-i18n="auth.pill">0 chamadas externas · sessão reiniciável</span>
+                </div>
+                <div class="acad-route-bar">
+                  <div class="acad-route-group" role="group" aria-label="Atalhos do Livro Vermelho">
+                    <button type="button" class="acad-chip" data-host-demo="rpg" data-host-src="/demos/livro-vermelho/#/" aria-pressed="true">Painel</button>
+                    <button type="button" class="acad-chip" data-host-demo="rpg" data-host-src="/demos/livro-vermelho/#/character/sheet-lyra" aria-pressed="false">Ficha Lyra Voss</button>
+                    <button type="button" class="acad-chip" data-host-demo="rpg" data-host-src="/demos/livro-vermelho/#/campaign/camp-valen" aria-pressed="false">Campanha &amp; Mapa Tático</button>
+                  </div>
+                  <span class="acad-auth-pill">HashRouter · localStorage isolado</span>
+                </div>
+                <div class="acad-launch-stage" id="launch-stage-rpg">
+                  <div class="acad-launch-copy">
+                    <span class="acad-launch-kicker" data-i18n="auth.kicker">Build estático real · sem simulação genérica</span>
+                    <h3 data-i18n="rpg.launchTitle">Execute a interface original de O Livro Vermelho</h3>
+                    <p data-i18n="rpg.launchDesc">Carrega sob demanda a versão 4.20.1 com fichas D&amp;D 5e fictícias (<strong>Lyra Voss</strong>, <strong>Bram Ferro</strong>, <strong>Vesper</strong>), inventário, rolagem de dados, iniciativa e mapa tático da campanha <em>Crônicas de Valen</em>. Firebase, RTDB, Sentry e Gemini foram substituídos em build-time por adapters em memória.</p>
+                    <div class="acad-launch-actions">
+                      <button type="button" class="btn-acad-primary" data-host-launch="rpg" data-host-src="/demos/livro-vermelho/#/" data-i18n="rpg.launchBtn">Iniciar O Livro Vermelho</button>
+                      <button type="button" class="acad-nav-btn" data-host-launch="rpg" data-host-src="/demos/livro-vermelho/#/character/sheet-lyra">Abrir Ficha Lyra Voss</button>
+                    </div>
+                  </div>
+                  <div class="acad-launch-preview">
+                    <img src="/assets/showcase/livro-vermelho/livro-vermelho-03-01.f1a80e91-full.webp" alt="Prévia da interface original de O Livro Vermelho com dados fictícios" width="1440" height="810" loading="lazy" decoding="async">
+                  </div>
+                </div>
+                <div class="acad-iframe-wrap" id="iframe-wrap-rpg" hidden>
+                  <div class="acad-iframe-slot" id="iframe-slot-rpg"></div>
+                </div>
+              </div>
+
+              <!-- PILOTO 4: Pádua FloodSim (App Original Isolado + Aviso Científico) -->
+              <div class="demo-panel demo-academia demo-academia--authentic" id="demo-panel-floodsim" role="tabpanel" aria-labelledby="demo-tab-floodsim" hidden>
+                <div class="flood-demo-banner" role="alert">
+                  <strong data-i18n="flood.bannerStrong">Aviso científico obrigatório:</strong> <span data-i18n="flood.bannerBody">Projeto experimental em desenvolvimento. Polígonos e séries sintéticas offline, sem valor de previsão oficial e sem substituir alertas da Defesa Civil, INEA ou SGB.</span>
+                </div>
+                <div class="acad-topbar">
+                  <div class="acad-brand">
+                    <strong>Pádua FloodSim · Demo Autêntica</strong>
+                    <span data-i18n="flood.authSub">Next.js 16 + MapLibre GL 6.7 originais · modo offline sintético</span>
+                  </div>
+                  <span class="acad-auth-pill" data-i18n="auth.pill">0 chamadas externas · sessão reiniciável</span>
+                </div>
+                <div class="acad-launch-stage" id="launch-stage-floodsim">
+                  <div class="acad-launch-copy">
+                    <span class="acad-launch-kicker" data-i18n="auth.kicker">Build estático real · sem simulação genérica</span>
+                    <h3 data-i18n="flood.launchTitle">Execute o mapa e comparador original do Pádua FloodSim</h3>
+                    <p data-i18n="flood.launchDesc">Reutiliza <strong>FloodDashboard</strong>, <strong>FloodMap (MapLibre GL)</strong>, <strong>ScenarioAreaChart</strong>, <strong>ScenarioComparisonCard</strong> e controles de camada reais. Os dados de mapa e hidrometria foram isolados em build-time com geometrias e séries <strong>sintéticas</strong> locais (zero tiles externos).</p>
+                    <div class="acad-launch-actions">
+                      <button type="button" class="btn-acad-primary" data-host-launch="floodsim" data-host-src="/demos/padua-floodsim/" data-i18n="flood.launchBtn">Iniciar Pádua FloodSim</button>
+                    </div>
+                  </div>
+                  <div class="acad-launch-preview">
+                    <img src="/assets/showcase/padua-floodsim/padua-floodsim-04-01.b3a6854c-full.webp" alt="Prévia da interface original do Pádua FloodSim com aviso científico" width="1440" height="810" loading="lazy" decoding="async">
+                  </div>
+                </div>
+                <div class="acad-iframe-wrap" id="iframe-wrap-floodsim" hidden>
+                  <div class="acad-iframe-slot" id="iframe-slot-floodsim"></div>
+                </div>
+              </div>
+
+              <!-- PILOTO 5: Taekwondo para Todos (Biblioteca Pública Original) -->
+              <div class="demo-panel demo-academia demo-academia--authentic" id="demo-panel-tkd" role="tabpanel" aria-labelledby="demo-tab-tkd" hidden>
+                <div class="acad-topbar">
+                  <div class="acad-brand">
+                    <strong>Taekwondo para Todos · Demo Autêntica</strong>
+                    <span data-i18n="tkd.authSub">Astro 7 + React 19 originais · catálogo público offline sem Supabase</span>
+                  </div>
+                  <span class="acad-auth-pill" data-i18n="auth.pill">0 chamadas externas · sessão reiniciável</span>
+                </div>
+                <div class="acad-route-bar">
+                  <div class="acad-route-group" role="group" aria-label="Atalhos da biblioteca Taekwondo para Todos">
+                    <button type="button" class="acad-chip" data-host-demo="tkd" data-host-src="/demos/taekwondo/" aria-pressed="true">Início</button>
+                    <button type="button" class="acad-chip" data-host-demo="tkd" data-host-src="/demos/taekwondo/catalogo/" aria-pressed="false">Catálogo</button>
+                    <button type="button" class="acad-chip" data-host-demo="tkd" data-host-src="/demos/taekwondo/atlas/" aria-pressed="false">Atlas Corporal</button>
+                    <button type="button" class="acad-chip" data-host-demo="tkd" data-host-src="/demos/taekwondo/poomsae/" aria-pressed="false">Poomsae</button>
+                    <button type="button" class="acad-chip" data-host-demo="tkd" data-host-src="/demos/taekwondo/kyorugi/" aria-pressed="false">Kyorugi</button>
+                  </div>
+                  <span class="acad-auth-pill">Somente conteúdo público autorizado</span>
+                </div>
+                <div class="acad-launch-stage" id="launch-stage-tkd">
+                  <div class="acad-launch-copy">
+                    <span class="acad-launch-kicker" data-i18n="auth.kicker">Build estático real · sem simulação genérica</span>
+                    <h3 data-i18n="tkd.launchTitle">Navegue pela biblioteca original Taekwondo para Todos</h3>
+                    <p data-i18n="tkd.launchDesc">Compilada a partir das páginas e componentes React originais (<strong>Catalogo</strong>, <strong>Atlas</strong>, <strong>Poomsae</strong>, <strong>Kyorugi</strong>, <strong>Fundamentos</strong> e <strong>Fontes</strong>). Rotas internas de pesquisa e conexão Supabase foram excluídas no build demonstrativo.</p>
+                    <div class="acad-launch-actions">
+                      <button type="button" class="btn-acad-primary" data-host-launch="tkd" data-host-src="/demos/taekwondo/catalogo/" data-i18n="tkd.launchBtn">Abrir Catálogo</button>
+                      <button type="button" class="acad-nav-btn" data-host-launch="tkd" data-host-src="/demos/taekwondo/atlas/">Abrir Atlas Corporal</button>
+                    </div>
+                  </div>
+                  <div class="acad-launch-preview">
+                    <img src="/assets/showcase/taekwondo-para-todos/taekwondo-para-todos-05-01.542c3bd9-full.webp" alt="Prévia da biblioteca pública original Taekwondo para Todos" width="1440" height="810" loading="lazy" decoding="async">
+                  </div>
+                </div>
+                <div class="acad-iframe-wrap" id="iframe-wrap-tkd" hidden>
+                  <div class="acad-iframe-slot" id="iframe-slot-tkd"></div>
+                </div>
+              </div>
+
+              <!-- PILOTO 6: WinLab Configurator (App Original Isolado) -->
+              <div class="demo-panel demo-academia demo-academia--authentic" id="demo-panel-winlab" role="tabpanel" aria-labelledby="demo-tab-winlab" hidden>
+                <div class="acad-topbar">
+                  <div class="acad-brand">
+                    <strong>WinLab Configurator · Demo Autêntica</strong>
+                    <span data-i18n="winlab.authSub">Next.js 16 original · estação fictícia LAB-HORIZONTE-01</span>
+                  </div>
+                  <span class="acad-auth-pill">AuditOnly · sem execução local</span>
+                </div>
+                <div class="acad-launch-stage" id="launch-stage-winlab">
+                  <div class="acad-launch-copy">
+                    <span class="acad-launch-kicker" data-i18n="auth.kicker">Build estático real · sem simulação genérica</span>
+                    <h3 data-i18n="winlab.launchTitle">Configure o laboratório fictício na interface original do WinLab</h3>
+                    <p data-i18n="winlab.launchDesc">Executa o configurador original (<strong>MVP 0.9</strong>) com presets, políticas de segurança, validação em tempo real, lista de aplicativos e revisão. Downloads de scripts PowerShell/ZIP são interceptados em memória — nada é gravado ou executado no seu computador.</p>
+                    <div class="acad-launch-actions">
+                      <button type="button" class="btn-acad-primary" data-host-launch="winlab" data-host-src="/demos/winlab/" data-i18n="winlab.launchBtn">Iniciar WinLab Configurator</button>
+                    </div>
+                  </div>
+                  <div class="acad-launch-preview">
+                    <img src="/assets/showcase/winlab/winlab-06-01.d8f165dc-full.webp" alt="Prévia da interface original do WinLab Configurator (LAB-HORIZONTE-01)" width="1440" height="810" loading="lazy" decoding="async">
+                  </div>
+                </div>
+                <div class="acad-iframe-wrap" id="iframe-wrap-winlab" hidden>
+                  <div class="acad-iframe-slot" id="iframe-slot-winlab"></div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <noscript>
+        <div class="sc-noscript-box">
+          <p><strong>Demonstrações interativas requerem JavaScript.</strong> Abaixo estão links diretos para os estudos de caso e o preview externo autorizado:</p>
+          <ul>
+            <li><a href="/projetos/academia">Estudo de caso AcademiaApp</a></li>
+            <li><a href="https://landing-page-angelica-preview.vercel.app/" target="_blank" rel="noopener noreferrer">Preview externo Make Me Angel</a></li>
+          </ul>
+        </div>
+      </noscript>
+
+      <!-- Catálogo preparado para futuras demos -->
+      <div class="upcoming-demos" id="proximas-demos" aria-labelledby="upcoming-title">
+        <div class="upcoming-head">
+          <h3 id="upcoming-title" data-i18n="up.title">Próximas demonstrações planejadas</h3>
+          <p data-i18n="up.sub">Os 6 produtos do acervo inicial já possuem módulos ativos acima; a mesma infraestrutura receberá os próximos projetos quando autorizados.</p>
+        </div>
+        <div class="upcoming-grid" id="upcoming-grid">
+          <article class="upcoming-card"><span data-i18n="up.steel.badge">Em produção · v1.0.0 (demo futura)</span><h4>STEEL</h4><p data-i18n="up.steel.desc">PWA local-first em produção; demonstração sintética isolada prevista para etapa futura.</p></article>
+          <article class="upcoming-card"><span data-i18n="up.alq.badge">Em produção · v1.0.2 (demo futura)</span><h4>Alquimia Clube</h4><p data-i18n="up.alq.desc">Aplicativo publicado; eventual catálogo demonstrativo usará apenas dados fictícios sem informações de clientes.</p></article>
+          <article class="upcoming-card"><span data-i18n="up.cc.badge">Interno · v1.0.1 (demo futura)</span><h4>Cerjo Control Center</h4><p data-i18n="up.cc.desc">Produto interno (evolução do DevBoard); eventual demo exibirá telemetria exclusivamente sintética.</p></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção 3: Galeria Profissional Curada -->
+  <section class="sc-gallery" id="galeria" aria-labelledby="sc-gallery-title">
+    <div class="container">
+      <div class="section-intro">
+        <div>
+          <p class="kicker" data-i18n="gal.kicker">Galeria curada</p>
+          <h2 id="sc-gallery-title" data-i18n="gal.title">Capturas aprovadas por projeto e dispositivo</h2>
+        </div>
+        <p class="section-desc" data-i18n="gal.desc">As 43 imagens públicas aprovadas (incluindo 6 novas capturas sanitizadas do WinLab) foram convertidas para WebP com URLs versionadas por hash SHA-256. Clique em qualquer captura para ampliar.</p>
+      </div>
+
+      <div class="sc-filters">
+        <div class="sc-filter-group" id="filter-projects" role="group" aria-label="Filtrar galeria por projeto">
+          <button type="button" class="sc-filter-btn" data-project="all" aria-pressed="true" data-i18n="gal.all">Todos (43)</button>
+          <button type="button" class="sc-filter-btn" data-project="academia-app" aria-pressed="false">AcademiaApp (10)</button>
+          <button type="button" class="sc-filter-btn" data-project="make-me-angel" aria-pressed="false">Make Me Angel (5)</button>
+          <button type="button" class="sc-filter-btn" data-project="padua-floodsim" aria-pressed="false">Pádua FloodSim (6)</button>
+          <button type="button" class="sc-filter-btn" data-project="livro-vermelho" aria-pressed="false">Livro Vermelho (9)</button>
+          <button type="button" class="sc-filter-btn" data-project="taekwondo-para-todos" aria-pressed="false">Taekwondo (7)</button>
+          <button type="button" class="sc-filter-btn" data-project="winlab" aria-pressed="false">WinLab (6)</button>
+        </div>
+
+        <div class="sc-filter-row-bottom">
+          <div class="sc-filter-group" id="filter-devices" role="group" aria-label="Filtrar galeria por dispositivo">
+            <button type="button" class="sc-filter-btn" data-device="all" aria-pressed="true" data-i18n="dev.all">Todos os formatos</button>
+            <button type="button" class="sc-filter-btn" data-device="desktop" aria-pressed="false">Desktop</button>
+            <button type="button" class="sc-filter-btn" data-device="tablet" aria-pressed="false">Tablet</button>
+            <button type="button" class="sc-filter-btn" data-device="mobile" aria-pressed="false">Mobile</button>
+          </div>
+          <p class="sc-count" id="sc-count" aria-live="polite">Exibindo 9 de 43 capturas aprovadas</p>
+        </div>
+      </div>
+
+      <!-- Aviso científico obrigatório do FloodSim -->
+      <aside class="floodsim-banner" id="floodsim-banner" role="note" aria-label="Aviso científico obrigatório do Pádua FloodSim" data-i18n="flood.banner">
+        <strong>Aviso científico — Pádua FloodSim:</strong> Projeto experimental em desenvolvimento. Simulação com dados fictícios, sem valor de previsão oficial.
+      </aside>
+
+      <div class="sc-grid" id="sc-grid">
+        <!-- Fallback estático inicial (mantém altura e funciona sem JS) -->
+        <article class="sc-card"><button type="button" class="sc-card-btn" disabled><div class="sc-card-media"><img src="/assets/showcase/academia-app/academia-app-02-01.2921ba7a-thumb.webp" alt="AcademiaApp — Painel do treinador (desktop)" width="640" height="360" loading="lazy" decoding="async"></div><div class="sc-card-body"><p class="sc-card-meta">AcademiaApp · Desktop</p><h3>Painel do treinador</h3><p>Painel web do treinador centralizando resumo de alunos, banco de exercícios, fichas e feed recente.</p></div></button></article>
+        <article class="sc-card"><button type="button" class="sc-card-btn" disabled><div class="sc-card-media"><img src="/assets/showcase/make-me-angel/make-me-angel-01-01.879aaeaa-thumb.webp" alt="Make Me Angel — Página inicial (desktop)" width="640" height="360" loading="lazy" decoding="async"></div><div class="sc-card-body"><p class="sc-card-meta">Make Me Angel · Desktop</p><h3>Página inicial</h3><p>Abertura da landing page com proposta de valor direta, retrato profissional e chamada para ação em destaque.</p></div></button></article>
+        <article class="sc-card"><button type="button" class="sc-card-btn" disabled><div class="sc-card-media"><img src="/assets/showcase/padua-floodsim/padua-floodsim-04-01.d34481c9-thumb.webp" alt="Pádua FloodSim — Painel Rio Agora (desktop)" width="640" height="360" loading="lazy" decoding="async"></div><div class="sc-card-body"><p class="sc-card-meta">Pádua FloodSim · Desktop</p><h3>Painel Rio Agora</h3><p>Projeto experimental em desenvolvimento. Simulação com dados fictícios, sem valor de previsão oficial.</p></div></button></article>
+      </div>
+
+      <div class="sc-empty" id="sc-empty" hidden>
+        <p id="sc-empty-text">Nenhuma captura encontrada para esta combinação de projeto e formato.</p>
+        <button type="button" class="btn btn-ghost" id="sc-empty-reset">Mostrar todos os formatos deste projeto</button>
+      </div>
+
+      <div class="sc-more-wrap">
+        <button type="button" class="btn btn-primary" id="sc-load-more">Carregar mais capturas</button>
+      </div>
+
+      <!-- Governança e inventário de pendências -->
+      <details class="archive" id="curadoria-acervo">
+        <summary class="archive-summary">
+          <div class="archive-summary-text">
+            <strong data-i18n="gov.title">Transparência de curadoria e integridade do acervo</strong>
+            <span data-i18n="gov.sub">50/50 hashes SHA-256 conferidos · 43 aprovadas (6 WinLab recapturadas e sanitizadas) · 7 retidas</span>
+          </div>
+          <span class="archive-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="sc-governance-body">
+          <p class="sc-gov-lead">Manifesto original conferido contra <code>fcf13c33…c92e2</code> e ZIP <code>e25896db…8103</code> sem divergências. As 6 telas do <strong>WinLab</strong> foram recapturadas localmente da versão <code>0.9.4 RC (918fac8)</code> com nomes fictícios (<code>LAB-HORIZONTE-01</code> / <code>Escola Horizonte</code>), e 2 telas limpas do <strong>Livro Vermelho</strong> (<code>03.04</code> e <code>03.07</code>) foram promovidas após revisão individual. Os 7 itens abaixo permanecem retidos e <strong>não</strong> estão na pasta pública:</p>
+          <div class="archive-table" id="sc-pending-list">
+            <article class="archive-row"><h3>Make Me Angel (01.03, 01.04, 01.08)</h3><p>3 capturas retidas por conterem fotos de eventos com rostos identificáveis, menções a marcas de terceiros ou captura completa incluindo essas seções.</p><span class="archive-status">Privacidade / terceiros</span></article>
+            <article class="archive-row"><h3>Livro Vermelho (03.03, 03.06)</h3><p>2 capturas retidas por redundância editorial (atributos em tablet 03.11 e painel do mestre 03.05 já cobrem o fluxo).</p><span class="archive-status">Curadoria editorial</span></article>
+            <article class="archive-row"><h3>AcademiaApp (02.06) e Taekwondo (05.04)</h3><p>Edição de treino (redundante com 02.05) e formulário de currículo em rascunho.</p><span class="archive-status">Curadoria editorial</span></article>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<!-- Lightbox acessível com zoom nativo -->
+<dialog class="sc-lightbox" id="showcase-lightbox" aria-labelledby="lb-title">
+  <div class="lb-inner">
+    <div class="lb-toolbar">
+      <div class="lb-title-group">
+        <span class="lb-meta" id="lb-meta">Projeto · Formato</span>
+        <h2 id="lb-title">Título da captura</h2>
+      </div>
+      <div class="lb-actions">
+        <button type="button" class="demo-tool-btn" id="lb-prev" aria-label="Captura anterior" data-i18n="lb.prev">Anterior</button>
+        <span class="lb-counter" id="lb-counter">1 / 1</span>
+        <button type="button" class="demo-tool-btn" id="lb-next" aria-label="Próxima captura" data-i18n="lb.next">Próxima</button>
+        <button type="button" class="demo-tool-btn" id="lb-zoom" aria-pressed="false" data-i18n="lb.zoom">Ampliar (1:1)</button>
+        <button type="button" class="demo-tool-btn is-close" id="lb-close" aria-label="Fechar visualização ampliada" data-i18n="lb.close">Fechar</button>
+      </div>
+    </div>
+    <div class="lb-canvas" id="lb-canvas">
+      <img id="lb-image" alt="">
+    </div>
+    <div class="lb-footer">
+      <p class="lb-desc" id="lb-desc"></p>
+      <p class="lb-tech" id="lb-tech"></p>
+      <p class="lb-disclaimer" id="lb-disclaimer" hidden></p>
+    </div>
+  </div>
+</dialog>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <a class="footer-brand" href="/">cerjo.dev</a>
+    <p>Cerjo Showcase · Sérgio Izaque</p>
+    <p>2026</p>
+  </div>
+</footer>
+
+<script src="/showcase.js" defer></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

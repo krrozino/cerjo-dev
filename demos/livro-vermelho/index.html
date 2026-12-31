@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>O Livro Vermelho</title>
+    <meta name="theme-color" content="#b91c1c" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#d4af37">
+    <link rel="icon" type="image/png" href="/demos/livro-vermelho/favicon-v2.png">
+    <link rel="apple-touch-icon" href="/demos/livro-vermelho/icon-192-v2.png">
+    <script>window.DOMPurify={sanitize:function(s){return String(s||'').replace(/<script[\s\S]*?<\/script>/gi,'').replace(/on\w+\s*=/gi,'data-blocked=');}};</script>
+    
+    
+    
+    
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Livro Vermelho">
+    <style>
+        /* =========================================
+           DEFINIÇÃO DE TEMAS ROBUSTA
+           ========================================= */
+
+        /* 1. TEMA PADRÃO (O Livro Vermelho - Alta Fantasia Sombria) */
+        :root, body.theme-default {
+            --bg-color: #0f0202;
+            --bg-image: none;
+            --bg-overlay: radial-gradient(circle at 50% 50%, #2a0a0a 0%, #000000 100%);
+            
+            --panel-bg: rgba(30, 5, 5, 0.85);
+            /* Borda vermelha escura muito sutil */
+            --panel-border: rgba(139, 0, 0, 0.3); 
+            --border-color: var(--panel-border);
+            
+            --header-bg: rgba(42, 5, 5, 0.95);
+            --footer-bg: rgba(20, 0, 0, 0.95);
+            
+            --text-primary: #e2e8f0;    /* Branco sujo */
+            --text-secondary: #a8a29e;  /* Cinza quente */
+            --text-highlight: #d4af37;  /* Ouro */
+            --text-danger: #ef4444;     /* Vermelho */
+            
+            --input-bg: rgba(0, 0, 0, 0.5);
+            --input-border: rgba(120, 50, 50, 0.3);
+
+            --accent-color: #dc2626;    /* Vermelho Carmesim */
+            
+            --fog-opacity: 0.15;
+            --fog-filter: sepia(100%) hue-rotate(-50deg) saturate(200%);
+        }
+
+        /* 2. TEMA ESCURO (Moderno / Noite - Azul Profundo) */
+        body.theme-dark {
+            --bg-color: #020617;
+            --bg-image: none;
+            --bg-overlay: radial-gradient(circle at 50% 50%, #0f172a 0%, #020617 100%);
+            
+            --panel-bg: rgba(15, 23, 42, 0.85); /* Slate 900 */
+            /* Borda azul escura quase invisível */
+            --panel-border: rgba(30, 41, 59, 0.8); 
+            --border-color: var(--panel-border);
+            
+            --header-bg: rgba(15, 23, 42, 0.95);
+            --footer-bg: rgba(2, 6, 23, 0.95);
+            
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-highlight: #38bdf8;
+            --text-danger: #f87171;
+
+            --input-bg: rgba(2, 6, 23, 0.6);
+            --input-border: rgba(56, 189, 248, 0.1);
+
+            --accent-color: #0ea5e9;
+
+            --fog-opacity: 0;
+            --fog-filter: none;
+        }
+
+        /* 3. TEMA CLARO (Pergaminho / Dia - Sépia e Marrom) */
+        body.theme-light {
+            --bg-color: #f5f5f4; /* Stone 100 */
+            --bg-image: none;
+            --bg-overlay: linear-gradient(135deg, rgba(255,255,255,0.6), rgba(245,245,244,0.3));
+            
+            --panel-bg: rgba(255, 255, 255, 0.9);
+            /* Borda marrom suave tipo tinta */
+            --panel-border: rgba(168, 162, 158, 0.4); 
+            --border-color: var(--panel-border);
+            
+            --header-bg: rgba(231, 229, 228, 0.95); /* Stone 200 */
+            --footer-bg: rgba(231, 229, 228, 0.95);
+            
+            --text-primary: #292524;    /* Stone 800 (Quase Preto) */
+            --text-secondary: #57534e;  /* Stone 600 */
+            --text-highlight: #92400e;  /* Amber 800 — WCAG AA compliant (6.5:1) */
+            --text-danger: #dc2626;
+
+            --input-bg: rgba(255, 255, 255, 0.8);
+            --input-border: rgba(168, 162, 158, 0.4);
+
+            --accent-color: #d97706;
+
+            --fog-opacity: 0;
+            --fog-filter: none;
+        }
+
+        /* =========================================
+           ESTILOS GLOBAIS APLICADOS
+           ========================================= */
+
+        html, body {
+            height: 100%;
+            margin: 0;
+            overflow: hidden; 
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+
+        /* Background Dinâmico - Camada Base (-3) */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--bg-overlay), var(--bg-image);
+            z-index: -3; 
+            transition: background 0.5s ease;
+        }
+
+        /* Névoa (Apenas Default) - Camada Intermediária (-2) */
+        body::after {
+            content: "";
+            position: fixed;
+            top: -50%; left: -50%; width: 200%; height: 200%;
+            background-image: none;
+            background-size: cover;
+            opacity: var(--fog-opacity);
+            z-index: -2;
+            animation: fogFlow 60s linear infinite;
+            pointer-events: none;
+            filter: var(--fog-filter);
+            transition: opacity 0.5s ease;
+        }
+        
+        /* O Canvas Interativo será injetado com z-index: -1 via React */
+
+        @keyframes fogFlow {
+            0% { transform: translate3d(0, 0, 0); }
+            50% { transform: translate3d(-100px, 50px, 0); }
+            100% { transform: translate3d(0, 0, 0); }
+        }
+
+        #root {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 1; /* Garante que o conteúdo fique acima do canvas */
+        }
+        
+        body { font-family: 'Lato', sans-serif; }
+        .font-lato { font-family: 'Lato', sans-serif; }
+        .font-medievalsharp { font-family: 'MedievalSharp', cursive; }
+        .font-cinzel { font-family: 'Cinzel Decorative', cursive; }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 10px; height: 10px; }
+        ::-webkit-scrollbar-track { background: var(--bg-color); border-left: 1px solid var(--panel-border); }
+        ::-webkit-scrollbar-thumb {
+            background: var(--panel-border);
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-highlight); }
+
+        /* Classes Utilitárias de Tema */
+        .glass-panel {
+            background: var(--panel-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--panel-border);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            color: var(--text-primary);
+            transition: background 0.3s, border-color 0.3s, color 0.3s;
+        }
+        
+        .glass-button {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(4px);
+            border: 1px solid var(--panel-border);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            color: var(--text-primary);
+            position: relative;
+            overflow: hidden;
+        }
+        body.theme-light .glass-button {
+             background: rgba(0, 0, 0, 0.05);
+        }
+        
+        .glass-button:hover:not(:disabled) {
+            background: var(--text-highlight);
+            color: var(--bg-color); /* Inverte para contraste no hover */
+            border-color: var(--text-highlight);
+            box-shadow: 0 0 15px var(--text-highlight);
+            text-shadow: none;
+            transform: translateY(-2px);
+        }
+        
+        .glass-button:active:not(:disabled) {
+            transform: translateY(1px);
+            box-shadow: 0 0 5px var(--text-highlight);
+        }
+        
+        /* Inputs */
+        input, select, textarea {
+            background-color: var(--input-bg) !important;
+            border: 1px solid var(--input-border) !important;
+            color: var(--text-primary) !important;
+            border-radius: 0.5rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--text-highlight) !important;
+            box-shadow: 0 0 8px rgba(var(--text-highlight), 0.4) !important;
+            outline: none;
+            transform: translateY(-1px);
+        }
+
+        /* Utilitários de Texto */
+        .text-theme-primary { color: var(--text-primary) !important; }
+        .text-theme-secondary { color: var(--text-secondary) !important; }
+        .text-theme-highlight { color: var(--text-highlight) !important; }
+        
+        .border-theme { border-color: var(--panel-border) !important; }
+        .bg-theme-panel { background-color: var(--panel-bg) !important; }
+
+        /* Animações */
+        .animate-fade-in { animation: fadeIn 0.8s ease-out forwards; }
+        .animate-slide-up { animation: slideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        .animate-pulse-glow { animation: pulseGlow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        .animate-scale-in { animation: scaleIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
+        @keyframes pulseGlow { 0%, 100% { opacity: 1; filter: brightness(1); } 50% { opacity: .8; filter: brightness(1.2) drop-shadow(0 0 8px var(--text-highlight)); } }
+        @keyframes scaleIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+        /* =========================================
+           MODO DESEMPENHO (ECONOMIA DE DADOS / RAM)
+           ========================================= */
+        body.performance-mode * {
+            animation: none !important;
+            transition: none !important;
+            box-shadow: none !important;
+            text-shadow: none !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+        }
+
+        body.performance-mode {
+            --bg-image: none !important;
+            --fog-opacity: 0 !important;
+        }
+
+        body.performance-mode::before {
+            background-image: none !important;
+        }
+
+        body.performance-mode::after {
+            display: none !important;
+        }
+
+        body.performance-mode .glass-panel,
+        body.performance-mode .glass-button {
+            background: var(--panel-bg) !important;
+        }
+
+        body.performance-mode .parchment-bg,
+        body.performance-mode .stone-bg,
+        body.performance-mode .wood-bg,
+        body.performance-mode .dark-wood-bg,
+        body.performance-mode .leather-bg,
+        body.performance-mode .galaxy-bg,
+        body.performance-mode .lava-bg {
+            background-image: none !important;
+        }
+
+        /* Formatos de Avatar (Clip Paths) */
+        .clip-hexagon { clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); }
+        .clip-spiked { clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+
+        /* Texturas de Fundo da Ficha */
+        .parchment-bg { background-image: none; background-color: #f4e4bc !important; color: #292524 !important; }
+        .stone-bg { background-image: none; background-color: #1e293b !important; }
+        .wood-bg { background-image: none; background-color: #45291a !important; }
+        .dark-wood-bg { background-image: none; background-color: #1a100c !important; }
+        .leather-bg { background-image: none; background-color: #2b1c10 !important; }
+        .galaxy-bg { background-image: none; background-color: #0f172a !important; }
+        .lava-bg { background-image: none; background-color: #2a0808 !important; }
+
+        /* Estilos de Bordas dos Painéis */
+        .border-style-simple { border: 1px solid var(--border-color) !important; }
+        .border-style-ornate { border: 2px solid #d4af37 !important; box-shadow: 0 0 10px rgba(212, 175, 55, 0.2) !important; border-radius: 12px !important; }
+        .border-style-wood { border: 4px solid #8b5a2b !important; border-radius: 4px !important; box-shadow: inset 0 0 10px rgba(0,0,0,0.5) !important; }
+        .border-style-runic { border: 2px solid #3b82f6 !important; box-shadow: 0 0 15px rgba(59,130,246,0.6), inset 0 0 10px rgba(59,130,246,0.4) !important; border-radius: 8px !important; }
+        .border-style-dragon { border: 2px solid #ef4444 !important; box-shadow: 0 0 15px rgba(239,68,68,0.6), inset 0 0 10px rgba(239,68,68,0.4) !important; border-radius: 12px !important; }
+        .border-style-void { border: 2px solid #a855f7 !important; box-shadow: 0 0 15px rgba(168,85,247,0.6), inset 0 0 10px rgba(168,85,247,0.4) !important; border-radius: 24px !important; }
+        .border-style-crypt { border: 2px solid #10b981 !important; box-shadow: 0 0 15px rgba(16,185,129,0.5), inset 0 0 10px rgba(16,185,129,0.3) !important; border-radius: 2px !important; }
+        .border-style-arcane { border: 2px double #c084fc !important; box-shadow: 0 0 20px rgba(192,132,252,0.6), inset 0 0 15px rgba(192,132,252,0.4) !important; border-radius: 20px 4px 20px 4px !important; }
+        .border-style-celestial { border: 2px solid #fef08a !important; box-shadow: 0 0 25px rgba(254,240,138,0.6), inset 0 0 15px rgba(254,240,138,0.4) !important; border-radius: 30px !important; }
+        .border-style-demonic { border: 3px dashed #ea580c !important; box-shadow: 0 0 20px rgba(234,88,12,0.6), inset 0 0 20px rgba(234,88,12,0.4) !important; border-radius: 0 !important; }
+        .border-style-cyberpunk { border: 2px solid #06b6d4 !important; box-shadow: 4px 4px 0 #ec4899 !important; border-radius: 0 !important; }
+        .border-style-steampunk { border: 4px double #b45309 !important; box-shadow: 2px 2px 5px rgba(0,0,0,0.5) !important; border-radius: 16px 0 16px 0 !important; }
+
+        /* =========================================
+           EFEITOS DE MORTE (DEATH FX)
+           ========================================= */
+        .death-fx-gray { filter: grayscale(100%) contrast(1.2) brightness(0.8); }
+        .death-overlay-base { mix-blend-mode: multiply; pointer-events: none; z-index: 50; }
+        .death-overlay-gray { background: rgba(50, 50, 50, 0.5); }
+        .death-overlay-blood { background: radial-gradient(circle, transparent 20%, rgba(150, 0, 0, 0.6) 80%); mix-blend-mode: normal; }
+        .death-fx-blood { filter: sepia(0.5) hue-rotate(-30deg) saturate(1.5) contrast(1.1); border-color: #7f1d1d !important; }
+        .death-overlay-void { background: radial-gradient(circle, transparent 10%, rgba(0, 0, 0, 0.9) 90%); mix-blend-mode: normal; }
+        .death-fx-void { filter: invert(0.8) hue-rotate(180deg) contrast(1.5); }
+        .death-overlay-ghost { background: rgba(255, 255, 255, 0.3); mix-blend-mode: overlay; }
+        .death-fx-ghost { filter: opacity(0.6) blur(1px) drop-shadow(0 0 10px rgba(255,255,255,0.5)); }
+
+        /* =========================================
+           ESTILOS DE IMPRESSÃO (PDF)
+           ========================================= */
+        @media print {
+            body {
+                background: white !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .print-hidden, button, .glass-button, nav, footer,
+            [role="dialog"], .modal-overlay, .Toastify, #toast-container {
+                display: none !important;
+            }
+            #character-sheet-container {
+                display: none !important; /* Hide old interactive sheet in print */
+            }
+            .printable-sheet {
+                display: block !important; /* Force show the structured print sheet */
+            }
+        }
+
+        /* Animação para o banner iOS */
+        @keyframes slideUp {
+            from { opacity: 0; transform: translate(-50%, 20px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
+        }
+    </style>
+
+  <script type="module" crossorigin src="/demos/livro-vermelho/assets/index-DJ0ExW33.js"></script>
+  <link rel="stylesheet" crossorigin href="/demos/livro-vermelho/assets/index-BlkVZPCm.css">
+</head>
+<body class="theme-default">
+    <div style="position:fixed;bottom:10px;right:10px;z-index:99999;padding:4px 10px;border-radius:999px;background:rgba(42,5,5,0.92);border:1px solid rgba(212,175,55,0.45);color:#fde68a;font:600 11px system-ui,sans-serif;pointer-events:none;">Modo Demo · Dados Fictícios · Sem IA/Firebase</div><div id="root"></div>
+    <script>
+      // Captura o evento de instalação PWA ANTES do React montar
+      // O evento dispara muito cedo, antes de qualquer componente existir
+      window.__pwaInstallPrompt = null; try { localStorage.setItem('noticeModalShown_v1', 'true'); } catch {}
+      window.addEventListener('beforeinstallprompt', function(e) {
+        e.preventDefault();
+        window.__pwaInstallPrompt = e;
+        // Dispara evento customizado para o React capturar
+        window.dispatchEvent(new Event('pwa-install-available'));
+      });
+      
+      /* SW disabled in demo */
+    </script>
+</body>
+</html><!-- Cache Buster 1 -->

@@ -1,0 +1,431 @@
+/* cerjo.dev — /sobre (Cartografia de Engenharia · Light & Dark) */
+.about-hero {
+  padding: 56px 0 64px;
+  background: var(--canvas);
+  background-image: radial-gradient(circle, var(--dot-pattern) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.about-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(260px, 0.7fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.about-hero h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4.4vw, 54px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.about-narrative {
+  margin: 20px 0 0;
+  max-width: 62ch;
+}
+
+.about-narrative p {
+  margin: 0 0 14px;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink-muted);
+}
+
+.about-card {
+  margin: 0;
+  padding: 24px 26px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--signal);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.about-card dt {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--signal);
+}
+
+.about-card dd {
+  margin: 2px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Sections */
+.ab-section {
+  padding: 76px 0;
+  border-top: 1px solid var(--border);
+  scroll-margin-top: 72px;
+}
+
+.ab-section--surface { background: var(--surface); }
+.ab-section--canvas { background: var(--canvas); }
+
+/* Interactive Trajectory Timeline */
+.tl-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 28px;
+}
+
+.tl-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 24px;
+  border-left: 2px solid var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.tl-entry {
+  position: relative;
+  padding: 20px 24px;
+  border-radius: var(--radius-md);
+  background: var(--canvas);
+  border: 1px solid var(--border);
+  transition: opacity 280ms ease, transform 280ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease;
+}
+
+.ab-section--canvas .tl-entry { background: var(--surface); }
+
+.tl-entry:hover { border-color: var(--signal); }
+
+.tl-entry::before {
+  content: "";
+  position: absolute;
+  left: -31px;
+  top: 26px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--signal);
+  border: 2px solid var(--surface);
+}
+
+.tl-entry[data-kind="formacao"]::before { background: var(--river); }
+.tl-entry[data-kind="profissional"]::before { background: var(--ink); }
+
+html.has-js .tl-entry.is-pending {
+  opacity: 0.85;
+  transform: translateY(8px);
+}
+
+.tl-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 6px;
+}
+
+.tl-date {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--signal);
+  font-variant-numeric: tabular-nums;
+}
+
+.tl-entry h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.tl-entry p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-muted);
+  max-width: 72ch;
+}
+
+.tl-entry .card-links { margin-top: 12px; }
+
+/* Experience Cards */
+.exp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.exp-card {
+  padding: 26px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.exp-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px 12px;
+}
+
+.exp-card h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.exp-period {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--signal);
+  font-variant-numeric: tabular-nums;
+}
+
+.exp-role {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--river);
+}
+
+.exp-list {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+.exp-note {
+  margin: 8px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+/* Education & Awards Grid */
+.edu-awards-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.edu-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.edu-row {
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  background: var(--canvas);
+  border: 1px solid var(--border);
+}
+
+.edu-row h3 {
+  margin: 6px 0 2px;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.edu-row p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.awards-box {
+  padding: 24px;
+  border-radius: var(--radius-md);
+  background: var(--canvas);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--river);
+}
+
+.awards-box h3 {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.awards-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.awards-list li {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.awards-list li:last-child { padding-bottom: 0; border-bottom: 0; }
+.awards-list strong { font-family: var(--font-display); font-size: 16px; color: var(--ink); }
+.awards-list span { font-size: 14px; color: var(--ink-muted); }
+
+/* Technical Skills (7 Domains — NO percentage bars) */
+.skills-domains {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 16px;
+}
+
+.domain-card {
+  padding: 22px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.domain-card h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.domain-card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-muted);
+  flex: 1;
+}
+
+.domain-ev {
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Chronology Table */
+.chrono-wrap {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  background: var(--canvas);
+}
+
+.chrono-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  min-width: 640px;
+}
+
+.chrono-table th,
+.chrono-table td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.chrono-table th {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.chrono-table tr:last-child td { border-bottom: 0; }
+.chrono-table .is-history { background: var(--signal-soft); }
+
+/* Resume Download Section */
+.resume-panel {
+  padding: 36px;
+  border-radius: var(--radius-md);
+  background: var(--stage);
+  color: var(--stage-ink);
+  border: 1px solid var(--stage-border);
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 32px;
+  align-items: center;
+}
+
+.resume-panel h2 {
+  margin: 8px 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 800;
+}
+
+.resume-panel p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--stage-muted);
+}
+
+.resume-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.resume-meta {
+  font-size: 13px;
+  color: var(--stage-muted);
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .about-hero-grid,
+  .exp-grid,
+  .edu-awards-grid,
+  .resume-panel {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .ab-section { padding: 56px 0; }
+  .about-hero { padding: 40px 0 48px; }
+  .tl-list { padding-left: 18px; }
+  .tl-entry { padding: 16px; }
+  .tl-entry::before { left: -25px; top: 20px; }
+  .resume-panel { padding: 24px 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tl-entry.is-pending { opacity: 1 !important; transform: none !important; }
+  .tl-entry { transition: none !important; }
+}
