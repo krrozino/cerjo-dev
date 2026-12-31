@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Página não encontrada (404) | cerjo.dev</title>
+  <meta name="description" content="O endereço solicitado não existe ou foi movido no portfólio cerjo.dev.">
+  <meta name="theme-color" content="#f1f4f6" id="meta-theme-color">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('cerjo-theme');
+        var theme = saved === 'dark' || saved === 'light'
+          ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        var m = document.getElementById('meta-theme-color');
+        if (m) m.setAttribute('content', theme === 'dark' ? '#0a1117' : '#f1f4f6');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/portfolio.css">
+  <style>
+    .err-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--canvas) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .err-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 68px;
+    }
+    .err-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .err-main {
+      min-height: calc(100vh - 140px);
+      display: grid;
+      place-items: center;
+      padding: 64px 0;
+    }
+    .err-card {
+      max-width: 640px;
+      width: 100%;
+      padding: 40px 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 18px 42px -28px rgba(10, 17, 23, 0.35);
+    }
+    .err-code {
+      display: inline-block;
+      margin: 0 0 12px;
+      font-family: var(--font-display, "Bricolage Grotesque", sans-serif);
+      font-size: 0.875rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-ink, #0b5a8a);
+      background: color-mix(in srgb, var(--accent-ink, #0b5a8a) 12%, transparent);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .err-card h1 {
+      margin: 0 0 14px;
+      font-size: clamp(1.9rem, 4.5vw, 2.75rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+    .err-card p {
+      margin: 0 0 28px;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: var(--ink-muted);
+    }
+    .err-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .err-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+    @media (max-width: 480px) {
+      .err-card { padding: 28px 20px; }
+      .err-actions .btn { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo" id="skip-link">Ir para o conteúdo</a>
+
+  <header class="err-header">
+    <div class="container err-header-inner">
+      <a class="brand" href="/" id="brand-link" aria-label="cerjo.dev — início">
+        <span class="brand-mark" aria-hidden="true">cj</span>
+        <span>cerjo.dev</span>
+      </a>
+      <div class="err-controls" role="group" id="prefs-group" aria-label="Preferências de visualização">
+        <div class="lang-switch" role="group" id="lang-group" aria-label="Idioma">
+          <button type="button" class="lang-btn" data-lang-btn="pt" aria-pressed="true">PT</button>
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false" aria-label="Ativar tema escuro">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo" class="err-main">
+    <div class="container">
+      <article class="err-card">
+        <span class="err-code" id="err-code">Erro 404</span>
+        <h1 id="err-title">Página não encontrada</h1>
+        <p id="err-desc">O endereço acessado não existe ou foi movido. Use os atalhos abaixo para retornar ao portfólio, conhecer a trajetória profissional ou explorar o Showcase.</p>
+        <div class="err-actions">
+          <a class="btn btn-primary" href="/" id="err-home">Voltar à página inicial</a>
+          <a class="btn btn-ghost" href="/showcase" id="err-showcase">Abrir Showcase</a>
+        </div>
+        <div class="err-links">
+          <a class="text-link" href="/sobre" id="err-about">Sobre e currículo</a>
+          <a class="text-link" href="mailto:krrozino@gmail.com?subject=Contato%20pelo%20cerjo.dev" id="err-contact">Contato por e-mail</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="footer-brand" href="/">cerjo.dev</a>
+      <p id="footer-note">Portfólio independente de Sérgio Izaque</p>
+      <p>2026</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+      var root = document.documentElement;
+      var currentLang = 'pt';
+      var themeToggle = document.getElementById('theme-toggle');
+      var metaTheme = document.getElementById('meta-theme-color');
+      var langBtns = Array.prototype.slice.call(document.querySelectorAll('[data-lang-btn]'));
+
+      var COPY = {
+        pt: {
+          htmlLang: 'pt-BR',
+          title: 'Página não encontrada (404) | cerjo.dev',
+          skip: 'Ir para o conteúdo',
+          brandAria: 'cerjo.dev — início',
+          prefsAria: 'Preferências de visualização',
+          langAria: 'Idioma',
+          themeLight: 'Ativar tema claro',
+          themeDark: 'Ativar tema escuro',
+          code: 'Erro 404',
+          h1: 'Página não encontrada',
+          desc: 'O endereço acessado não existe ou foi movido. Use os atalhos abaixo para retornar ao portfólio, conhecer a trajetória profissional ou explorar o Showcase.',
+          home: 'Voltar à página inicial',
+          showcase: 'Abrir Showcase',
+          about: 'Sobre e currículo',
+          contact: 'Contato por e-mail',
+          footer: 'Portfólio independente de Sérgio Izaque'
+        },
+        en: {
+          htmlLang: 'en',
+          title: 'Page not found (404) | cerjo.dev',
+          skip: 'Skip to content',
+          brandAria: 'cerjo.dev — home',
+          prefsAria: 'Display preferences',
+          langAria: 'Language',
+          themeLight: 'Switch to light theme',
+          themeDark: 'Switch to dark theme',
+          code: 'Error 404',
+          h1: 'Page not found',
+          desc: 'The address you requested does not exist or has been moved. Use the shortcuts below to return to the portfolio, read the full background, or explore the Showcase.',
+          home: 'Back to home',
+          showcase: 'Open Showcase',
+          about: 'About & resume',
+          contact: 'Email contact',
+          footer: 'Independent portfolio of Sérgio Izaque'
+        }
+      };
+
+      function updateThemeAria() {
+        if (!themeToggle) return;
+        var dark = root.getAttribute('data-theme') === 'dark';
+        var c = COPY[currentLang];
+        themeToggle.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        themeToggle.setAttribute('aria-label', dark ? c.themeLight : c.themeDark);
+      }
+
+      function applyTheme(t) {
+        var next = t === 'dark' ? 'dark' : 'light';
+        root.setAttribute('data-theme', next);
+        if (metaTheme) metaTheme.setAttribute('content', next === 'dark' ? '#0a1117' : '#f1f4f6');
+        updateThemeAria();
+        try { localStorage.setItem('cerjo-theme', next); } catch (e) {}
+      }
+
+      function applyLang(lang) {
+        currentLang = lang === 'en' ? 'en' : 'pt';
+        var c = COPY[currentLang];
+        root.setAttribute('lang', c.htmlLang);
+        document.title = c.title;
+        document.getElementById('skip-link').textContent = c.skip;
+        document.getElementById('brand-link').setAttribute('aria-label', c.brandAria);
+        document.getElementById('prefs-group').setAttribute('aria-label', c.prefsAria);
+        document.getElementById('lang-group').setAttribute('aria-label', c.langAria);
+        document.getElementById('err-code').textContent = c.code;
+        document.getElementById('err-title').textContent = c.h1;
+        document.getElementById('err-desc').textContent = c.desc;
+        document.getElementById('err-home').textContent = c.home;
+        document.getElementById('err-showcase').textContent = c.showcase;
+        document.getElementById('err-about').textContent = c.about;
+        document.getElementById('err-contact').textContent = c.contact;
+        document.getElementById('footer-note').textContent = c.footer;
+        updateThemeAria();
+        langBtns.forEach(function (b) {
+          b.setAttribute('aria-pressed', b.getAttribute('data-lang-btn') === currentLang ? 'true' : 'false');
+        });
+        try { localStorage.setItem('cerjo-lang', currentLang); } catch (e) {}
+      }
+
+      if (themeToggle) {
+        applyTheme(root.getAttribute('data-theme') || 'light');
+        themeToggle.addEventListener('click', function () {
+          applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+        });
+      }
+      langBtns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          applyLang(b.getAttribute('data-lang-btn'));
+        });
+      });
+      try {
+        if (localStorage.getItem('cerjo-lang') === 'en') applyLang('en');
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
